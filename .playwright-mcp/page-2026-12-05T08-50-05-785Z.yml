@@ -1,0 +1,155 @@
+- generic [active] [ref=e1]:
+  - link "Lewati ke konten" [ref=e2] [cursor=pointer]:
+    - /url: "#konten"
+  - banner [ref=e3]:
+    - generic [ref=e4]:
+      - link "Bilqis Keysa Abiyana — beranda" [ref=e5] [cursor=pointer]:
+        - /url: /
+        - generic [ref=e6]: BKA
+        - generic [ref=e7]:
+          - generic [ref=e8]: The Bilqis Review
+          - generic [ref=e9]: Bilqis Keysa Abiyana
+      - navigation "Navigasi utama" [ref=e10]:
+        - link "01 Tentang" [ref=e11] [cursor=pointer]:
+          - /url: /tentang
+          - generic [ref=e12]: "01"
+          - generic [ref=e13]: Tentang
+        - link "02 Karya" [ref=e14] [cursor=pointer]:
+          - /url: /karya
+          - generic [ref=e15]: "02"
+          - generic [ref=e16]: Karya
+        - link "03 Galeri" [ref=e17] [cursor=pointer]:
+          - /url: /galeri
+          - generic [ref=e18]: "03"
+          - generic [ref=e19]: Galeri
+        - link "04 Kontak" [ref=e20] [cursor=pointer]:
+          - /url: /kontak
+          - generic [ref=e21]: "04"
+          - generic [ref=e22]: Kontak
+        - link "Ajak kolaborasi" [ref=e23] [cursor=pointer]:
+          - /url: /kontak
+  - main [ref=e24]:
+    - generic [aria-hidden]:
+      - generic:
+        - generic: The Bilqis Review
+        - generic: Ed. 01 / 2026
+      - generic:
+        - generic: Halaman baru, cerita yang sama.
+        - generic: BKA
+    - generic [ref=e25]:
+      - generic [ref=e26]:
+        - generic [ref=e27]:
+          - generic [ref=e28]: 04 — Arsip Visual
+          - generic [ref=e29]: Hlm. 04
+        - generic [ref=e30]:
+          - generic [ref=e31]:
+            - heading [level=1] [ref=e32]:
+              - text: Potongan
+              - emphasis [ref=e33]: dari perjalanan.
+            - paragraph [ref=e34]: Sebuah arsip visual tentang panggung, alam, kepemimpinan, dan ruang belajar — disusun seperti halaman majalah.
+          - generic [ref=e36]:
+            - paragraph [ref=e37]: "06"
+            - paragraph [ref=e38]: Plate dalam arsip
+      - generic [ref=e40]:
+        - button "Perbesar Panggung & Suara" [ref=e41] [cursor=pointer]:
+          - 'figure "Panggung & Suara Catatan dari balik microphone: keberanian yang dilatih, bukan bawaan. 2025" [ref=e42]':
+            - generic [ref=e43]:
+              - img "Panggung & Suara" [ref=e44]
+              - generic [ref=e45]: Plate 01
+            - generic [ref=e47]:
+              - generic [ref=e48]:
+                - paragraph [ref=e49]: Panggung & Suara
+                - paragraph [ref=e50]: "Catatan dari balik microphone: keberanian yang dilatih, bukan bawaan."
+              - generic [ref=e51]: "2025"
+        - button "Perbesar Alam & Kepemimpinan" [ref=e52] [cursor=pointer]:
+          - figure "Alam & Kepemimpinan Di Pramuka, memimpin dimulai dari kesiapan menolong. 2025" [ref=e53]:
+            - generic [ref=e54]:
+              - img "Alam & Kepemimpinan" [ref=e55]
+              - generic [ref=e56]: Plate 02
+            - generic [ref=e58]:
+              - generic [ref=e59]:
+                - paragraph [ref=e60]: Alam & Kepemimpinan
+                - paragraph [ref=e61]: Di Pramuka, memimpin dimulai dari kesiapan menolong.
+              - generic [ref=e62]: "2025"
+        - button "Perbesar Komando & Tanggung Jawab" [ref=e63] [cursor=pointer]:
+          - figure "Komando & Tanggung Jawab Baris rapi bukan tujuan akhir — ia latihan untuk disiplin yang dibawa pulang. 2026" [ref=e64]:
+            - generic [ref=e65]:
+              - img "Komando & Tanggung Jawab" [ref=e66]
+              - generic [ref=e67]: Plate 03
+            - generic [ref=e69]:
+              - generic [ref=e70]:
+                - paragraph [ref=e71]: Komando & Tanggung Jawab
+                - paragraph [ref=e72]: Baris rapi bukan tujuan akhir — ia latihan untuk disiplin yang dibawa pulang.
+              - generic [ref=e73]: "2026"
+        - button "Perbesar Teks & Jeda" [ref=e74] [cursor=pointer]:
+          - figure "Teks & Jeda Monolog dan puisi mengajarkan bahwa jeda juga berbicara. 2025" [ref=e75]:
+            - generic [ref=e76]:
+              - img "Teks & Jeda" [ref=e77]
+              - generic [ref=e78]: Plate 04
+            - generic [ref=e80]:
+              - generic [ref=e81]:
+                - paragraph [ref=e82]: Teks & Jeda
+                - paragraph [ref=e83]: Monolog dan puisi mengajarkan bahwa jeda juga berbicara.
+              - generic [ref=e84]: "2025"
+        - button "Perbesar Laporan & Ketelitian" [ref=e85] [cursor=pointer]:
+          - figure "Laporan & Ketelitian Kerja yang baik berakhir dengan catatan yang bisa dipertanggungjawabkan. 2026" [ref=e86]:
+            - generic [ref=e87]:
+              - img "Laporan & Ketelitian" [ref=e88]
+              - generic [ref=e89]: Plate 05
+            - generic [ref=e91]:
+              - generic [ref=e92]:
+                - paragraph [ref=e93]: Laporan & Ketelitian
+                - paragraph [ref=e94]: Kerja yang baik berakhir dengan catatan yang bisa dipertanggungjawabkan.
+              - generic [ref=e95]: "2026"
+        - button "Perbesar Ruang Belajar" [ref=e96] [cursor=pointer]:
+          - figure "Ruang Belajar Bahasa Inggris membuka pintu untuk belajar dari lebih banyak suara. 2025" [ref=e97]:
+            - generic [ref=e98]:
+              - img "Ruang Belajar" [ref=e99]
+              - generic [ref=e100]: Plate 06
+            - generic [ref=e102]:
+              - generic [ref=e103]:
+                - paragraph [ref=e104]: Ruang Belajar
+                - paragraph [ref=e105]: Bahasa Inggris membuka pintu untuk belajar dari lebih banyak suara.
+              - generic [ref=e106]: "2025"
+      - generic [ref=e107]:
+        - paragraph [ref=e108]: Arsip ini akan terus bertambah seiring perjalanan. Untuk sementara, biarkan enam plate ini berbicara.
+        - link "Ajak kolaborasi" [ref=e109] [cursor=pointer]:
+          - /url: /kontak
+  - contentinfo [ref=e112]:
+    - generic [ref=e113]:
+      - generic [ref=e114]:
+        - generic [ref=e115]:
+          - paragraph [ref=e116]: Kolofon
+          - paragraph [ref=e117]: Terbuka untuk kolaborasi, undangan MC, dan proyek belajar baru · 2026
+          - link "Mulai percakapan" [ref=e118] [cursor=pointer]:
+            - /url: /kontak
+        - generic [ref=e121]:
+          - paragraph [ref=e122]: Navigasi
+          - list [ref=e123]:
+            - listitem [ref=e124]:
+              - link "Tentang" [ref=e125] [cursor=pointer]:
+                - /url: /tentang
+            - listitem [ref=e126]:
+              - link "Karya" [ref=e127] [cursor=pointer]:
+                - /url: /karya
+            - listitem [ref=e128]:
+              - link "Galeri" [ref=e129] [cursor=pointer]:
+                - /url: /galeri
+            - listitem [ref=e130]:
+              - link "Kontak" [ref=e131] [cursor=pointer]:
+                - /url: /kontak
+        - generic [ref=e132]:
+          - paragraph [ref=e133]: Kontak
+          - list [ref=e134]:
+            - listitem [ref=e135]:
+              - link "Formulir pesan" [ref=e136] [cursor=pointer]:
+                - /url: /kontak
+            - listitem [ref=e137]: Gunungsindur, Bogor
+      - paragraph [ref=e139]: BILQIS.
+      - generic [ref=e140]:
+        - paragraph [ref=e141]: © 2026 Bilqis Keysa Abiyana · Edisi 01 / 2026
+        - paragraph [ref=e142]:
+          - generic [ref=e143]: Dirancang sebagai majalah, bukan template.
+          - link "Admin" [ref=e144] [cursor=pointer]:
+            - /url: /admin
+  - alert [ref=e145]

@@ -3,12 +3,15 @@
 import { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 
+let hasBooted = false;
+
 export default function SiteTemplate({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   const contentRef = useRef<HTMLDivElement>(null);
   const curtainRef = useRef<HTMLDivElement>(null);
   const lineRef = useRef<HTMLDivElement>(null);
+  const bootHandled = useRef(false);
 
   useLayoutEffect(() => {
     const curtain = curtainRef.current;
@@ -21,6 +24,17 @@ export default function SiteTemplate({
       curtain.style.display = "none";
       return;
     }
+
+    // Do not curtain the very first paint. This keeps LCP fast and lets the
+    // hero introduce itself. Strict Mode's second setup is ignored.
+    if (!hasBooted) {
+      hasBooted = true;
+      bootHandled.current = true;
+      curtain.style.display = "none";
+      return;
+    }
+
+    if (bootHandled.current) return;
 
     const timeline = gsap.timeline({
       defaults: { ease: "power4.inOut" },
