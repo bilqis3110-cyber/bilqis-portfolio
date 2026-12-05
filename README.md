@@ -4,7 +4,7 @@ A fullstack personal portfolio built as a vintage editorial magazine:
 cream paper, espresso ink, oxblood accents, and motion that behaves like
 turning pages.
 
-**Live:** _add the Vercel URL here after the first deploy_
+**Live:** https://bilqis-portfolio-six.vercel.app
 
 ## What is inside
 

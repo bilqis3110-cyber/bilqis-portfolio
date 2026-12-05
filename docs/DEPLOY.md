@@ -36,8 +36,8 @@ Repository: `https://github.com/bilqis3110-cyber/bilqis-portfolio`.
 3. Environment variables:
    - `NEXT_PUBLIC_SUPABASE_URL`
    - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
-   - `NEXT_PUBLIC_SITE_URL` = the production URL (e.g.
-     `https://bilqis-portfolio.vercel.app`)
+   - `NEXT_PUBLIC_SITE_URL` = the production URL
+     (`https://bilqis-portfolio-six.vercel.app`)
 4. Deploy. If the production URL differs, update `NEXT_PUBLIC_SITE_URL`
    and redeploy so canonical URLs, sitemap and OG metadata are correct.
 5. Add the custom domain in Vercel → Settings → Domains when ready.
