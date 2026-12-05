@@ -10,7 +10,7 @@ export function ServiceArt({
   className?: string;
 }) {
   return (
-    <div className={cn("service-art relative aspect-[16/10] w-full sm:aspect-[4/5]", className)}>
+    <div className={cn("service-art relative aspect-[16/10] w-full lg:aspect-[4/5]", className)}>
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_22%,rgba(243,231,211,0.16),transparent_42%),radial-gradient(circle_at_72%_80%,rgba(201,139,139,0.22),transparent_55%)]" />
       <svg
         viewBox="0 0 200 250"

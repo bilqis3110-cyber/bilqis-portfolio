@@ -37,7 +37,12 @@ export default function SiteTemplate({
     if (bootHandled.current) return;
 
     curtain.style.display = "flex";
-    gsap.set(curtain, { yPercent: 0 });
+    gsap.set(curtain, {
+      yPercent: 0,
+      rotateX: 0,
+      transformPerspective: 1400,
+      transformOrigin: "50% 0%",
+    });
 
     const timeline = gsap.timeline({
       defaults: { ease: "power4.inOut" },
@@ -49,12 +54,22 @@ export default function SiteTemplate({
         { scaleX: 0 },
         { scaleX: 1, duration: 0.35, ease: "power2.out" },
       )
-      .to(curtain, { yPercent: -100, duration: 0.85 }, "-=0.05")
+      .to(
+        curtain,
+        { yPercent: -100, rotateX: -9, duration: 0.9 },
+        "-=0.05",
+      )
       .fromTo(
         content,
-        { autoAlpha: 0.55, y: 18 },
-        { autoAlpha: 1, y: 0, duration: 0.7, ease: "power3.out" },
-        "-=0.55",
+        { autoAlpha: 0.5, y: 24, rotateX: 2, transformPerspective: 1600 },
+        {
+          autoAlpha: 1,
+          y: 0,
+          rotateX: 0,
+          duration: 0.8,
+          ease: "power3.out",
+        },
+        "-=0.6",
       );
 
     timeline.eventCallback("onComplete", () => {
@@ -63,7 +78,18 @@ export default function SiteTemplate({
       gsap.set(content, { clearProps: "transform" });
     });
 
+    const safety = window.setTimeout(() => {
+      curtain.style.display = "none";
+      gsap.set(content, {
+        autoAlpha: 1,
+        y: 0,
+        rotateX: 0,
+        clearProps: "transform",
+      });
+    }, 2600);
+
     return () => {
+      clearTimeout(safety);
       timeline.kill();
     };
   }, []);

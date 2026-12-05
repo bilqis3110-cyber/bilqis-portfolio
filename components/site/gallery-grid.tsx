@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import { Lightbox } from "@/components/site/lightbox";
+import { Tilt } from "@/components/site/tilt";
 import type { GalleryItem } from "@/lib/types";
 
 export function GalleryGrid({ items }: { items: GalleryItem[] }) {
@@ -20,14 +21,18 @@ export function GalleryGrid({ items }: { items: GalleryItem[] }) {
                 : "aspect-[4/5]";
 
           return (
-            <button
+            <Tilt
               key={item.id}
-              type="button"
-              onClick={() => setActive(index)}
-              className="group mb-5 block w-full break-inside-avoid text-left"
-              data-cursor="Perbesar"
-              aria-label={`Perbesar ${item.title}`}
+              max={5}
+              className="mb-5 break-inside-avoid"
             >
+              <button
+                type="button"
+                onClick={() => setActive(index)}
+                className="group block w-full text-left"
+                data-cursor="Perbesar"
+                aria-label={`Perbesar ${item.title}`}
+              >
               <figure>
                 <div
                   className={`relative ${aspect} overflow-hidden border border-cream/15 bg-wine/30 p-1.5 transition-colors duration-300 group-hover:border-rose/45`}
@@ -61,7 +66,8 @@ export function GalleryGrid({ items }: { items: GalleryItem[] }) {
                   </span>
                 </figcaption>
               </figure>
-            </button>
+              </button>
+            </Tilt>
           );
         })}
       </div>

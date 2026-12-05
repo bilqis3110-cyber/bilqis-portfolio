@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight } from "@/components/ui/icons";
+import { Tilt } from "@/components/site/tilt";
 import { WorkCover } from "@/components/site/work-cover";
 import type { Work } from "@/lib/types";
 
@@ -13,11 +14,12 @@ export function WorkCard({
   priority?: boolean;
 }) {
   return (
-    <Link
-      href={`/karya/${work.slug}`}
-      className="group block"
-      data-cursor="Buka karya"
-    >
+    <Tilt className="block">
+      <Link
+        href={`/karya/${work.slug}`}
+        className="group block"
+        data-cursor="Buka karya"
+      >
       <div className="relative aspect-[3/4] overflow-hidden border border-cream/12">
         <WorkCover work={work} index={index} priority={priority} />
         <span className="absolute right-3 top-3 z-10 grid size-7 place-items-center rounded-full border border-cream/25 bg-wine-deep/35 font-mono text-[8px] text-cream/70 opacity-0 backdrop-blur-sm transition-opacity duration-300 group-hover:opacity-100">
@@ -43,6 +45,7 @@ export function WorkCard({
           {work.excerpt}
         </p>
       ) : null}
-    </Link>
+      </Link>
+    </Tilt>
   );
 }

@@ -1,5 +1,6 @@
 import { getSiteContent } from "@/lib/data";
 import { Cursor } from "@/components/site/cursor";
+import { ScrollProgress } from "@/components/site/scroll-progress";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteNav } from "@/components/site/site-nav";
 import { SmoothScroll } from "@/components/site/smooth-scroll";
@@ -48,6 +49,7 @@ export default async function SiteLayout({
       </a>
       <div className="paper-grain" aria-hidden="true" />
       <Cursor />
+      <ScrollProgress />
       <div className="min-h-svh bg-wine-deep text-cream">
         <SiteNav site={site} />
         <main id="konten">{children}</main>

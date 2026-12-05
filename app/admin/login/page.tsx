@@ -9,8 +9,8 @@ export const metadata: Metadata = {
 
 export default function AdminLoginPage() {
   return (
-    <div className="grid min-h-svh md:grid-cols-2">
-      <section className="relative hidden flex-col justify-between overflow-hidden bg-ink p-10 text-paper-light md:flex lg:p-14">
+    <div className="grid min-h-svh lg:grid-cols-2">
+      <section className="relative hidden flex-col justify-between overflow-hidden bg-ink p-10 text-paper-light lg:flex lg:p-14">
         <div className="flex items-start justify-between">
           <span className="font-mono text-[10px] uppercase tracking-[0.2em]">
             The Bilqis Review

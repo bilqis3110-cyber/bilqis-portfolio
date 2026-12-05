@@ -114,8 +114,8 @@ export default async function WorkDetailPage({
           </div>
         </div>
 
-        <div className="mt-12 grid gap-10 md:mt-16 md:grid-cols-12 md:gap-8">
-          <aside className="md:col-span-3">
+        <div className="mt-12 grid gap-10 lg:mt-16 lg:grid-cols-12 lg:gap-8">
+          <aside className="lg:col-span-3">
             <dl className="border-t border-cream/20">
               <div className="border-b border-cream/12 py-3">
                 <dt className="label mb-1 text-[8px] text-cream/35">Kategori</dt>
@@ -137,7 +137,7 @@ export default async function WorkDetailPage({
             </Link>
           </aside>
 
-          <div className="md:col-span-7 md:col-start-5">
+          <div className="lg:col-span-7 lg:col-start-5">
             {firstParagraph ? (
               <p className="dropcap-dark prose-editorial-dark">{firstParagraph}</p>
             ) : null}
@@ -183,12 +183,12 @@ export default async function WorkDetailPage({
             href={`/karya/${next.slug}`}
             className="group flex items-end justify-between gap-6"
           >
-            <div>
+            <div className="min-w-0">
               <p className="label mb-2 text-[8px] text-rose/75">
                 {next.category}
                 {next.year ? ` — ${next.year}` : ""}
               </p>
-              <h2 className="display-section max-w-4xl text-cream transition-colors duration-300 group-hover:text-rose">
+              <h2 className="display-section max-w-4xl break-words text-cream transition-colors duration-300 group-hover:text-rose">
                 {next.title}
               </h2>
             </div>

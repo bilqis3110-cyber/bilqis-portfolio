@@ -64,13 +64,13 @@ export default async function TentangPage() {
       />
 
       <section className="container-editorial mt-12 md:mt-16">
-        <div className="grid gap-10 md:grid-cols-12 md:gap-8">
-          <div className="md:col-span-5">
+        <div className="grid gap-10 md:grid-cols-1 lg:grid-cols-12 lg:gap-8">
+          <div className="lg:col-span-5">
             <div className="border border-cream/15 bg-wine/30 p-2">
               <PortraitArt
                 src={site.portrait_url}
                 priority
-                className="h-[60vh] min-h-[420px] w-full md:h-[70vh]"
+                className="h-[60vh] min-h-[420px] w-full lg:h-[70vh]"
                 caption="Portrait — 01"
               />
             </div>
@@ -94,7 +94,7 @@ export default async function TentangPage() {
             </div>
           </div>
 
-          <div className="md:col-span-6 md:col-start-7">
+          <div className="lg:col-span-6 lg:col-start-7">
             {aboutParagraphs.map((paragraph, index) => (
               <p
                 key={index}
@@ -148,8 +148,8 @@ export default async function TentangPage() {
 
       <section className="container-editorial mt-20 md:mt-24">
         <div className="overflow-hidden rounded-[10px] bg-cream px-6 py-8 text-wine-deep md:px-9 md:py-10">
-          <div className="grid gap-8 md:grid-cols-12">
-            <div className="md:col-span-4">
+          <div className="grid gap-8 lg:grid-cols-12">
+            <div className="lg:col-span-4">
               <p className="label label-wine text-[8px]">What I bring</p>
               <h2 className="mt-2 font-display text-4xl leading-none tracking-tight md:text-5xl">
                 Skills
@@ -163,7 +163,7 @@ export default async function TentangPage() {
               <span className="mt-5 block font-display text-2xl text-wine/40">✦</span>
             </div>
 
-            <div className="md:col-span-8">
+            <div className="lg:col-span-8">
               <div className="grid gap-x-8 sm:grid-cols-2">
                 {site.skills.map((skill, index) => (
                   <div
@@ -192,8 +192,8 @@ export default async function TentangPage() {
       </section>
 
       <section className="container-editorial mt-20 md:mt-24">
-        <div className="grid gap-10 md:grid-cols-12 md:gap-8">
-          <div className="md:col-span-4">
+        <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
+          <div className="lg:col-span-4">
             <p className="label mb-4 text-[8px] text-cream/35">03 — Education &amp; Chronicle</p>
             <h2 className="display-section text-cream">
               Belajar sambil
@@ -218,7 +218,7 @@ export default async function TentangPage() {
             </Link>
           </div>
 
-          <div className="md:col-span-7 md:col-start-6">
+          <div className="lg:col-span-7 lg:col-start-6">
             <div className="border-t border-cream/20">
               {experiences.map((item, index) => (
                 <div

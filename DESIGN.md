@@ -59,14 +59,20 @@ Distribution ~65% wine/deep, 25% cream, 10% rose. Hairlines use cream at
 
 ## Layout and craft
 
-- Full-bleed hero with a 19vw masthead (15.5vw on mobile), portrait
-  overlapping the top third, name/role at left and disciplines at right.
+- Full-bleed hero with a 16.5vw masthead (15.5vw on mobile, 18vw on
+  desktop), portrait overlapping the masthead, name/role at left,
+  disciplines at right. Tablet (768–1023) switches to a two-column
+  text/portrait spread with the disciplines in a horizontal band; the full
+  three-column cover only activates at 1024.
 - A cream "What I Do" card overlaps the hero bottom with four services and
   original dark line-art tiles.
 - Selected Work: dark cards, outlined plate numbers, cream titles; the
-  archive uses the same language.
-- Stats: four real archive counts in a wine band, big Bodoni numerals.
-- Process: five steps on a hairline with circular line icons.
+  archive uses the same language. At ≥1280 the rail pins and tracks
+  horizontally; below that it stays a snap-scroll rail.
+- Stats: four real archive counts in a wine band, big Bodoni numerals that
+  count up once on entry.
+- Process: five steps on a hairline that draws with scroll; circular line
+  icons pop in.
 - Contact: a wine card with cream type, small portrait, availability
   badge, and a script "Beautiful".
 - Subpages repeat the same masthead/spread language; About uses a cream
@@ -80,13 +86,26 @@ Distribution ~65% wine/deep, 25% cream, 10% rose. Hairlines use cream at
 
 ## Motion
 
-- Hero masthead clip/y reveal, portrait mask reveal + parallax, name fade,
-  staggered meta, rotating availability badge.
-- Page curtain on client navigation only; first paint never curtains.
-- Section reveals are short and content-preserving; hover = image zoom,
-  underline sweep, arrow nudge.
+- "4D editorial" system: pointer-reactive depth, scroll-scrubbed movement,
+  and one continuous sense of space rather than disconnected fades.
+- Hero: masthead clip + rotateX reveal, portrait lift with mask/scale,
+  name and meta stagger, floating ambient particle canvas behind the type,
+  word and portrait parallax, and a subtle pointer tilt on the portrait.
+- Page curtain on client navigation only; first paint never curtains. The
+  content transform is cleared after entry so fixed overlays (lightbox,
+  mobile menu) stay viewport-bound.
+- Section reveals use short 3D settlings (rotateX/rotateY + y), while
+  cards get a max-7° pointer tilt; only fine pointers and no-reduced-motion
+  environments enable it.
+- Selected Work pins at xl and scrubs a horizontal rail with a slight
+  rotateY drift; a snap rail remains below xl and in reduced motion.
+- Stats count up; the process hairline draws; the left scroll-progress rail
+  tracks the page.
+- Hero and curtain both ship a 2.4–2.6s safety timeout that forces content
+  visible if a background tab throttles rAF, so nothing can stay blank.
 - Script accents drift in once, never loop.
-- Reduced motion disables transforms, pins, Lenis, and the curtain.
+- Reduced motion disables transforms, pins, Lenis, tilts, the particle
+  canvas, and the curtain.
 - The custom cursor appears only over labelled targets and uses a cream
   disc with wine text.
 

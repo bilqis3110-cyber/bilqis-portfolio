@@ -60,8 +60,8 @@ export default async function KontakPage() {
       />
 
       <section className="container-editorial mt-10 md:mt-14">
-        <div className="grid gap-10 md:grid-cols-12 md:gap-8">
-          <div className="md:col-span-7">
+        <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
+          <div className="lg:col-span-7">
             <div className="rounded-[10px] bg-cream px-5 py-7 text-wine-deep md:px-8 md:py-9">
               <div className="mb-7 flex items-center justify-between gap-4 border-b border-wine/15 pb-3">
                 <p className="label label-wine text-[8px]">Formulir pesan</p>
@@ -73,7 +73,7 @@ export default async function KontakPage() {
             </div>
           </div>
 
-          <aside className="md:col-span-4 md:col-start-9">
+          <aside className="lg:col-span-4 lg:col-start-9">
             <p className="font-script text-4xl leading-none text-rose">
               Let&apos;s create something beautiful.
             </p>

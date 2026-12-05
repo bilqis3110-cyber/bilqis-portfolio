@@ -1,3 +1,8 @@
+"use client";
+
+import { useLayoutEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
   CheckIcon,
   EyeIcon,
@@ -35,10 +40,78 @@ const steps = [
 ];
 
 export function Process() {
+  const rootRef = useRef<HTMLElement>(null);
+
+  useLayoutEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    gsap.registerPlugin(ScrollTrigger);
+
+    const context = gsap.context(() => {
+      const line = root.querySelector<HTMLElement>("[data-process-line]");
+      if (line) {
+        gsap.fromTo(
+          line,
+          { scaleX: 0 },
+          {
+            scaleX: 1,
+            ease: "none",
+            scrollTrigger: {
+              trigger: root,
+              start: "top 65%",
+              end: "bottom 75%",
+              scrub: 1,
+            },
+          },
+        );
+      }
+
+      gsap.fromTo(
+        root.querySelectorAll("[data-process-step]"),
+        {
+          y: 36,
+          autoAlpha: 0.3,
+          rotateY: -18,
+          transformPerspective: 900,
+        },
+        {
+          y: 0,
+          autoAlpha: 1,
+          rotateY: 0,
+          duration: 0.8,
+          stagger: 0.08,
+          ease: "power3.out",
+          scrollTrigger: { trigger: root, start: "top 70%", once: true },
+        },
+      );
+
+      gsap.fromTo(
+        root.querySelectorAll("[data-process-icon]"),
+        { scale: 0.7, rotate: -18 },
+        {
+          scale: 1,
+          rotate: 0,
+          duration: 0.7,
+          stagger: 0.08,
+          ease: "back.out(1.6)",
+          scrollTrigger: { trigger: root, start: "top 70%", once: true },
+        },
+      );
+    }, root);
+
+    return () => context.revert();
+  }, []);
+
   return (
-    <section className="container-editorial py-20 md:py-28" aria-labelledby="process-title">
-      <div className="grid gap-10 md:grid-cols-12 md:gap-8">
-        <div className="md:col-span-3">
+    <section
+      ref={rootRef}
+      className="container-editorial py-20 md:py-28"
+      aria-labelledby="process-title"
+    >
+      <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
+        <div className="lg:col-span-3">
           <p className="label mb-4 text-[8px] text-cream/40">03 — My Process</p>
           <h2 id="process-title" className="display-section text-cream">
             My
@@ -52,14 +125,22 @@ export function Process() {
           <span className="mt-5 block font-display text-2xl text-rose/70">✦</span>
         </div>
 
-        <div className="relative md:col-span-9">
-          <div className="pointer-events-none absolute left-6 right-6 top-6 hidden h-px bg-cream/15 md:block" />
-          <div className="grid gap-8 sm:grid-cols-2 md:grid-cols-5 md:gap-4">
+        <div className="relative lg:col-span-9">
+          <div className="pointer-events-none absolute left-6 right-6 top-6 hidden h-px origin-left bg-cream/15 xl:block">
+            <div
+              data-process-line
+              className="h-px w-full origin-left bg-rose/60"
+            />
+          </div>
+          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 xl:gap-4">
             {steps.map((step, index) => {
               const Icon = step.icon;
               return (
-                <div key={step.title} className="relative">
-                  <div className="relative z-10 mb-5 grid size-12 place-items-center rounded-full border border-cream/25 bg-wine-deep text-cream">
+                <div key={step.title} className="relative" data-process-step>
+                  <div
+                    data-process-icon
+                    className="relative z-10 mb-5 grid size-12 place-items-center rounded-full border border-cream/25 bg-wine-deep text-cream"
+                  >
                     <Icon className="size-4" />
                   </div>
                   <p className="font-mono text-[8px] tracking-[0.2em] text-rose/80">

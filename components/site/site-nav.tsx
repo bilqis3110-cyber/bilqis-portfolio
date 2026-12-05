@@ -126,9 +126,9 @@ export function SiteNav({ site }: { site: SiteContent }) {
             ))}
           </nav>
 
-          <div className="hidden items-center gap-3 md:flex">
+          <div className="hidden items-center gap-3 lg:flex">
             <span className="size-1.5 rounded-full bg-rose" />
-            <span className="label text-[8px] text-cream/45">
+            <span className="label whitespace-nowrap text-[8px] text-cream/45">
               Based in Gunungsindur, Indonesia
             </span>
           </div>

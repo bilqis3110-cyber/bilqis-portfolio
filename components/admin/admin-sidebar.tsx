@@ -37,8 +37,8 @@ export function AdminSidebar({
     exact ? pathname === href : pathname.startsWith(href);
 
   return (
-    <aside className="bg-ink text-paper-light md:sticky md:top-0 md:flex md:h-svh md:flex-col">
-      <div className="flex items-center justify-between gap-4 border-b border-paper-light/15 px-4 py-4 md:border-b-0 md:px-6 md:py-6">
+    <aside className="bg-ink text-paper-light lg:sticky lg:top-0 lg:flex lg:h-svh lg:flex-col">
+      <div className="flex items-center justify-between gap-4 border-b border-paper-light/15 px-4 py-4 lg:border-b-0 lg:px-6 lg:py-6">
         <Link href="/admin" className="flex items-center gap-3">
           <span className="grid size-9 place-items-center border border-paper-light/40 font-display text-xs italic">
             BKA
@@ -53,7 +53,7 @@ export function AdminSidebar({
           </span>
         </Link>
 
-        <form action={signOut} className="md:hidden">
+        <form action={signOut} className="lg:hidden">
           <button
             type="submit"
             className="grid size-10 place-items-center border border-paper-light/25 text-paper-light/70"
@@ -65,7 +65,7 @@ export function AdminSidebar({
       </div>
 
       <nav
-        className="no-scrollbar flex gap-1 overflow-x-auto border-b border-paper-light/15 px-3 py-3 md:flex-1 md:flex-col md:border-b-0 md:px-3 md:py-2"
+        className="no-scrollbar flex gap-1 overflow-x-auto border-b border-paper-light/15 px-3 py-3 lg:flex-1 lg:flex-col lg:border-b-0 lg:px-3 lg:py-2"
         aria-label="Navigasi admin"
       >
         {links.map((link) => {
@@ -77,7 +77,7 @@ export function AdminSidebar({
               key={link.href}
               href={link.href}
               className={cn(
-                "flex shrink-0 items-center gap-3 px-3 py-2.5 font-mono text-[10px] uppercase tracking-[0.14em] transition-colors md:px-4",
+                "flex shrink-0 items-center gap-3 px-3 py-2.5 font-mono text-[10px] uppercase tracking-[0.14em] transition-colors lg:px-4",
                 active
                   ? "bg-paper-light/10 text-paper-light"
                   : "text-paper-light/55 hover:bg-paper-light/5 hover:text-paper-light",
@@ -95,7 +95,7 @@ export function AdminSidebar({
         })}
       </nav>
 
-      <div className="hidden border-t border-paper-light/15 p-4 md:block md:p-6">
+      <div className="hidden border-t border-paper-light/15 p-4 lg:block lg:p-6">
         <p className="mb-2 font-mono text-[8px] uppercase tracking-[0.16em] text-paper-light/40">
           Masuk sebagai
         </p>

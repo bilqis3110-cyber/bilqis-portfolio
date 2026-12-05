@@ -568,7 +568,8 @@ html.lenis body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .gallery-track-wrap {
+  .gallery-track-wrap,
+  .works-track-wrap {
     overflow-x: auto !important;
   }
 
