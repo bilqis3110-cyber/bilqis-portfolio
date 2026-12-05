@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1500" width="1200" height="1500">
+  <defs>
+    <filter id="grain3" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.84" numOctaves="4" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.5"/></feComponentTransfer>
+      <feBlend mode="multiply" in2="SourceGraphic"/>
+    </filter>
+    <pattern id="dots3" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.5" fill="#231A13" opacity="0.2"/>
+    </pattern>
+    <pattern id="hatch3" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="10" stroke="#231A13" stroke-width="2" opacity="0.12"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="1500" fill="#F2E9DA"/>
+  <rect x="56" y="56" width="1088" height="1388" fill="none" stroke="#231A13" stroke-opacity="0.35"/>
+  <rect x="56" y="56" width="1088" height="260" fill="url(#hatch3)"/>
+
+  <!-- large rope ring, misregistered -->
+  <circle cx="608" cy="700" r="332" fill="none" stroke="#7B2D2A" stroke-width="30" opacity="0.85"/>
+  <circle cx="592" cy="688" r="332" fill="none" stroke="#4B3627" stroke-width="26"/>
+  <circle cx="592" cy="688" r="292" fill="none" stroke="#4B3627" stroke-width="4" stroke-dasharray="2 16"/>
+
+  <!-- rope twist marks -->
+  <g stroke="#F2E9DA" stroke-width="4" opacity="0.55">
+    <path d="M592 356 l14 40 M636 364 l10 40 M680 382 l6 40 M720 410 l0 40 M756 446 l-8 38 M786 490 l-14 36 M808 540 l-18 34 M824 594 l-22 30 M832 650 l-26 28 M832 706 l-26 26 M824 762 l-24 24 M808 814 l-22 22"/>
+    <path d="M592 1020 l14-40 M636 1012 l10-40 M680 994 l6-40 M720 966 l0-40 M756 930 l-8-38 M786 886 l-14-36 M808 836 l-18-34 M824 782 l-22-30 M832 726 l-26-28"/>
+  </g>
+
+  <!-- knot at base -->
+  <path d="M500 980 C520 1060 680 1060 700 980 C720 900 660 850 600 880 C540 910 480 900 500 980Z" fill="#F2E9DA" stroke="#4B3627" stroke-width="26"/>
+  <path d="M520 990 C540 1040 660 1040 680 990" fill="none" stroke="#F8F1E6" stroke-width="4" opacity="0.5"/>
+  <path d="M500 980 C470 1070 560 1120 600 1080" fill="none" stroke="#7B2D2A" stroke-width="22"/>
+  <path d="M700 980 C730 1070 640 1120 600 1080" fill="none" stroke="#7B2D2A" stroke-width="22"/>
+
+  <!-- flag -->
+  <path d="M600 380 V760" stroke="#231A13" stroke-width="16"/>
+  <path d="M600 400 L840 480 L600 560Z" fill="#7B2D2A"/>
+  <path d="M600 400 L840 480 L600 560Z" fill="url(#dots3)" opacity="0.6"/>
+  <circle cx="690" cy="478" r="26" fill="#F8F1E6"/>
+  <path d="M690 454 l8 18 20 2 -15 14 4 20 -17-10 -17 10 4-20 -15-14 20-2Z" fill="#A66B3D"/>
+
+  <!-- badges -->
+  <g transform="translate(240 1140)">
+    <rect x="-86" y="-86" width="172" height="172" fill="#F8F1E6" stroke="#231A13" stroke-width="3"/>
+    <rect x="-60" y="-60" width="120" height="120" fill="none" stroke="#A66B3D" stroke-width="2" stroke-dasharray="3 8"/>
+    <path d="M0 -42 l12 26 28 3 -21 19 6 28 -25-15 -25 15 6-28 -21-19 28-3Z" fill="#7B2D2A"/>
+  </g>
+  <g transform="translate(960 1140)">
+    <circle r="92" fill="#F8F1E6" stroke="#231A13" stroke-width="3"/>
+    <circle r="66" fill="none" stroke="#A66B3D" stroke-width="2"/>
+    <path d="M0 -50 L14 0 L0 50 L-14 0Z" fill="#4B3627"/>
+    <path d="M-50 0 H50" stroke="#231A13" stroke-width="2"/>
+    <circle r="6" fill="#7B2D2A"/>
+  </g>
+  <g transform="translate(600 1220)">
+    <path d="M-100 0 L0 -70 L100 0 L0 70Z" fill="#A66B3D"/>
+    <path d="M-58 0 L0 -40 L58 0 L0 40Z" fill="#F8F1E6"/>
+    <path d="M-20 0 H20 M0 -20 V20" stroke="#231A13" stroke-width="8"/>
+  </g>
+
+  <g font-family="monospace" fill="#231A13">
+    <text x="80" y="1400" font-size="18" letter-spacing="6" opacity="0.7">PLATE 03 — COMMAND &amp; RESPONSIBILITY</text>
+    <text x="1000" y="1400" font-size="18" letter-spacing="6" opacity="0.7">ED. 01</text>
+  </g>
+</svg>

@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1500" width="1200" height="1500">
+  <defs>
+    <filter id="grain5" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.84" numOctaves="4" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.5"/></feComponentTransfer>
+      <feBlend mode="multiply" in2="SourceGraphic"/>
+    </filter>
+    <pattern id="dots5" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.4" fill="#231A13" opacity="0.18"/>
+    </pattern>
+    <pattern id="grid5" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0 H0 V40" fill="none" stroke="#231A13" stroke-width="0.8" opacity="0.08"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="1500" fill="#F2E9DA"/>
+  <rect x="56" y="56" width="1088" height="1388" fill="none" stroke="#231A13" stroke-opacity="0.35"/>
+  <rect x="56" y="56" width="1088" height="1388" fill="url(#grid5)"/>
+
+  <!-- folder -->
+  <path d="M170 300 H470 L520 370 H1030 V1250 H170Z" fill="#A66B3D" opacity="0.9"/>
+  <path d="M200 340 H450 L490 400 H1000 V1210 H200Z" fill="#D9C8AC"/>
+  <path d="M200 440 H1000" stroke="#231A13" stroke-width="2" opacity="0.3"/>
+
+  <!-- stacked papers -->
+  <g transform="rotate(-3 600 800)">
+    <rect x="270" y="500" width="660" height="620" fill="#F8F1E6" stroke="#231A13" stroke-width="3"/>
+    <rect x="270" y="500" width="660" height="70" fill="#7B2D2A"/>
+    <g fill="#4B3627" opacity="0.45">
+      <rect x="320" y="630" width="380" height="10"/>
+      <rect x="320" y="670" width="520" height="10"/>
+      <rect x="320" y="710" width="470" height="10"/>
+      <rect x="320" y="750" width="540" height="10"/>
+      <rect x="320" y="790" width="300" height="10"/>
+    </g>
+
+    <!-- bar chart -->
+    <g transform="translate(330 850)">
+      <path d="M0 220 H480 M0 220 V0" fill="none" stroke="#231A13" stroke-width="3"/>
+      <rect x="40" y="130" width="60" height="90" fill="#7B2D2A"/>
+      <rect x="130" y="95" width="60" height="125" fill="#A66B3D"/>
+      <rect x="220" y="150" width="60" height="70" fill="#6D6A4B"/>
+      <rect x="310" y="55" width="60" height="165" fill="#4B3627"/>
+      <rect x="400" y="110" width="60" height="110" fill="#7B2D2A" opacity="0.75"/>
+      <path d="M0 220 H480" stroke="#231A13" stroke-width="3"/>
+    </g>
+  </g>
+
+  <!-- ruler -->
+  <g transform="rotate(90 940 560)">
+    <rect x="870" y="400" width="140" height="420" fill="#F8F1E6" stroke="#231A13" stroke-width="3"/>
+    <g stroke="#231A13" stroke-width="2">
+      <path d="M870 440 H920 M870 480 H920 M870 520 H900 M870 560 H920 M870 600 H900 M870 640 H920 M870 680 H900 M870 720 H920 M870 760 H900"/>
+    </g>
+  </g>
+
+  <!-- paper clip -->
+  <g transform="translate(880 1040) rotate(-18)" fill="none" stroke="#231A13" stroke-width="10">
+    <path d="M0 90 V-40 A42 42 0 0 1 84 -40 V100 A30 30 0 0 1 24 100 V-10" stroke-linecap="round"/>
+  </g>
+
+  <!-- stamp -->
+  <g transform="translate(900 260) rotate(12)">
+    <circle r="120" fill="none" stroke="#7B2D2A" stroke-width="8" opacity="0.85"/>
+    <circle r="100" fill="none" stroke="#7B2D2A" stroke-width="3" opacity="0.85" stroke-dasharray="2 8"/>
+    <path d="M0 -52 l14 34 36 2 -28 24 9 36 -31-20 -31 20 9-36 -28-24 36-2Z" fill="#7B2D2A" opacity="0.85"/>
+  </g>
+
+  <!-- pencil -->
+  <g transform="rotate(-30 300 1080)">
+    <rect x="200" y="1040" width="360" height="34" fill="#A66B3D"/>
+    <path d="M560 1040 L640 1057 L560 1074Z" fill="#F8F1E6" stroke="#231A13" stroke-width="2"/>
+    <path d="M620 1051 L640 1057 L620 1063Z" fill="#231A13"/>
+    <rect x="200" y="1040" width="46" height="34" fill="#7B2D2A"/>
+  </g>
+
+  <g font-family="monospace" fill="#231F1A">
+    <text x="80" y="1400" font-size="18" letter-spacing="6" opacity="0.7">PLATE 05 — REPORT &amp; PRECISION</text>
+    <text x="1000" y="1400" font-size="18" letter-spacing="6" opacity="0.7">ED. 01</text>
+  </g>
+</svg>

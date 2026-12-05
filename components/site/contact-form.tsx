@@ -1,0 +1,166 @@
+"use client";
+
+import { useActionState } from "react";
+import { CheckIcon } from "@/components/ui/icons";
+import { sendMessage } from "@/lib/actions/messages";
+import type { ActionState } from "@/lib/types";
+
+const initialState: ActionState = { status: "idle" };
+
+function FieldError({ id, message }: { id: string; message?: string }) {
+  if (!message) return null;
+  return (
+    <span
+      id={id}
+      className="mt-1.5 block font-mono text-[9px] uppercase tracking-[0.1em] text-oxblood"
+    >
+      {message}
+    </span>
+  );
+}
+
+export function ContactForm({ startedAt }: { startedAt: number }) {
+  const [state, formAction, pending] = useActionState(
+    sendMessage,
+    initialState,
+  );
+
+  if (state.status === "success") {
+    return (
+      <div className="border border-ink/30 bg-paper-light p-8 md:p-10">
+        <span className="grid size-12 place-items-center rounded-full bg-ink text-paper-light">
+          <CheckIcon className="size-6" />
+        </span>
+        <p className="label mt-6 mb-3 text-oxblood">Terkirim</p>
+        <p className="max-w-md font-display text-3xl leading-tight tracking-tight md:text-4xl">
+          {state.message}
+        </p>
+        <button
+          type="button"
+          onClick={() => window.location.reload()}
+          className="btn-outline mt-8"
+        >
+          Kirim pesan lain
+        </button>
+      </div>
+    );
+  }
+
+  return (
+    <form action={formAction} className="space-y-8" noValidate>
+      {state.status === "error" && state.message ? (
+        <p
+          role="alert"
+          className="border border-oxblood/40 bg-oxblood/5 px-4 py-3 font-body text-sm text-oxblood"
+        >
+          {state.message}
+        </p>
+      ) : null}
+
+      <div className="grid gap-8 sm:grid-cols-2">
+        <div>
+          <label htmlFor="contact-name" className="label">
+            Nama
+          </label>
+          <input
+            id="contact-name"
+            name="name"
+            type="text"
+            required
+            minLength={2}
+            maxLength={80}
+            autoComplete="name"
+            placeholder="Nama lengkap"
+            className="field mt-2"
+            aria-invalid={Boolean(state.errors?.name)}
+            aria-describedby={state.errors?.name ? "contact-name-error" : undefined}
+          />
+          <FieldError id="contact-name-error" message={state.errors?.name} />
+        </div>
+
+        <div>
+          <label htmlFor="contact-email" className="label">
+            Email
+          </label>
+          <input
+            id="contact-email"
+            name="email"
+            type="email"
+            required
+            maxLength={120}
+            autoComplete="email"
+            placeholder="nama@email.com"
+            className="field mt-2"
+            aria-invalid={Boolean(state.errors?.email)}
+            aria-describedby={
+              state.errors?.email ? "contact-email-error" : undefined
+            }
+          />
+          <FieldError id="contact-email-error" message={state.errors?.email} />
+        </div>
+      </div>
+
+      <div>
+        <label htmlFor="contact-subject" className="label">
+          Subjek <span className="normal-case tracking-normal">(opsional)</span>
+        </label>
+        <input
+          id="contact-subject"
+          name="subject"
+          type="text"
+          maxLength={120}
+          placeholder="Undangan MC, kolaborasi, atau sapaan"
+          className="field mt-2"
+          aria-invalid={Boolean(state.errors?.subject)}
+          aria-describedby={
+            state.errors?.subject ? "contact-subject-error" : undefined
+          }
+        />
+        <FieldError id="contact-subject-error" message={state.errors?.subject} />
+      </div>
+
+      <div>
+        <label htmlFor="contact-message" className="label">
+          Pesan
+        </label>
+        <textarea
+          id="contact-message"
+          name="message"
+          required
+          minLength={10}
+          maxLength={2000}
+          rows={6}
+          placeholder="Ceritakan acara, ide, atau pertanyaanmu."
+          className="field mt-2 resize-y"
+          aria-invalid={Boolean(state.errors?.message)}
+          aria-describedby={
+            state.errors?.message ? "contact-message-error" : undefined
+          }
+        />
+        <FieldError id="contact-message-error" message={state.errors?.message} />
+      </div>
+
+      <div className="hidden" aria-hidden="true">
+        <label htmlFor="contact-website">Website</label>
+        <input
+          id="contact-website"
+          name="website"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+        />
+      </div>
+      <input type="hidden" name="startedAt" value={startedAt} />
+
+      <div className="flex flex-col gap-4 border-t border-ink/20 pt-5 sm:flex-row sm:items-center sm:justify-between">
+        <p className="max-w-xs font-body text-sm italic leading-snug text-cocoa">
+          Data hanya dipakai untuk membalas pesan. Tidak ada daftar email.
+        </p>
+        <button type="submit" disabled={pending} className="btn-stamp disabled:opacity-50">
+          {pending ? "Mengirim…" : "Kirim pesan"}
+          <CheckIcon className="size-4" />
+        </button>
+      </div>
+    </form>
+  );
+}

@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1500" width="1200" height="1500">
+  <defs>
+    <filter id="grain4" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.86" numOctaves="4" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.5"/></feComponentTransfer>
+      <feBlend mode="multiply" in2="SourceGraphic"/>
+    </filter>
+    <pattern id="dots4" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.4" fill="#231A13" opacity="0.18"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="1500" fill="#F2E9DA"/>
+  <rect x="56" y="56" width="1088" height="1388" fill="none" stroke="#231A13" stroke-opacity="0.35"/>
+
+  <!-- arch -->
+  <path d="M240 1250 V660 A360 360 0 0 1 960 660 V1250Z" fill="#E8DCC7"/>
+  <path d="M300 1250 V680 A300 300 0 0 1 900 680 V1250Z" fill="#F8F1E6"/>
+  <path d="M300 1250 V680 A300 300 0 0 1 900 680 V1250" fill="none" stroke="#A66B3D" stroke-width="3" stroke-dasharray="2 12"/>
+
+  <!-- sun -->
+  <circle cx="600" cy="470" r="96" fill="#A66B3D" opacity="0.85"/>
+  <circle cx="600" cy="470" r="96" fill="url(#dots4)"/>
+
+  <!-- open book -->
+  <g transform="translate(600 900)">
+    <path d="M-380 80 C-260 10 -130 10 0 70 C130 10 260 10 380 80 L380 250 C260 180 130 180 0 240 C-130 180 -260 180 -380 250Z" fill="#231A13"/>
+    <path d="M-350 60 C-240 0 -120 0 0 55 C120 0 240 0 350 60 L350 205 C240 145 120 145 0 200 C-120 145 -240 145 -350 205Z" fill="#F2E9DA"/>
+    <path d="M0 60 V200" stroke="#231A13" stroke-width="3"/>
+    <g stroke="#4B3627" stroke-width="3" opacity="0.4">
+      <path d="M-300 90 C-210 50 -120 50 -40 82 M-300 120 C-210 80 -120 80 -40 112 M-300 150 C-210 110 -120 110 -40 142"/>
+      <path d="M300 90 C210 50 120 50 40 82 M300 120 C210 80 120 80 40 112 M300 150 C210 110 120 110 40 142"/>
+    </g>
+  </g>
+
+  <!-- pen -->
+  <g transform="rotate(-38 820 640)">
+    <rect x="770" y="380" width="44" height="330" fill="#7B2D2A"/>
+    <rect x="770" y="380" width="44" height="70" fill="#231A13"/>
+    <path d="M792 710 L810 790 L774 710Z" fill="#231A13"/>
+    <path d="M786 380 h12 v24 h-12z" fill="#A66B3D"/>
+  </g>
+
+  <!-- floating sheets -->
+  <g transform="rotate(9 280 430)">
+    <rect x="160" y="300" width="220" height="280" fill="#F8F1E6" stroke="#231A13" stroke-width="2"/>
+    <g stroke="#4B3627" stroke-width="2" opacity="0.35">
+      <path d="M195 350 H345 M195 385 H345 M195 420 H310 M195 455 H330 M195 490 H290"/>
+    </g>
+  </g>
+  <g transform="rotate(-7 930 390)">
+    <rect x="840" y="250" width="180" height="230" fill="#D9C8AC" stroke="#231A13" stroke-width="2"/>
+    <g stroke="#231A13" stroke-width="2" opacity="0.3">
+      <path d="M870 300 H990 M870 335 H990 M870 370 H950"/>
+    </g>
+  </g>
+
+  <!-- waveform -->
+  <g transform="translate(0 1170)" stroke="#7B2D2A" stroke-width="4" stroke-linecap="square">
+    <path d="M200 60 H1000" opacity="0.25"/>
+    <path d="M200 60 l20-40 20 80 20-110 20 140 20-90 20 50 20-70 20 110 20-80 20 40 20-60 20 80 20-50 20 30 20-90 20 120 20-70 20 40 20-60 20 70 20-30 20 50 20-80 20 60 20-40 20 20 20-50 20 40 20-20 20 10" fill="none"/>
+  </g>
+
+  <g font-family="monospace" fill="#231A13">
+    <text x="80" y="1400" font-size="18" letter-spacing="6" opacity="0.7">PLATE 04 — TEXT &amp; PAUSE</text>
+    <text x="1000" y="1400" font-size="18" letter-spacing="6" opacity="0.7">ED. 01</text>
+  </g>
+</svg>

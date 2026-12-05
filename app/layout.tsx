@@ -37,6 +37,11 @@ export const metadata: Metadata = {
     description:
       "Dari panggung seminar hingga barisan Pramuka. Portofolio Bilqis Keysa Abiyana.",
   },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true },
+  },
 };
 
 export const viewport: Viewport = {
@@ -48,10 +53,11 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="id">
-      <body
-        className={`${fraunces.variable} ${newsreader.variable} ${dmMono.variable} antialiased`}
-      >
+    <html
+      lang="id"
+      className={`${fraunces.variable} ${newsreader.variable} ${dmMono.variable}`}
+    >
+      <body className="antialiased">
         {children}
       </body>
     </html>

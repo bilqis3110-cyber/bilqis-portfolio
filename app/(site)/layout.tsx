@@ -1,5 +1,54 @@
-export default function SiteLayout({
+import { getSiteContent } from "@/lib/data";
+import { Cursor } from "@/components/site/cursor";
+import { SiteFooter } from "@/components/site/site-footer";
+import { SiteNav } from "@/components/site/site-nav";
+import { SmoothScroll } from "@/components/site/smooth-scroll";
+
+export const revalidate = 60;
+
+export default async function SiteLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
-  return <main id="konten">{children}</main>;
+  const site = await getSiteContent();
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: site.display_name,
+    description: site.tagline,
+    url: siteUrl,
+    image: site.portrait_url ?? `${siteUrl}/opengraph-image`,
+    jobTitle: "Pelajar",
+    alumniOf: {
+      "@type": "EducationalOrganization",
+      name: site.school,
+    },
+    knowsAbout: site.skills.map((skill) => skill.label),
+    knowsLanguage: ["id", "en"],
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: site.location,
+      addressCountry: "ID",
+    },
+  };
+
+  return (
+    <SmoothScroll>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <a
+        href="#konten"
+        className="sr-only z-[120] bg-ink px-4 py-3 font-mono text-xs uppercase tracking-widest text-paper-light focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+      >
+        Lewati ke konten
+      </a>
+      <div className="paper-grain" aria-hidden="true" />
+      <Cursor />
+      <SiteNav site={site} />
+      <main id="konten">{children}</main>
+      <SiteFooter site={site} />
+    </SmoothScroll>
+  );
 }

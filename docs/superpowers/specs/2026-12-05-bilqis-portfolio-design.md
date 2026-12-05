@@ -64,13 +64,23 @@ editable in admin.
   bahasa Inggris fasih, cepat mempelajari hal baru, eksplorasi banyak hal.
 - **Personality:** tanggung jawab tinggi, percaya diri, pembelajar cepat.
 
+All narrative copy (hero, manifesto, about, values, availability note) is
+stored in `site_content` and editable in admin. Structural labels and the
+masthead wordmark are design, not content. Social channels (email,
+Instagram, WhatsApp) render only when filled; the contact form is always
+available, so no placeholder handles are ever published.
+
 ### Seed works (editable)
 
 1. **Master of Ceremony — Seminar Sekolah** (MC, 2025)
-2. **Monolog: Suara yang Tak Pulang** (Pertunjukan, 2025)
-3. **Puisi: Tanah yang Menyimpan Nama** (Sastra, 2025)
+2. **Monolog di Panggung Sekolah** (Pertunjukan, 2025)
+3. **Pembacaan Puisi di Panggung Sekolah** (Sastra, 2025)
 4. **Laporan Pertanggungjawaban Pramuka 2025/2026** (Organisasi, 2026)
 5. **LDKS 2025 — Divisi Acara** (Kepanitiaan, 2025)
+
+No specific literary titles are invented; the monolog and poetry entries
+describe the documented performances. All narrative copy is written from
+the facts Bilqis supplied and remains editable in admin.
 
 ### Gallery seed
 
@@ -165,9 +175,15 @@ Admin (Supabase Auth):
 - `/admin/profil` — hero copy, manifesto, contact/socials, portrait,
   skills, timeline.
 - `/admin/pesan` — inbox, mark read, delete.
+- `/admin/akun` — change password for the signed-in admin, guidance to
+  keep recovery in the Supabase dashboard.
 
 Nav labels: **Tentang · Karya · Galeri · Kontak** + monogram home.
 Footer: big wordmark, admin link, credits, year.
+
+Work-detail image galleries are plate-numbered with alt text derived from
+the work title; per-image captions live only in the standalone gallery,
+where the `gallery` table supports them.
 
 ## 8. Data model & security
 
@@ -175,9 +191,9 @@ Supabase Postgres, single-row `site_content`, plus:
 
 ```sql
 site_content(id=1, display_name, tagline, hero_kicker, hero_quote,
-  manifesto_lead, manifesto_body, pull_quote, portrait_url, email,
-  instagram, whatsapp, location, school, period, skills jsonb,
-  updated_at)
+  manifesto_lead, manifesto_body, pull_quote, about_lead, about_body,
+  principles jsonb, availability, portrait_url, email, instagram, whatsapp,
+  location, school, period, skills jsonb, updated_at)
 
 works(id uuid, title, slug unique, category, year, excerpt, description,
   cover_url, gallery_urls text[], featured bool, published bool,

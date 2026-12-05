@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1500" width="1200" height="1500">
+  <defs>
+    <filter id="grain2" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="4" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.5"/></feComponentTransfer>
+      <feBlend mode="multiply" in2="SourceGraphic"/>
+    </filter>
+    <pattern id="dots2" width="14" height="14" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.6" fill="#231A13" opacity="0.18"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="1500" fill="#F2E9DA"/>
+  <rect x="56" y="56" width="1088" height="1388" fill="none" stroke="#231A13" stroke-opacity="0.35"/>
+
+  <!-- sky -->
+  <rect x="56" y="56" width="1088" height="640" fill="#E8DCC7"/>
+  <circle cx="870" cy="290" r="118" fill="#A66B3D" opacity="0.92"/>
+  <circle cx="870" cy="290" r="118" fill="url(#dots2)"/>
+
+  <!-- hills -->
+  <path d="M56 760 C240 620 360 700 520 680 C700 658 860 720 1144 600 V900 H56Z" fill="#6D6A4B" opacity="0.9"/>
+  <path d="M56 850 C260 760 420 830 620 790 C820 750 980 820 1144 760 V1000 H56Z" fill="#4B3627" opacity="0.95"/>
+  <path d="M56 980 C280 920 500 990 760 950 C940 922 1060 950 1144 930 V1444 H56Z" fill="#231A13"/>
+
+  <!-- stars -->
+  <g fill="#F8F1E6" opacity="0.8">
+    <circle cx="250" cy="220" r="3"/><circle cx="330" cy="330" r="2"/>
+    <circle cx="460" cy="190" r="2.5"/><circle cx="620" cy="280" r="2"/>
+    <circle cx="720" cy="170" r="2.5"/><circle cx="1010" cy="200" r="2"/>
+  </g>
+
+  <!-- pines -->
+  <g fill="#231A13">
+    <path d="M180 810 L260 560 L340 810Z"/>
+    <path d="M260 810 V900 H300 V810Z"/>
+    <path d="M340 830 L440 520 L540 830Z"/>
+    <path d="M440 830 V920 H480 V830Z"/>
+    <path d="M940 810 L1030 540 L1120 810Z"/>
+    <path d="M1030 810 V900 H1070 V810Z"/>
+  </g>
+  <g fill="#7B2D2A" opacity="0.9">
+    <path d="M210 810 L260 630 L310 810Z"/>
+    <path d="M390 830 L440 600 L490 830Z"/>
+    <path d="M990 810 L1030 620 L1070 810Z"/>
+  </g>
+
+  <!-- tent -->
+  <path d="M430 1130 L600 830 L770 1130Z" fill="#F8F1E6"/>
+  <path d="M600 830 L770 1130 H600Z" fill="#D9C8AC"/>
+  <path d="M600 900 L690 1130 H600Z" fill="#7B2D2A" opacity="0.9"/>
+  <path d="M600 830 V1130" stroke="#231A13" stroke-width="3"/>
+  <path d="M430 1130 H770" stroke="#231A13" stroke-width="16"/>
+  <path d="M600 830 l-18 40 36 0Z" fill="#A66B3D"/>
+
+  <!-- campfire -->
+  <g transform="translate(900 1120)">
+    <path d="M-90 0 H90" stroke="#F2E9DA" stroke-width="12"/>
+    <path d="M-30 0 C-70 -20 -60 -80 -20 -120 C-10 -70 20 -60 10 -100 C50 -60 50 -10 0 0Z" fill="#A66B3D"/>
+    <path d="M-10 0 C-30 -20 -20 -55 0 -78 C10 -50 28 -40 16 -10Z" fill="#F8F1E6"/>
+    <path d="M-70 0 L-40 -34 M70 0 L40 -34" stroke="#F2E9DA" stroke-width="8"/>
+  </g>
+
+  <!-- compass -->
+  <g transform="translate(260 1180)">
+    <circle r="90" fill="#F8F1E6" stroke="#231A13" stroke-width="3"/>
+    <circle r="70" fill="none" stroke="#A66B3D" stroke-width="2" stroke-dasharray="2 10"/>
+    <path d="M0 -58 L18 0 L0 58 L-18 0Z" fill="#7B2D2A"/>
+    <path d="M0 -58 L0 58" stroke="#231A13" stroke-width="2"/>
+    <circle r="5" fill="#231A13"/>
+  </g>
+
+  <g font-family="monospace" fill="#F2E9DA">
+    <text x="80" y="1400" font-size="18" letter-spacing="6" opacity="0.75">PLATE 02 — NATURE &amp; LEADERSHIP</text>
+    <text x="1000" y="1400" font-size="18" letter-spacing="6" opacity="0.75">ED. 01</text>
+  </g>
+</svg>

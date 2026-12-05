@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1500" width="1200" height="1500">
+  <defs>
+    <filter id="grain1" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="4" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.5"/></feComponentTransfer>
+      <feBlend mode="multiply" in2="SourceGraphic"/>
+    </filter>
+    <pattern id="dots1" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.4" fill="#231A13" opacity="0.2"/>
+    </pattern>
+    <linearGradient id="fade1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F8F1E6"/>
+      <stop offset="1" stop-color="#D9C8AC"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="1500" fill="#F2E9DA"/>
+  <rect x="56" y="56" width="1088" height="1388" fill="none" stroke="#231A13" stroke-opacity="0.35"/>
+
+  <!-- spotlight -->
+  <path d="M520 120 L310 980 L890 980 L680 120Z" fill="#F8F1E6" opacity="0.9"/>
+  <path d="M600 120 L470 980 L730 980Z" fill="#D9C8AC" opacity="0.55"/>
+
+  <!-- curtains -->
+  <path d="M56 56 H300 C250 300 320 470 260 700 C220 900 300 1180 240 1444 H56Z" fill="#7B2D2A" opacity="0.9"/>
+  <path d="M150 56 C110 300 220 480 150 720 C100 940 190 1200 130 1444" fill="none" stroke="#F2E9DA" stroke-width="3" opacity="0.35"/>
+  <path d="M240 56 C200 280 300 500 240 740 C200 960 280 1220 220 1444" fill="none" stroke="#F2E9DA" stroke-width="2" opacity="0.25"/>
+  <path d="M1144 56 H900 C950 300 880 470 940 700 C980 900 900 1180 960 1444 H1144Z" fill="#7B2D2A" opacity="0.9"/>
+  <path d="M1050 56 C1090 300 980 480 1050 720 C1100 940 1010 1200 1070 1444" fill="none" stroke="#F2E9DA" stroke-width="3" opacity="0.35"/>
+
+  <!-- halo -->
+  <circle cx="600" cy="640" r="330" fill="url(#dots1)" opacity="0.7"/>
+  <circle cx="600" cy="640" r="330" fill="none" stroke="#A66B3D" stroke-width="2" stroke-dasharray="3 14"/>
+
+  <!-- microphone -->
+  <rect x="585" y="700" width="30" height="430" fill="#231A13"/>
+  <path d="M470 1130 H730" stroke="#231A13" stroke-width="26" stroke-linecap="square"/>
+  <path d="M500 1138 L450 1230 M700 1138 L750 1230" stroke="#231A13" stroke-width="16"/>
+  <ellipse cx="600" cy="560" rx="132" ry="180" fill="#231A13"/>
+  <ellipse cx="600" cy="560" rx="96" ry="146" fill="url(#dots1)" opacity="0.8"/>
+  <ellipse cx="600" cy="560" rx="96" ry="146" fill="none" stroke="#A66B3D" stroke-width="3"/>
+  <path d="M538 460 C560 520 560 600 538 660 M600 420 V700 M662 460 C640 520 640 600 662 660" stroke="#F2E9DA" stroke-width="4" opacity="0.55"/>
+  <rect x="548" y="742" width="104" height="26" fill="#A66B3D"/>
+  <path d="M600 768 V700" stroke="#231A13" stroke-width="26"/>
+
+  <!-- stars -->
+  <g fill="#F8F1E6" opacity="0.9">
+    <path d="M360 250 l10 26 26 10 -26 10 -10 26 -10-26 -26-10 26-10Z"/>
+    <path d="M840 220 l7 18 18 7 -18 7 -7 18 -7-18 -18-7 18-7Z"/>
+    <path d="M790 420 l5 14 14 5 -14 5 -5 14 -5-14 -14-5 14-5Z"/>
+  </g>
+
+  <!-- tickets -->
+  <g transform="rotate(-8 300 1210)">
+    <rect x="170" y="1160" width="250" height="110" fill="#F8F1E6" stroke="#231A13" stroke-width="2"/>
+    <path d="M220 1160 V1270 M300 1160 V1270" stroke="#A66B3D" stroke-width="2" stroke-dasharray="2 8"/>
+  </g>
+
+  <g font-family="monospace" fill="#231A13">
+    <text x="80" y="1400" font-size="18" letter-spacing="6" opacity="0.7">PLATE 01 — STAGE &amp; VOICE</text>
+    <text x="1000" y="1400" font-size="18" letter-spacing="6" opacity="0.7">ED. 01</text>
+  </g>
+</svg>

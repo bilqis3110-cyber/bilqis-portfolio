@@ -134,7 +134,7 @@
   .display-hero {
     font-family: var(--font-display), Georgia, serif;
     font-size: clamp(3.6rem, 11.6vw, 12.5rem);
-    line-height: 0.83;
+    line-height: 0.9;
     letter-spacing: -0.045em;
     font-weight: 430;
   }
@@ -145,6 +145,14 @@
     line-height: 0.92;
     letter-spacing: -0.035em;
     font-weight: 440;
+  }
+
+  .display-page {
+    font-family: var(--font-display), Georgia, serif;
+    font-size: clamp(2rem, 8.5vw, 9rem);
+    line-height: 0.9;
+    letter-spacing: -0.045em;
+    font-weight: 430;
   }
 
   .display-quote {
@@ -320,6 +328,11 @@
     font-weight: 600;
   }
 
+  .admin-card {
+    border: 1px solid color-mix(in srgb, var(--color-ink) 18%, transparent);
+    background: var(--color-paper-light);
+  }
+
   .marquee-track {
     display: flex;
     width: max-content;
@@ -365,6 +378,19 @@
   }
 }
 
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
 @keyframes marquee {
   from {
     transform: translate3d(0, 0, 0);
@@ -394,6 +420,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .gallery-track-wrap {
+    overflow-x: auto !important;
+  }
+
   *,
   *::before,
   *::after {
