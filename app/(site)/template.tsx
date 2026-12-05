@@ -40,6 +40,12 @@ export default function SiteTemplate({
         "-=0.55",
       );
 
+    timeline.eventCallback("onComplete", () => {
+      // A leftover transform creates a containing block for fixed overlays
+      // (lightbox, mobile menu). Clear it once the curtain is open.
+      gsap.set(content, { clearProps: "transform" });
+    });
+
     return () => {
       timeline.kill();
     };
