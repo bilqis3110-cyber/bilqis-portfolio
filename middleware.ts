@@ -29,37 +29,59 @@ export async function middleware(request: NextRequest) {
     },
   });
 
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  let userId: string | null = null;
+  let staleSession = false;
+
+  try {
+    const {
+      data: { user },
+      error,
+    } = await supabase.auth.getUser();
+    userId = user?.id ?? null;
+    if (error) staleSession = true;
+  } catch {
+    // A revoked/expired refresh token makes getUser throw. Treat it as a
+    // signed-out visitor and drop the dead cookies so login starts clean.
+    staleSession = true;
+  }
+
+  const withClearedSession = (target: NextResponse) => {
+    if (!staleSession) return target;
+    for (const { name } of request.cookies.getAll()) {
+      if (name.startsWith("sb-") && name.includes("auth-token")) {
+        target.cookies.delete(name);
+      }
+    }
+    return target;
+  };
 
   const isLogin = request.nextUrl.pathname === "/admin/login";
 
-  if (!user && !isLogin) {
+  if (!userId && !isLogin) {
     const loginUrl = request.nextUrl.clone();
     loginUrl.pathname = "/admin/login";
     loginUrl.search = "";
     loginUrl.searchParams.set("next", request.nextUrl.pathname);
-    return NextResponse.redirect(loginUrl);
+    return withClearedSession(NextResponse.redirect(loginUrl));
   }
 
-  if (user && user.id !== ADMIN_USER_ID) {
-    if (isLogin) return response;
+  if (userId && userId !== ADMIN_USER_ID) {
+    if (isLogin) return withClearedSession(response);
     const loginUrl = request.nextUrl.clone();
     loginUrl.pathname = "/admin/login";
     loginUrl.search = "";
     loginUrl.searchParams.set("forbidden", "1");
-    return NextResponse.redirect(loginUrl);
+    return withClearedSession(NextResponse.redirect(loginUrl));
   }
 
-  if (user && user.id === ADMIN_USER_ID && isLogin) {
+  if (userId === ADMIN_USER_ID && isLogin) {
     const adminUrl = request.nextUrl.clone();
     adminUrl.pathname = "/admin";
     adminUrl.search = "";
-    return NextResponse.redirect(adminUrl);
+    return withClearedSession(NextResponse.redirect(adminUrl));
   }
 
-  return response;
+  return withClearedSession(response);
 }
 
 export const config = {
