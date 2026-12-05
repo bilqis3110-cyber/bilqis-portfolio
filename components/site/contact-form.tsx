@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useEffect, useState } from "react";
 import { CheckIcon } from "@/components/ui/icons";
 import { sendMessage } from "@/lib/actions/messages";
 import type { ActionState } from "@/lib/types";
@@ -19,11 +19,16 @@ function FieldError({ id, message }: { id: string; message?: string }) {
   );
 }
 
-export function ContactForm({ startedAt }: { startedAt: number }) {
+export function ContactForm({ serverStartedAt }: { serverStartedAt: number }) {
   const [state, formAction, pending] = useActionState(
     sendMessage,
     initialState,
   );
+  const [startedAt, setStartedAt] = useState(serverStartedAt);
+
+  useEffect(() => {
+    setStartedAt(Date.now());
+  }, []);
 
   if (state.status === "success") {
     return (

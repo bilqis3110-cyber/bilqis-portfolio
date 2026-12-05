@@ -36,6 +36,9 @@ export default function SiteTemplate({
 
     if (bootHandled.current) return;
 
+    curtain.style.display = "flex";
+    gsap.set(curtain, { yPercent: 0 });
+
     const timeline = gsap.timeline({
       defaults: { ease: "power4.inOut" },
     });
@@ -70,6 +73,7 @@ export default function SiteTemplate({
       <div
         ref={curtainRef}
         className="page-curtain pointer-events-none fixed inset-0 z-[95] flex flex-col justify-between bg-ink px-6 py-8 text-paper-light md:px-12"
+        style={{ display: "none" }}
         aria-hidden="true"
       >
         <div className="flex items-start justify-between">

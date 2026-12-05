@@ -95,9 +95,16 @@ export async function updateExperiences(
   _previous: ActionState,
   formData: FormData,
 ): Promise<ActionState> {
-  const parsed = experienceListSchema.safeParse(
-    parseJsonArray(formData.get("experiences")),
-  );
+  const raw = formData.get("experiences");
+
+  if (typeof raw !== "string" || raw.trim() === "") {
+    return {
+      status: "error",
+      message: "Data kronik tidak terkirim. Muat ulang lalu coba lagi.",
+    };
+  }
+
+  const parsed = experienceListSchema.safeParse(parseJsonArray(raw));
 
   if (!parsed.success) {
     return {
@@ -119,22 +126,20 @@ export async function updateExperiences(
   }
 
   const existingIds = new Set((existing ?? []).map((row) => row.id as string));
-  const submittedIds = new Set(rows.map((row) => row.id).filter(Boolean));
+  const submittedIds = new Set(rows.map((row) => row.id));
 
   for (const [index, row] of rows.entries()) {
-    const payload = {
-      year: row.year,
-      title: row.title,
-      role: row.role?.trim() ? row.role.trim() : null,
-      description: row.description?.trim() ? row.description.trim() : null,
-      sort_order: row.sort_order || index + 1,
-    };
-
-    const query = row.id
-      ? supabase.from("experiences").update(payload).eq("id", row.id)
-      : supabase.from("experiences").insert(payload);
-
-    const { error } = await query;
+    const { error } = await supabase.from("experiences").upsert(
+      {
+        id: row.id,
+        year: row.year,
+        title: row.title,
+        role: row.role?.trim() ? row.role.trim() : null,
+        description: row.description?.trim() ? row.description.trim() : null,
+        sort_order: index + 1,
+      },
+      { onConflict: "id" },
+    );
 
     if (error) {
       console.error("updateExperiences row failed", error);

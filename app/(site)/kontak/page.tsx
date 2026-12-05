@@ -9,6 +9,7 @@ import { ContactForm } from "@/components/site/contact-form";
 import { PageHeader } from "@/components/site/page-header";
 import { Seal } from "@/components/ui/seal";
 import { getSiteContent } from "@/lib/data";
+import { instagramHref, whatsappHref } from "@/lib/links";
 
 export const revalidate = 60;
 
@@ -18,16 +19,6 @@ export const metadata: Metadata = {
     "Hubungi Bilqis Keysa Abiyana untuk undangan MC, kolaborasi pertunjukan, kepanitiaan, atau percakapan.",
   alternates: { canonical: "/kontak" },
 };
-
-function instagramHref(value: string) {
-  if (/^https?:\/\//.test(value)) return value;
-  return `https://instagram.com/${value.replace(/^@/, "")}`;
-}
-
-function whatsappHref(value: string) {
-  const digits = value.replace(/\D/g, "");
-  return digits.length >= 10 ? `https://wa.me/${digits}` : null;
-}
 
 export default async function KontakPage() {
   const site = await getSiteContent();
@@ -76,7 +67,7 @@ export default async function KontakPage() {
                 Aman & langsung ke inbox
               </p>
             </div>
-            <ContactForm startedAt={Date.now()} />
+            <ContactForm serverStartedAt={Date.now()} />
           </div>
 
           <aside className="md:col-span-4 md:col-start-9">

@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { CloseIcon, MenuIcon } from "@/components/ui/icons";
+import { instagramHref } from "@/lib/links";
 import { cn } from "@/lib/utils";
 import type { SiteContent } from "@/lib/types";
 
@@ -185,7 +186,7 @@ export function SiteNav({ site }: { site: SiteContent }) {
             {site.instagram ? (
               <a
                 className="label link-sweep"
-                href={site.instagram}
+                href={instagramHref(site.instagram)}
                 target="_blank"
                 rel="noreferrer"
               >

@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createServerClient } from "@supabase/ssr";
+import { ADMIN_USER_ID } from "@/lib/admin-id";
 
 export async function middleware(request: NextRequest) {
   let response = NextResponse.next({ request });
@@ -42,7 +43,16 @@ export async function middleware(request: NextRequest) {
     return NextResponse.redirect(loginUrl);
   }
 
-  if (user && isLogin) {
+  if (user && user.id !== ADMIN_USER_ID) {
+    if (isLogin) return response;
+    const loginUrl = request.nextUrl.clone();
+    loginUrl.pathname = "/admin/login";
+    loginUrl.search = "";
+    loginUrl.searchParams.set("forbidden", "1");
+    return NextResponse.redirect(loginUrl);
+  }
+
+  if (user && user.id === ADMIN_USER_ID && isLogin) {
     const adminUrl = request.nextUrl.clone();
     adminUrl.pathname = "/admin";
     adminUrl.search = "";

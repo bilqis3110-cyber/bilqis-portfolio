@@ -91,7 +91,7 @@ export const gallerySchema = z.object({
 });
 
 export const experienceRowSchema = z.object({
-  id: z.string().uuid().optional(),
+  id: z.string().uuid(),
   year: requiredText(1, 40),
   title: requiredText(1, 120),
   role: optionalText(120),

@@ -6,13 +6,20 @@ The site runs on **Vercel**, talks to **Supabase**, and lives in a
 ## 1. Supabase
 
 1. Project: `bilqis3110-cyber's Project` (ref `naogrpekyksaubvlvzqs`).
-2. SQL editor: `supabase/migrations/0001_init.sql`, then `supabase/seed.sql`.
-3. Storage bucket `portfolio` is public for reads and writable only by
-   authenticated users.
-4. Admin user: Authentication → Users. The account is auto-confirmed.
-5. Project Settings → API:
+2. SQL editor: `supabase/migrations/0001_init.sql`, then
+   `0002_lock_admin.sql`, then `supabase/seed.sql`.
+   - `0002_lock_admin.sql` scopes every privileged RLS policy to the single
+     admin UID. Re-run it with the new UID if the auth user is recreated.
+3. **Disable public signups:** Authentication → Sign In / Providers →
+   User Signups → turn off “Allow new users to sign up”. Required.
+4. Storage bucket `portfolio` is public for reads and writable only by the
+   admin.
+5. Admin user: Authentication → Users. The account is auto-confirmed.
+   Copy its UID into `ADMIN_USER_ID`.
+6. Project Settings → API:
    - Project URL → `NEXT_PUBLIC_SUPABASE_URL`
    - Publishable/anon key → `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+   - Admin UID → `ADMIN_USER_ID` (server-only)
 
 Never put the secret/service-role key in this repo or in a
 `NEXT_PUBLIC_*` variable. The app does not need it: image uploads run from
@@ -38,6 +45,7 @@ Repository: `https://github.com/bilqis3110-cyber/bilqis-portfolio`.
    - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
    - `NEXT_PUBLIC_SITE_URL` = the production URL
      (`https://bilqis-portfolio-six.vercel.app`)
+   - `ADMIN_USER_ID` = the auth user's UID
 4. Deploy. If the production URL differs, update `NEXT_PUBLIC_SITE_URL`
    and redeploy so canonical URLs, sitemap and OG metadata are correct.
 5. Add the custom domain in Vercel → Settings → Domains when ready.

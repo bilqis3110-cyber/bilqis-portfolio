@@ -37,6 +37,7 @@ Supabase (`@supabase/ssr`) · GSAP 3 + ScrollTrigger · Lenis · zod · Vitest.
 npm install
 cp .env.example .env.local
 # fill NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY
+# fill ADMIN_USER_ID with the Supabase Auth user's UID
 npm run dev
 ```
 
@@ -44,10 +45,12 @@ npm run dev
 
 1. Create a Supabase project.
 2. Run `supabase/migrations/0001_init.sql` in the SQL editor.
-3. Run `supabase/seed.sql` in the SQL editor.
-4. Create the admin user in **Authentication → Users → Add user**
-   (auto-confirm on).
-5. Copy the project URL and publishable/anon key into `.env.local`.
+3. Run `supabase/migrations/0002_lock_admin.sql` (replace the admin UID if needed).
+4. Run `supabase/seed.sql` in the SQL editor.
+5. Create the admin user in **Authentication → Users → Add user**
+   (auto-confirm on), then disable public signups under
+   **Authentication → Sign In / Providers → User Signups**.
+6. Copy the project URL, publishable/anon key, and admin UID into `.env.local`.
 
 The storage bucket `portfolio` is created by the migration.
 

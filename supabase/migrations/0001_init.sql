@@ -1,5 +1,9 @@
 -- 0001_init.sql — Bilqis portfolio schema
 -- Run in Supabase SQL Editor (or `supabase db push`).
+--
+-- IMPORTANT: run 0002_lock_admin.sql afterwards. It scopes every privileged
+-- policy to the single admin UID. 0001 alone uses the broader `authenticated`
+-- role and must not be used as the final production policy set.
 
 create extension if not exists pgcrypto;
 

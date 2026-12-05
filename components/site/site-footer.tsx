@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight } from "@/components/ui/icons";
+import { instagramHref } from "@/lib/links";
 import type { SiteContent } from "@/lib/types";
 
 const links = [
@@ -61,7 +62,7 @@ export function SiteFooter({ site }: { site: SiteContent }) {
                 <li>
                   <a
                     className="link-sweep"
-                    href={site.instagram}
+                    href={instagramHref(site.instagram)}
                     target="_blank"
                     rel="noreferrer"
                   >

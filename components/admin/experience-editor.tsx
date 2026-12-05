@@ -13,7 +13,7 @@ import type { ActionState, Experience } from "@/lib/types";
 const initialState: ActionState = { status: "idle" };
 
 type Row = {
-  id?: string;
+  id: string;
   year: string;
   title: string;
   role: string;
@@ -54,7 +54,21 @@ export function ExperienceEditor({
     if (target < 0 || target >= rows.length) return;
     const copy = [...rows];
     [copy[index], copy[target]] = [copy[target], copy[index]];
-    setRows(copy);
+    setRows(copy.map((row, rowIndex) => ({ ...row, sort_order: rowIndex + 1 })));
+  }
+
+  function addRow() {
+    setRows((list) => [
+      ...list,
+      {
+        id: crypto.randomUUID(),
+        year: "",
+        title: "",
+        role: "",
+        description: "",
+        sort_order: list.length + 1,
+      },
+    ]);
   }
 
   return (
@@ -65,24 +79,13 @@ export function ExperienceEditor({
             Kronik perjalanan
           </h2>
           <p className="mt-1.5 max-w-xl font-body text-sm leading-snug text-cocoa">
-            Urutan baris mengikuti kolom “Urutan”. Tampil di beranda dan halaman
-            Tentang.
+            Urutan mengikuti posisi baris. Gunakan panah untuk menggeser. Tampil
+            di beranda dan halaman Tentang.
           </p>
         </div>
         <button
           type="button"
-          onClick={() =>
-            setRows((list) => [
-              ...list,
-              {
-                year: "",
-                title: "",
-                role: "",
-                description: "",
-                sort_order: list.length + 1,
-              },
-            ])
-          }
+          onClick={addRow}
           className="btn-outline px-3 py-2 text-[9px]"
         >
           Tambah baris
@@ -110,7 +113,7 @@ export function ExperienceEditor({
       <div className="space-y-3">
         {rows.map((row, index) => (
           <div
-            key={row.id ?? `new-${index}`}
+            key={row.id}
             className="grid gap-3 border border-ink/15 bg-paper-light p-3 md:grid-cols-12"
           >
             <div className="md:col-span-2">
@@ -133,7 +136,7 @@ export function ExperienceEditor({
                 className="field-boxed"
               />
             </div>
-            <div className="md:col-span-4">
+            <div className="md:col-span-3">
               <label className="label mb-1.5 block">Peran</label>
               <input
                 value={row.role}
@@ -143,42 +146,47 @@ export function ExperienceEditor({
                 className="field-boxed"
               />
             </div>
-            <div className="md:col-span-1">
-              <label className="label mb-1.5 block">Urutan</label>
-              <input
-                type="number"
-                min={0}
-                max={9999}
-                value={row.sort_order}
-                onChange={(event) =>
-                  update(index, { sort_order: Number(event.target.value) })
+            <div className="flex items-end justify-end gap-1 md:col-span-3">
+              <span className="mr-auto hidden self-center font-mono text-[9px] uppercase tracking-[0.12em] text-cocoa md:block">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <button
+                type="button"
+                onClick={() => move(index, -1)}
+                className="grid size-10 place-items-center border border-ink/20"
+                aria-label="Naikkan baris"
+                disabled={index === 0}
+              >
+                <ChevronLeft className="size-4 -rotate-90" />
+              </button>
+              <button
+                type="button"
+                onClick={() => move(index, 1)}
+                className="grid size-10 place-items-center border border-ink/20"
+                aria-label="Turunkan baris"
+                disabled={index === rows.length - 1}
+              >
+                <ChevronRight className="size-4 rotate-90" />
+              </button>
+              <button
+                type="button"
+                onClick={() =>
+                  setRows((list) =>
+                    list
+                      .filter((_, rowIndex) => rowIndex !== index)
+                      .map((item, rowIndex) => ({
+                        ...item,
+                        sort_order: rowIndex + 1,
+                      })),
+                  )
                 }
-                className="field-boxed"
-              />
+                className="grid size-10 place-items-center border border-oxblood/30 text-oxblood"
+                aria-label="Hapus baris"
+              >
+                <TrashIcon className="size-4" />
+              </button>
             </div>
-            <div className="md:col-span-1">
-              <label className="label mb-1.5 block">&nbsp;</label>
-              <div className="flex gap-1">
-                <button
-                  type="button"
-                  onClick={() => move(index, -1)}
-                  className="grid size-10 place-items-center border border-ink/20"
-                  aria-label="Naikkan baris"
-                  disabled={index === 0}
-                >
-                  <ChevronLeft className="size-4 -rotate-90" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setRows((list) => list.filter((_, i) => i !== index))}
-                  className="grid size-10 place-items-center border border-oxblood/30 text-oxblood"
-                  aria-label="Hapus baris"
-                >
-                  <TrashIcon className="size-4" />
-                </button>
-              </div>
-            </div>
-            <div className="md:col-span-11">
+            <div className="md:col-span-12">
               <label className="label mb-1.5 block">Keterangan</label>
               <textarea
                 rows={2}
@@ -189,17 +197,6 @@ export function ExperienceEditor({
                 maxLength={600}
                 className="field-boxed resize-y"
               />
-            </div>
-            <div className="flex items-end justify-end md:col-span-1">
-              <button
-                type="button"
-                onClick={() => move(index, 1)}
-                className="grid size-10 place-items-center border border-ink/20"
-                aria-label="Turunkan baris"
-                disabled={index === rows.length - 1}
-              >
-                <ChevronRight className="size-4 rotate-90" />
-              </button>
             </div>
           </div>
         ))}

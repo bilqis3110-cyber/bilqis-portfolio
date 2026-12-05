@@ -1,6 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { ADMIN_USER_ID } from "@/lib/admin-id";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import type { ActionState } from "@/lib/types";
 
@@ -19,12 +20,23 @@ export async function signIn(
   }
 
   const supabase = await createSupabaseServerClient();
-  const { error } = await supabase.auth.signInWithPassword({ email, password });
+  const { data, error } = await supabase.auth.signInWithPassword({
+    email,
+    password,
+  });
 
   if (error) {
     return {
       status: "error",
       message: "Email atau kata sandi tidak cocok. Coba lagi.",
+    };
+  }
+
+  if (data.user.id !== ADMIN_USER_ID) {
+    await supabase.auth.signOut();
+    return {
+      status: "error",
+      message: "Akun ini bukan pengelola situs.",
     };
   }
 
