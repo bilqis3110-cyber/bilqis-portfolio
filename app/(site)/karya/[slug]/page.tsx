@@ -6,6 +6,7 @@ import { ArrowUpRight } from "@/components/ui/icons";
 import { getWorkBySlug, getWorks } from "@/lib/data";
 import { splitParagraphs } from "@/lib/utils";
 
+export const dynamic = "force-dynamic";
 export const revalidate = 60;
 
 export async function generateStaticParams() {

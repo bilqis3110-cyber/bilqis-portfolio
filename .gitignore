@@ -39,3 +39,5 @@ coverage/
 
 # superpowers scratch
 .superpowers/
+
+.vercel
