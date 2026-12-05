@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import { Hero } from "@/components/site/hero";
-import { Marquee } from "@/components/site/marquee";
-import { Manifesto } from "@/components/site/manifesto";
+import { Services } from "@/components/site/services";
 import { SelectedWorks } from "@/components/site/selected-works";
-import { Journey } from "@/components/site/journey";
-import { GalleryStrip } from "@/components/site/gallery-strip";
+import { StatsBand } from "@/components/site/stats-band";
+import { Process } from "@/components/site/process";
 import { ContactCta } from "@/components/site/contact-cta";
 import {
   getExperiences,
@@ -21,24 +20,27 @@ export const metadata: Metadata = {
 };
 
 export default async function HomePage() {
-  const [site, featured, experiences, gallery] = await Promise.all([
+  const [site, featured, works, gallery, experiences] = await Promise.all([
     getSiteContent(),
     getFeaturedWorks(3),
-    getExperiences(),
+    getWorks(),
     getGallery(),
+    getExperiences(),
   ]);
 
-  const works =
-    featured.length > 0 ? featured : await getWorks({ limit: 3 });
+  const selected = featured.length > 0 ? featured : works.slice(0, 3);
 
   return (
     <>
       <Hero site={site} />
-      <Marquee skills={site.skills} />
-      <Manifesto site={site} />
-      <SelectedWorks works={works} />
-      <Journey experiences={experiences} />
-      <GalleryStrip items={gallery.slice(0, 8)} />
+      <Services skills={site.skills} />
+      <SelectedWorks works={selected} />
+      <StatsBand
+        works={works.length}
+        gallery={gallery.length}
+        experiences={experiences.length}
+      />
+      <Process />
       <ContactCta site={site} />
     </>
   );

@@ -52,7 +52,8 @@ Repository: `https://github.com/bilqis3110-cyber/bilqis-portfolio`.
 
 ## 4. Post-deploy checks
 
-- `/` renders the hero, marquee, manifesto, works, journey, gallery, CTA.
+- `/` renders the hero, What I Do card, Selected Work, stats, My Process,
+  and contact CTA.
 - `/tentang`, `/karya`, one `/karya/[slug]`, `/galeri`, `/kontak` render.
 - A contact submission appears in `/admin/pesan`.
 - `/admin` redirects to `/admin/login` when signed out.

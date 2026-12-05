@@ -24,25 +24,25 @@ export function PageHeader({
   actionLabel,
 }: PageHeaderProps) {
   return (
-    <header className="container-editorial pt-4 md:pt-6">
-      <div className="rule flex items-center justify-between gap-4 py-3">
-        <span className="label">
-          <span className="text-oxblood">{index}</span> — {label}
+    <header className="container-editorial pt-32 md:pt-40">
+      <div className="flex items-center justify-between gap-4 border-b border-cream/15 pb-3">
+        <span className="label text-[8px] text-cream/40">
+          <span className="text-rose">{index}</span> — {label}
         </span>
         {actionHref ? (
-          <Link href={actionHref} className="label link-sweep">
+          <Link href={actionHref} className="label link-sweep text-[8px] text-cream/55">
             {actionLabel}
           </Link>
         ) : (
-          <span className="label">Hlm. {page}</span>
+          <span className="label text-[8px] text-cream/40">{page}</span>
         )}
       </div>
 
-      <div className="mt-10 grid gap-8 md:mt-14 md:grid-cols-12 md:items-end">
+      <div className="mt-8 grid gap-8 md:mt-12 md:grid-cols-12 md:items-end">
         <div className="md:col-span-8">
-          <h1 className="display-page">{title}</h1>
+          <h1 className="display-page text-cream">{title}</h1>
           {lead ? (
-            <p className="mt-6 max-w-xl font-body text-lg leading-relaxed text-cocoa md:text-xl">
+            <p className="mt-5 max-w-xl font-body text-sm leading-relaxed text-cream/50 md:text-base">
               {lead}
             </p>
           ) : null}

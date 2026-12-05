@@ -1,100 +1,113 @@
-# DESIGN.md — The Bilqis Review
+# DESIGN.md — Bilqis Keysa Abiyana
+
+**Direction:** cinematic editorial portfolio — deep burgundy, warm cream,
+high-contrast Bodoni, soft rose accents, fashion-magazine composition.
+This replaces the earlier "vintage paper" direction.
 
 ## Discovery
 
-- **Artifact:** portfolio / brand site for a student speaker and leader, with a
-  real CMS behind it.
-- **Audience:** teachers, competition and scholarship reviewers, peers,
-  event organizers. They scan for credibility and personality in under a
-  minute.
-- **Primary outcome:** think "this person is articulate, responsible, and
-  worth inviting" — then open Karya or Kontak.
-- **Adjectives:** editorial, warm, precise, brave, archival.
-- **References:** printed arts-and-culture quarterlies, scout field
-  journals, risograph poster ephemera, 1970s Indonesian school magazines.
-  Transposed, not cloned.
+- **Artifact:** fullstack personal portfolio for a student leader, speaker,
+  and performer, with a real Supabase CMS.
+- **Audience:** teachers, competition/scholarship reviewers, event
+  organizers, peers. They should feel personality and credibility within
+  one screen.
+- **Primary outcome:** "this person is worth inviting" → Selected Work or
+  Contact.
+- **Client reference:** a dark burgundy creative-director portfolio with a
+  giant serif masthead, portrait, cream services card, selected work,
+  stats, process, and a script-accented contact CTA. Transposed with
+  Bilqis's real identity and facts.
 
 ## Aesthetic commitment
 
-A single-issue magazine about one person. Paper, ink, hairlines, folios,
-plate numbers, running heads, drop caps, pull quotes. The page should
-feel printed and handled, not rendered. The signature move is the
-**rotating archival seal + plate-number system**: every image and section
-is catalogued like an archive, while the seal stamps the issue as
-"Bilqis — Ed. 01/2026".
+A fashion issue about one student. The page opens like a cover: a giant
+"PORTFOLIO" masthead, an illustrated/uploaded portrait layered over it,
+the name and role at left, disciplines at right, and an availability
+stamp. The signature move is the **masthead + portrait + cream service
+card** sequence — editorial scale, warm paper against near-black wine, and
+a single script accent.
 
-Anti-goal: startup landing page with cards, gradients, and glass. Also
-anti-goal: nostalgia pastiche with sepia filters on everything. The
-archive is clean, legible, and contemporary.
+No fake agency claims, no invented client logos, no stock model photo.
+The portrait is Bilqis's upload or an original line-art illustration.
 
 ## Typography
 
-- Display: **Fraunces** (variable, soft/wonk axis available). Tight
-  leading, large optical sizes.
-- Body: **Newsreader**, 18px base, 1.65 leading.
-- Labels: **DM Mono**, 10–12px, uppercase, 0.18em tracking.
-- Scale: fluid clamps, ~1.33 ratio at body sizes, dramatic jumps for
-  display (hero up to 12.5rem). No fourth family.
+- Display: **Bodoni Moda** — high-contrast Didot-like serif. Used for the
+  masthead, names, section titles, and work titles.
+- Body/UI: **Manrope** — quiet geometric sans for labels, navigation,
+  body copy, and admin forms.
+- Accent: **Pinyon Script** — used only for one script line at a time
+  ("Stories that move people.", "Beautiful", the footer signature).
+- Labels: Manrope uppercase, 8–10px, 0.18–0.22em tracking.
 
 ## Color
 
 | Token | Value | Role |
 | --- | --- | --- |
-| paper | `#F2E9DA` | page |
-| paper-deep | `#E8DCC7` | quiet bands, hover fills |
-| paper-light | `#F8F1E6` | plates, inputs on paper |
-| ink | `#231A13` | text, rules, stamped buttons |
-| cocoa | `#4B3627` | secondary text |
-| caramel | `#A66B3D` | warm accent, seal |
-| oxblood | `#7B2D2A` | emphasis, active, drop caps |
-| olive | `#6D6A4B` | tertiary labels, availability |
-| sand | `#D9C8AC` | image backdrops |
+| wine-deep | `#1A0508` | page background, darkest layer |
+| wine | `#3B0A12` | section ground |
+| wine-light | `#5A0F1B` | gradients, hover |
+| cream | `#F3E7D3` | primary type, light buttons |
+| cream-soft | `#E7D3B8` | soft cards, borders |
+| cream-bright | `#FBF3E5` | admin cards, inputs |
+| rose | `#C98B8B` | script, emphasis, availability accents |
+| ink | `#1A0508` | admin text |
+| cocoa | `#6B4A44` | secondary admin text |
 
-Distribution ~70% paper / 20% ink / 10% oxblood + caramel. Color is never
-the only signal.
+Distribution ~65% wine/deep, 25% cream, 10% rose. Hairlines use cream at
+10–20%. No pure black, no neon, no purple.
 
-## Tokens
+## Layout and craft
 
-- Spacing base 4px; section rhythm `clamp(5rem, 10vw, 10rem)`.
-- Radius: 0 everywhere except arch plates (`50% ... / 34% ...`). No pills,
-  no 16px cards.
-- Shadow: none. Depth comes from hairline rules, plate borders, overlap,
-  and paper tone.
-- Motion tokens: `--ease-editorial: cubic-bezier(0.22, 1, 0.36, 1)`;
-  durations 0.35s UI, 0.7–1.2s editorial reveals.
-- Texture: one fixed SVG grain overlay at 16% multiply; no vignette on
-  content.
+- Full-bleed hero with a 19vw masthead (15.5vw on mobile), portrait
+  overlapping the top third, name/role at left and disciplines at right.
+- A cream "What I Do" card overlaps the hero bottom with four services and
+  original dark line-art tiles.
+- Selected Work: dark cards, outlined plate numbers, cream titles; the
+  archive uses the same language.
+- Stats: four real archive counts in a wine band, big Bodoni numerals.
+- Process: five steps on a hairline with circular line icons.
+- Contact: a wine card with cream type, small portrait, availability
+  badge, and a script "Beautiful".
+- Subpages repeat the same masthead/spread language; About uses a cream
+  skills card for readability; Gallery frames plates in cream-haired
+  borders; Contact puts the form on a cream card.
+- Admin: cream paper, wine sidebar, same type system. Labels inside
+  `.admin-main` switch to wine for contrast.
+- Radius: 10–12px only on major cards; buttons and fields stay nearly
+  square.
+- Shadows: one soft, large shadow under the cream service card. No glow.
 
-## Craft decisions
+## Motion
 
-- **Layout:** 12-column editorial grid; asymmetric spreads; section
-  numbers; running heads; deliberate white space. Mobile is a single
-  column with folio labels, not a shrunken desktop.
-- **Components:** buttons are stamped rectangles with mono labels and
-  arrows; inputs are underlined fields on paper; admin uses boxed fields
-  for clarity. Every interactive element has hover, focus, active,
-  disabled, pending, error, empty states.
-- **Motion:** Lenis smooth scroll; GSAP reveals, clip-path plates,
-  pinned horizontal gallery on desktop, timeline draw, page curtain.
-  Motion communicates sequence and physical page-turning; it never hides
-  content. Reduced motion removes pins, parallax, and transforms.
-- **Icons:** inline 1.25px stroke, square caps, one 20px grid.
-- **Imagery:** generated risograph/collage archive plates with no text;
-  never stock people or fake event photography. Real uploads replace
-  them.
-- **Accessibility:** WCAG 2.2 AA, visible focus, keyboard lightbox/menu,
-  24px targets, reduced motion.
-- **Dark mode:** out of scope; the paper is the brand.
+- Hero masthead clip/y reveal, portrait mask reveal + parallax, name fade,
+  staggered meta, rotating availability badge.
+- Page curtain on client navigation only; first paint never curtains.
+- Section reveals are short and content-preserving; hover = image zoom,
+  underline sweep, arrow nudge.
+- Script accents drift in once, never loop.
+- Reduced motion disables transforms, pins, Lenis, and the curtain.
+- The custom cursor appears only over labelled targets and uses a cream
+  disc with wine text.
+
+## Content rules
+
+- Use Bilqis's real facts: SMAN 1 Gunungsindur 2024–2027, Ketua Pramuka
+  2025/2026, MC, monolog, puisi, LDKS, ketua kelas, laporan
+  pertanggungjawaban.
+- Stats are archive counts, never invented "60+ clients / 15 awards".
+- Services come from the editable skills list; process copy is design copy.
+- Gallery plates are original illustrations until real photos are uploaded.
+- All narrative copy is editable from `/admin/profil`.
 
 ## Slop audit
 
-- No gradient text, glass, purple, floating orbs, bento feature grid, or
-  generic three-card marketing row.
-- Cream/brown is the client's explicit direction, not a default; the
-  structure is magazine-specific (masthead, folios, plates, rules), so
-  the bare layout does not read as a SaaS template.
-- Signature moves present: rotating seal, plate numbers, editorial
-  spreads, page curtain.
-- Visual QA completed at 390, 768, and 1440 px; reduced-motion and
-  keyboard paths checked; hero intro and page curtain tuned for first
-  paint.
+- No purple gradients, glassmorphism, floating orbs, generic feature cards,
+  or stock people-pointing-at-laptops.
+- Dark burgundy is the client's explicit reference, not a default; the
+  masthead/portrait/cream-card structure is specific to the brief.
+- Signature moves present: giant PORTFOLIO masthead, line-art portrait,
+  cream services card, script accents, plate numbers, availability stamp.
+- QA: desktop 1440, mobile 390, reduced motion, admin login/dashboard/
+  profile, public pages, lightbox, contact form. Build and 22 unit tests
+  pass.

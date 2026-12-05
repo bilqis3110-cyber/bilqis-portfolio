@@ -64,7 +64,7 @@ export function ContactForm({ serverStartedAt }: { serverStartedAt: number }) {
 
       <div className="grid gap-8 sm:grid-cols-2">
         <div>
-          <label htmlFor="contact-name" className="label">
+          <label htmlFor="contact-name" className="label label-wine">
             Nama
           </label>
           <input
@@ -84,7 +84,7 @@ export function ContactForm({ serverStartedAt }: { serverStartedAt: number }) {
         </div>
 
         <div>
-          <label htmlFor="contact-email" className="label">
+          <label htmlFor="contact-email" className="label label-wine">
             Email
           </label>
           <input
@@ -106,7 +106,7 @@ export function ContactForm({ serverStartedAt }: { serverStartedAt: number }) {
       </div>
 
       <div>
-        <label htmlFor="contact-subject" className="label">
+        <label htmlFor="contact-subject" className="label label-wine">
           Subjek <span className="normal-case tracking-normal">(opsional)</span>
         </label>
         <input
@@ -125,7 +125,7 @@ export function ContactForm({ serverStartedAt }: { serverStartedAt: number }) {
       </div>
 
       <div>
-        <label htmlFor="contact-message" className="label">
+        <label htmlFor="contact-message" className="label label-wine">
           Pesan
         </label>
         <textarea

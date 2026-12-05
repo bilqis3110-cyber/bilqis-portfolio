@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import {
   ArrowUpRight,
   InstagramIcon,
   MailIcon,
   WhatsAppIcon,
 } from "@/components/ui/icons";
+import { AvailabilityBadge } from "@/components/site/availability-badge";
 import { ContactForm } from "@/components/site/contact-form";
 import { PageHeader } from "@/components/site/page-header";
-import { Seal } from "@/components/ui/seal";
 import { getSiteContent } from "@/lib/data";
 import { instagramHref, whatsappHref } from "@/lib/links";
 
@@ -27,30 +28,30 @@ export default async function KontakPage() {
   return (
     <div className="pb-8">
       <PageHeader
-        index="05"
-        label="Surat & Undangan"
-        page="05"
+        index="04"
+        label="Contact"
+        page="Let's talk — 2026"
         title={
           <>
             Mari
             <br />
-            <em className="text-oxblood">bercerita.</em>
+            <em className="text-rose">bercerita.</em>
           </>
         }
         lead={site.availability}
         aside={
-          <div className="space-y-5 border-t border-ink/20 pt-4">
+          <div className="space-y-4 border-t border-cream/15 pt-4">
             <div>
-              <p className="label mb-1">Balasan</p>
-              <p className="font-body text-base">1–2 hari</p>
+              <p className="label mb-1 text-[8px] text-cream/35">Balasan</p>
+              <p className="font-body text-xs text-cream/65">1–2 hari</p>
             </div>
             <div>
-              <p className="label mb-1">Lokasi</p>
-              <p className="font-body text-base">{site.location}</p>
+              <p className="label mb-1 text-[8px] text-cream/35">Lokasi</p>
+              <p className="font-body text-xs text-cream/65">{site.location}</p>
             </div>
             <div>
-              <p className="label mb-1">Sekolah</p>
-              <p className="font-body text-base">
+              <p className="label mb-1 text-[8px] text-cream/35">Sekolah</p>
+              <p className="font-body text-xs text-cream/65">
                 {site.school} · {site.period}
               </p>
             </div>
@@ -58,22 +59,30 @@ export default async function KontakPage() {
         }
       />
 
-      <section className="container-editorial mt-12 md:mt-20">
-        <div className="grid gap-12 md:grid-cols-12 md:gap-8">
+      <section className="container-editorial mt-10 md:mt-14">
+        <div className="grid gap-10 md:grid-cols-12 md:gap-8">
           <div className="md:col-span-7">
-            <div className="mb-8 flex items-center justify-between gap-4 border-b border-ink/20 pb-3">
-              <p className="label">Formulir pesan</p>
-              <p className="font-mono text-[9px] uppercase tracking-[0.14em] text-cocoa">
-                Aman & langsung ke inbox
-              </p>
+            <div className="rounded-[10px] bg-cream px-5 py-7 text-wine-deep md:px-8 md:py-9">
+              <div className="mb-7 flex items-center justify-between gap-4 border-b border-wine/15 pb-3">
+                <p className="label label-wine text-[8px]">Formulir pesan</p>
+                <p className="font-mono text-[8px] uppercase tracking-[0.16em] text-wine/40">
+                  Aman &amp; langsung ke inbox
+                </p>
+              </div>
+              <ContactForm serverStartedAt={Date.now()} />
             </div>
-            <ContactForm serverStartedAt={Date.now()} />
           </div>
 
           <aside className="md:col-span-4 md:col-start-9">
-            <div className="border-t border-ink/25 pt-4">
-              <p className="label mb-4">Yang bisa saya bantu</p>
-              <ul className="space-y-3">
+            <p className="font-script text-4xl leading-none text-rose">
+              Let&apos;s create something beautiful.
+            </p>
+
+            <div className="mt-8 border-t border-cream/20 pt-4">
+              <p className="label mb-4 text-[8px] text-cream/35">
+                Yang bisa saya bantu
+              </p>
+              <ul>
                 {[
                   "Master of Ceremony & moderator",
                   "Monolog dan pembacaan puisi",
@@ -82,9 +91,9 @@ export default async function KontakPage() {
                 ].map((item, index) => (
                   <li
                     key={item}
-                    className="flex gap-3 border-b border-ink/15 pb-3 font-body text-base leading-snug"
+                    className="flex gap-3 border-b border-cream/12 py-3 font-body text-xs leading-snug text-cream/65"
                   >
-                    <span className="font-mono text-[10px] text-oxblood">
+                    <span className="font-mono text-[8px] text-rose/70">
                       {String(index + 1).padStart(2, "0")}
                     </span>
                     {item}
@@ -93,15 +102,15 @@ export default async function KontakPage() {
               </ul>
             </div>
 
-            <div className="mt-8 border border-ink/20 bg-paper-light p-5">
-              <p className="label mb-3">Kanal langsung</p>
+            <div className="mt-7 border border-cream/15 bg-wine/25 p-5">
+              <p className="label mb-3 text-[8px] text-cream/35">Kanal langsung</p>
               <div className="space-y-3">
                 {site.email ? (
                   <a
                     href={`mailto:${site.email}`}
-                    className="link-sweep flex items-center gap-3 font-body text-base"
+                    className="link-sweep flex items-center gap-3 font-body text-xs text-cream/65"
                   >
-                    <MailIcon className="size-4 text-oxblood" />
+                    <MailIcon className="size-3.5 text-rose" />
                     {site.email}
                   </a>
                 ) : null}
@@ -110,9 +119,9 @@ export default async function KontakPage() {
                     href={instagramHref(site.instagram)}
                     target="_blank"
                     rel="noreferrer"
-                    className="link-sweep flex items-center gap-3 font-body text-base"
+                    className="link-sweep flex items-center gap-3 font-body text-xs text-cream/65"
                   >
-                    <InstagramIcon className="size-4 text-oxblood" />
+                    <InstagramIcon className="size-3.5 text-rose" />
                     Instagram
                   </a>
                 ) : null}
@@ -121,15 +130,15 @@ export default async function KontakPage() {
                     href={wa}
                     target="_blank"
                     rel="noreferrer"
-                    className="link-sweep flex items-center gap-3 font-body text-base"
+                    className="link-sweep flex items-center gap-3 font-body text-xs text-cream/65"
                   >
-                    <WhatsAppIcon className="size-4 text-oxblood" />
+                    <WhatsAppIcon className="size-3.5 text-rose" />
                     WhatsApp
                   </a>
                 ) : null}
 
                 {!site.email && !site.instagram && !wa ? (
-                  <p className="font-body text-sm italic leading-snug text-cocoa">
+                  <p className="font-body text-xs italic leading-snug text-cream/45">
                     Formulir adalah jalur tercepat. Kanal lain akan hadir di sini
                     saat sudah siap.
                   </p>
@@ -138,19 +147,19 @@ export default async function KontakPage() {
             </div>
 
             <div className="mt-8 flex items-center gap-5">
-              <Seal size={108} />
-              <p className="font-display text-2xl italic leading-tight text-cocoa">
+              <AvailabilityBadge size={104} className="text-cream/45" />
+              <p className="font-display text-xl italic leading-tight text-cream/60">
                 “Setiap pesan dibaca, setiap undangan dipertimbangkan.”
               </p>
             </div>
 
-            <a
+            <Link
               href="#konten"
-              className="label link-sweep mt-8 inline-flex items-center gap-2"
+              className="label link-sweep mt-8 inline-flex items-center gap-2 text-[8px] text-cream/40"
             >
               Kembali ke atas
               <ArrowUpRight className="size-3.5" />
-            </a>
+            </Link>
           </aside>
         </div>
       </section>

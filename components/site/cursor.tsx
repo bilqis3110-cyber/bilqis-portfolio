@@ -35,7 +35,7 @@ export function Cursor() {
         scale: 1,
         width: 92,
         height: 92,
-        backgroundColor: "rgba(123, 45, 42, 0.94)",
+        backgroundColor: "rgba(243, 231, 211, 0.96)",
         duration: 0.28,
         ease: "power3.out",
       });
@@ -51,7 +51,7 @@ export function Cursor() {
         autoAlpha: 0,
         width: 14,
         height: 14,
-        backgroundColor: "rgba(35, 26, 19, 0.9)",
+        backgroundColor: "rgba(243, 231, 211, 0.96)",
         duration: 0.2,
         ease: "power3.out",
       });
@@ -77,11 +77,11 @@ export function Cursor() {
   return (
     <div
       ref={ringRef}
-      className="pointer-events-none fixed left-0 top-0 z-[100] hidden size-3.5 items-center justify-center rounded-full bg-ink text-paper-light md:flex"
+      className="pointer-events-none fixed left-0 top-0 z-[100] hidden size-3.5 items-center justify-center rounded-full bg-cream text-wine-deep md:flex"
     >
       <span
         ref={labelRef}
-        className="font-mono text-[9px] uppercase tracking-[0.16em]"
+        className="font-mono text-[9px] uppercase tracking-[0.16em] text-wine-deep"
       />
     </div>
   );

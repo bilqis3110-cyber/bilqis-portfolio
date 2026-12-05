@@ -22,7 +22,7 @@ export function Seal({
       style={{ width: size, height: size }}
       aria-hidden="true"
     >
-      <svg viewBox="0 0 200 200" className="stamp-spin h-full w-full text-ink">
+      <svg viewBox="0 0 200 200" className="stamp-spin h-full w-full">
         <defs>
           <path
             id={pathId}

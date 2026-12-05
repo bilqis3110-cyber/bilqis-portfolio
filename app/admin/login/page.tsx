@@ -59,7 +59,7 @@ export default function AdminLoginPage() {
         />
       </section>
 
-      <section className="flex flex-col justify-center px-6 py-12 md:px-12 lg:px-20">
+      <section className="admin-main flex flex-col justify-center bg-paper px-6 py-12 md:px-12 lg:px-20">
         <div className="mx-auto w-full max-w-md">
           <div className="mb-10 flex items-center justify-between md:justify-end">
             <Link

@@ -1,18 +1,19 @@
 # Bilqis Keysa Abiyana — Portfolio
 
-A fullstack personal portfolio built as a vintage editorial magazine:
-cream paper, espresso ink, oxblood accents, and motion that behaves like
-turning pages.
+A fullstack personal portfolio built as a cinematic editorial magazine:
+deep burgundy, warm cream, high-contrast serif, and motion that feels like
+turning pages in a fashion issue.
 
 **Live:** https://bilqis-portfolio-six.vercel.app
 
 ## What is inside
 
-- Public editorial site: home, Tentang, Karya (filter + detail), Galeri
+- Public editorial site: home (hero, What I Do, Selected Work, stats,
+  My Process, contact), Tentang, Karya (filter + detail), Galeri
   (lightbox), Kontak.
-- GSAP + Lenis motion with `prefers-reduced-motion` support: hero reveal,
-  rotating seal, pinned horizontal gallery, timeline draw, page curtain,
-  custom cursor, magnetic buttons.
+- GSAP + Lenis motion with `prefers-reduced-motion` support: giant
+  masthead reveal, portrait mask/parallax, rotating availability badge,
+  page curtain, custom cursor, magnetic buttons.
 - Supabase admin ("Ruang Editor"):
   - email/password login, middleware-protected routes;
   - dashboard counts and recent messages;
@@ -89,7 +90,9 @@ All narrative copy is written from the facts Bilqis supplied and is fully
 editable from the admin. The six gallery plates are original vector
 illustrations, not photographs; replace them from `/admin/galeri` when
 real documentation is available. No fake awards, social handles, or event
-claims are included.
+claims are included. The stats band uses real archive counts (works,
+plates, chronicle entries, one leadership role), not invented client or
+award numbers.
 
 ## License
 

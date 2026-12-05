@@ -1,21 +1,22 @@
-import { Fraunces, Newsreader, DM_Mono } from "next/font/google";
+import { Bodoni_Moda, Manrope, Pinyon_Script } from "next/font/google";
 
-export const fraunces = Fraunces({
+export const bodoni = Bodoni_Moda({
   subsets: ["latin"],
-  variable: "--font-fraunces",
-  display: "swap",
-});
-
-export const newsreader = Newsreader({
-  subsets: ["latin"],
-  variable: "--font-newsreader",
+  variable: "--font-bodoni",
   display: "swap",
   style: ["normal", "italic"],
+  weight: ["400", "500", "600", "700", "800", "900"],
 });
 
-export const dmMono = DM_Mono({
+export const manrope = Manrope({
   subsets: ["latin"],
-  variable: "--font-dm-mono",
-  weight: ["300", "400", "500"],
+  variable: "--font-manrope",
+  display: "swap",
+});
+
+export const pinyon = Pinyon_Script({
+  subsets: ["latin"],
+  variable: "--font-pinyon",
+  weight: "400",
   display: "swap",
 });

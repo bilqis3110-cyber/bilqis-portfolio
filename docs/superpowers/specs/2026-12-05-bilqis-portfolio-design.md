@@ -1,5 +1,10 @@
 # Bilqis Keysa Abiyana — Portfolio Site Design
 
+> **Redesign note (2026-12-05):** The client replaced the initial vintage
+> magazine direction with a dark burgundy/cream creative-portfolio
+> reference. The shipped site and `DESIGN.md` follow that redesign; the
+> sections below are retained as the historical record of the first build.
+
 **Date:** 2026-12-05
 **Status:** Approved in conversation ("gas")
 **Working name:** The Bilqis Review

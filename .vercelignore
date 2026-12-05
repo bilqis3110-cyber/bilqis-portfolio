@@ -1,0 +1,7 @@
+.next
+node_modules
+.playwright-mcp
+.env
+.env*.local
+.vercel
+.superpowers

@@ -3,10 +3,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "@/components/ui/icons";
 import { ContactCta } from "@/components/site/contact-cta";
 import { PageHeader } from "@/components/site/page-header";
-import { PortraitPlate } from "@/components/site/portrait-plate";
-import { Reveal } from "@/components/site/reveal";
-import { SectionHeading } from "@/components/ui/section-heading";
-import { Seal } from "@/components/ui/seal";
+import { PortraitArt } from "@/components/site/portrait-art";
 import { getExperiences, getSiteContent } from "@/lib/data";
 import { splitParagraphs } from "@/lib/utils";
 
@@ -30,33 +27,35 @@ export default async function TentangPage() {
     <>
       <PageHeader
         index="01"
-        label="Profil"
-        page="02"
+        label="About"
+        page="Profile — 2026"
         title={
           <>
             Tentang,
             <br />
-            <em className="text-oxblood">Bilqis.</em>
+            <em className="text-rose">Bilqis.</em>
           </>
         }
         lead={site.about_lead}
         aside={
-          <div className="space-y-6 border-t border-ink/20 pt-4">
+          <div className="space-y-4 border-t border-cream/15 pt-4">
             <div className="flex items-start justify-between gap-4">
-              <p className="label">Basis</p>
-              <p className="text-right font-body text-base">{site.location}</p>
+              <p className="label text-[8px] text-cream/35">Basis</p>
+              <p className="max-w-[12rem] text-right font-body text-xs text-cream/65">
+                {site.location}
+              </p>
             </div>
             <div className="flex items-start justify-between gap-4">
-              <p className="label">Pendidikan</p>
-              <p className="max-w-[13rem] text-right font-body text-base">
+              <p className="label text-[8px] text-cream/35">Sekolah</p>
+              <p className="max-w-[12rem] text-right font-body text-xs text-cream/65">
                 {site.school}
                 <br />
                 {site.period}
               </p>
             </div>
             <div className="flex items-start justify-between gap-4">
-              <p className="label">Bahasa</p>
-              <p className="text-right font-body text-base">
+              <p className="label text-[8px] text-cream/35">Bahasa</p>
+              <p className="text-right font-body text-xs text-cream/65">
                 Indonesia & Inggris
               </p>
             </div>
@@ -64,190 +63,188 @@ export default async function TentangPage() {
         }
       />
 
-      <section className="container-editorial mt-12 md:mt-20">
+      <section className="container-editorial mt-12 md:mt-16">
         <div className="grid gap-10 md:grid-cols-12 md:gap-8">
           <div className="md:col-span-5">
-            <div className="md:sticky md:top-28">
-              <Reveal>
-                <PortraitPlate src={site.portrait_url} priority />
-                <div className="mt-3 flex items-start justify-between gap-4 border-t border-ink/20 pt-3">
-                  <p className="label">Fig. 01 — Potret</p>
-                  <p className="font-mono text-[9px] uppercase tracking-[0.14em] text-cocoa">
-                    Ed. 01 / 2026
-                  </p>
-                </div>
-              </Reveal>
+            <div className="border border-cream/15 bg-wine/30 p-2">
+              <PortraitArt
+                src={site.portrait_url}
+                priority
+                className="h-[60vh] min-h-[420px] w-full md:h-[70vh]"
+                caption="Portrait — 01"
+              />
+            </div>
+            <div className="mt-3 flex items-start justify-between gap-4 border-t border-cream/12 pt-3">
+              <p className="label text-[8px] text-cream/40">Fig. 01 — Portrait</p>
+              <p className="font-mono text-[8px] uppercase tracking-[0.16em] text-cream/35">
+                Ed. 01 / 2026
+              </p>
+            </div>
 
-              <div className="mt-8 hidden items-center gap-5 md:flex">
-                <Seal size={104} />
-                <p className="max-w-[10rem] font-mono text-[9px] uppercase leading-relaxed tracking-[0.16em] text-cocoa">
-                  “Ruang untuk tumbuh, lalu berbagi.”
-                </p>
-              </div>
+            <div className="mt-8 border border-cream/12 bg-wine/25 p-5">
+              <p className="label mb-3 text-[8px] text-cream/35">Saat ini</p>
+              <p className="font-display text-2xl leading-tight text-cream">
+                Ketua Ekstrakurikuler Pramuka
+                <br />
+                <span className="text-rose">2025 / 2026</span>
+              </p>
+              <p className="mt-3 font-body text-xs leading-relaxed text-cream/45">
+                {site.availability}
+              </p>
             </div>
           </div>
 
           <div className="md:col-span-6 md:col-start-7">
             {aboutParagraphs.map((paragraph, index) => (
-              <Reveal key={index} delay={0.03 * index}>
-                <p
-                  className={
-                    index === 0
-                      ? "dropcap prose-editorial"
-                      : "prose-editorial mt-6"
-                  }
-                >
-                  {paragraph}
-                </p>
-              </Reveal>
+              <p
+                key={index}
+                className={
+                  index === 0
+                    ? "dropcap-dark prose-editorial-dark"
+                    : "prose-editorial-dark mt-5"
+                }
+              >
+                {paragraph}
+              </p>
             ))}
 
-            <Reveal delay={0.12}>
-              <blockquote className="display-quote mt-12 border-l-2 border-oxblood pl-5 text-balance md:pl-7">
-                “{site.pull_quote}”
-              </blockquote>
-            </Reveal>
+            <blockquote className="display-quote mt-10 border-l border-rose/40 pl-5 text-rose md:pl-7">
+              “{site.pull_quote}”
+            </blockquote>
 
-            <Reveal delay={0.18}>
-              <div className="mt-12 border-y border-ink/20 py-6">
-                <p className="label mb-4">Yang saya pegang</p>
-                <div className="grid gap-6 sm:grid-cols-3">
-                  {site.principles.map((principle, index) => (
-                    <div key={principle.title}>
-                      <p className="font-mono text-[10px] tracking-[0.16em] text-oxblood">
-                        {String(index + 1).padStart(2, "0")}
-                      </p>
-                      <h3 className="mt-2 font-display text-xl leading-tight">
-                        {principle.title}
-                      </h3>
-                      <p className="mt-2 font-body text-sm leading-snug text-cocoa">
-                        {principle.body}
-                      </p>
-                    </div>
-                  ))}
-                </div>
+            <div className="mt-10 border-t border-cream/15 pt-6">
+              <p className="label mb-5 text-[8px] text-cream/35">Yang saya pegang</p>
+              <div className="grid gap-5 sm:grid-cols-3">
+                {site.principles.map((principle, index) => (
+                  <div key={principle.title}>
+                    <p className="font-mono text-[8px] tracking-[0.2em] text-rose/80">
+                      {String(index + 1).padStart(2, "0")}
+                    </p>
+                    <h3 className="mt-2 font-display text-xl leading-tight text-cream">
+                      {principle.title}
+                    </h3>
+                    <p className="mt-2 font-body text-[11px] leading-relaxed text-cream/45">
+                      {principle.body}
+                    </p>
+                  </div>
+                ))}
               </div>
-            </Reveal>
+            </div>
 
-            <Reveal delay={0.2}>
-              <div className="mt-8 flex flex-col gap-3 border border-ink/20 bg-paper-light p-5 sm:flex-row sm:items-center sm:justify-between">
-                <div>
-                  <p className="label mb-1">English</p>
-                  <p className="font-display text-xl italic leading-snug">
-                    “Comfortable presenting, writing, and learning in English.”
-                  </p>
-                </div>
-                <span className="shrink-0 border border-ink/30 px-3 py-2 font-mono text-[9px] uppercase tracking-[0.16em]">
-                  Fluent
-                </span>
+            <div className="mt-8 flex flex-col gap-3 border border-cream/12 p-5 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <p className="label mb-1 text-[8px] text-cream/35">English</p>
+                <p className="font-display text-xl italic leading-snug text-cream">
+                  “Comfortable presenting, writing, and learning in English.”
+                </p>
               </div>
-            </Reveal>
+              <span className="shrink-0 border border-rose/30 px-3 py-1.5 font-mono text-[8px] uppercase tracking-[0.18em] text-rose">
+                Fluent
+              </span>
+            </div>
           </div>
         </div>
       </section>
 
-      <section className="container-editorial mt-20 md:mt-28">
-        <SectionHeading
-          index="02"
-          label="Keahlian"
-          title={
-            <>
-              Yang saya bawa
-              <br />
-              <em className="text-oxblood">ke meja.</em>
-            </>
-          }
-          note="Bukan daftar sertifikat. Ini kemampuan yang benar-benar saya pakai di panggung, organisasi, dan kerja tim."
-        />
-
-        <div className="mt-10 grid gap-x-12 md:mt-14 md:grid-cols-2">
-          {site.skills.map((skill, index) => (
-            <Reveal key={skill.label} delay={0.03 * index}>
-              <div className="flex gap-5 border-t border-ink/20 py-5">
-                <span className="pt-1 font-mono text-[10px] tracking-[0.16em] text-oxblood">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <div>
-                  <h3 className="font-display text-2xl leading-tight tracking-tight">
-                    {skill.label}
-                  </h3>
-                  {skill.note ? (
-                    <p className="mt-1.5 max-w-md font-body text-base leading-relaxed text-cocoa">
-                      {skill.note}
-                    </p>
-                  ) : null}
-                </div>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-      </section>
-
-      <section className="mt-20 border-y border-ink/20 bg-paper-deep py-14 md:mt-28 md:py-20">
-        <div className="container-editorial">
-          <SectionHeading
-            index="03"
-            label="Pendidikan & Kronik"
-            title={
-              <>
-                Belajar sambil
-                <br />
-                <em className="text-oxblood">memegang peran.</em>
-              </>
-            }
-            note="Sekolah adalah tempat pertama saya belajar bahwa teori baru berguna ketika dipraktikkan."
-          />
-
-          <div className="mt-10 grid gap-10 md:mt-14 md:grid-cols-12">
+      <section className="container-editorial mt-20 md:mt-24">
+        <div className="overflow-hidden rounded-[10px] bg-cream px-6 py-8 text-wine-deep md:px-9 md:py-10">
+          <div className="grid gap-8 md:grid-cols-12">
             <div className="md:col-span-4">
-              <div className="border border-ink/25 bg-paper-light p-6">
-                <p className="label mb-3">Pendidikan formal</p>
-                <h3 className="font-display text-3xl leading-tight">
-                  {site.school}
-                </h3>
-                <p className="mt-1 font-mono text-sm tracking-[0.1em] text-oxblood">
-                  {site.period}
-                </p>
-                <p className="mt-4 font-body text-base leading-relaxed text-cocoa">
-                  Menempuh pendidikan menengah sambil aktif di ekstrakurikuler,
-                  kepanitiaan, dan panggung sekolah.
-                </p>
-                <div className="mt-6 border-t border-ink/20 pt-4">
-                  <p className="label mb-1">Peran saat ini</p>
-                  <p className="font-body text-base">
-                    Ketua Ekstrakurikuler Pramuka
-                    <br />
-                    2025/2026
-                  </p>
-                </div>
-              </div>
+              <p className="label label-wine text-[8px]">What I bring</p>
+              <h2 className="mt-2 font-display text-4xl leading-none tracking-tight md:text-5xl">
+                Skills
+                <br />
+                <em className="text-wine-light">&amp; instinct.</em>
+              </h2>
+              <p className="mt-4 max-w-[15rem] font-body text-xs leading-relaxed text-wine/55">
+                Bukan daftar sertifikat. Ini kemampuan yang benar-benar dipakai
+                di panggung, organisasi, dan kerja tim.
+              </p>
+              <span className="mt-5 block font-display text-2xl text-wine/40">✦</span>
             </div>
 
-            <div className="md:col-span-7 md:col-start-6">
-              <div className="border-t border-ink/30">
-                {experiences.map((item) => (
+            <div className="md:col-span-8">
+              <div className="grid gap-x-8 sm:grid-cols-2">
+                {site.skills.map((skill, index) => (
                   <div
-                    key={item.id}
-                    className="grid grid-cols-[4.5rem_1fr] gap-4 border-b border-ink/20 py-4 sm:grid-cols-[7rem_1fr]"
+                    key={skill.label}
+                    className="border-t border-wine/15 py-4"
                   >
-                    <p className="font-mono text-[11px] tracking-[0.12em] text-oxblood">
-                      {item.year}
-                    </p>
-                    <div className="flex flex-wrap items-baseline justify-between gap-2">
-                      <p className="font-display text-xl leading-tight">
-                        {item.title}
-                      </p>
-                      {item.role ? (
-                        <p className="label">{item.role}</p>
-                      ) : null}
+                    <div className="flex items-baseline gap-3">
+                      <span className="font-mono text-[8px] tracking-[0.18em] text-wine/40">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                      <h3 className="font-display text-xl leading-tight">
+                        {skill.label}
+                      </h3>
                     </div>
+                    {skill.note ? (
+                      <p className="mt-1.5 pl-7 font-body text-[11px] leading-relaxed text-wine/55">
+                        {skill.note}
+                      </p>
+                    ) : null}
                   </div>
                 ))}
               </div>
-              <Link href="/karya" className="btn-outline mt-8">
-                Lihat hasil kerjanya
-                <ArrowUpRight className="size-4" />
-              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="container-editorial mt-20 md:mt-24">
+        <div className="grid gap-10 md:grid-cols-12 md:gap-8">
+          <div className="md:col-span-4">
+            <p className="label mb-4 text-[8px] text-cream/35">03 — Education &amp; Chronicle</p>
+            <h2 className="display-section text-cream">
+              Belajar sambil
+              <br />
+              <em className="text-rose">memegang peran.</em>
+            </h2>
+            <div className="mt-8 border-t border-cream/15 pt-5">
+              <p className="label mb-2 text-[8px] text-cream/35">Pendidikan formal</p>
+              <p className="font-display text-2xl leading-tight text-cream">
+                {site.school}
+              </p>
+              <p className="mt-1 font-mono text-[10px] tracking-[0.16em] text-rose">
+                {site.period}
+              </p>
+            </div>
+            <Link
+              href="/karya"
+              className="label link-sweep mt-7 inline-flex items-center gap-2 text-[8px] text-cream/55"
+            >
+              Lihat hasil kerjanya
+              <ArrowUpRight className="size-3.5" />
+            </Link>
+          </div>
+
+          <div className="md:col-span-7 md:col-start-6">
+            <div className="border-t border-cream/20">
+              {experiences.map((item, index) => (
+                <div
+                  key={item.id}
+                  className="grid grid-cols-[3.5rem_1fr] gap-4 border-b border-cream/12 py-4 sm:grid-cols-[6rem_1fr]"
+                >
+                  <p className="font-mono text-[9px] tracking-[0.12em] text-rose/80">
+                    {item.year}
+                  </p>
+                  <div>
+                    <div className="flex flex-wrap items-baseline justify-between gap-2">
+                      <h3 className="font-display text-xl leading-tight text-cream">
+                        {item.title}
+                      </h3>
+                      {item.role ? (
+                        <p className="label text-[7px] text-cream/35">{item.role}</p>
+                      ) : null}
+                    </div>
+                    {item.description ? (
+                      <p className="mt-1 max-w-lg font-body text-[11px] leading-relaxed text-cream/45">
+                        {item.description}
+                      </p>
+                    ) : null}
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
         </div>

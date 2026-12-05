@@ -30,32 +30,33 @@ export function GalleryGrid({ items }: { items: GalleryItem[] }) {
             >
               <figure>
                 <div
-                  className={`relative ${aspect} overflow-hidden border border-ink/20 bg-paper-deep`}
+                  className={`relative ${aspect} overflow-hidden border border-cream/15 bg-wine/30 p-1.5 transition-colors duration-300 group-hover:border-rose/45`}
                 >
-                  <Image
-                    src={item.image_url}
-                    alt={item.title}
-                    fill
-                    sizes="(min-width: 1024px) 32vw, (min-width: 640px) 48vw, 92vw"
-                    className="object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.035]"
-                  />
-                  <span className="absolute left-3 top-3 bg-paper-light/90 px-2 py-1 font-mono text-[8px] uppercase tracking-[0.2em]">
+                  <div className="relative h-full w-full overflow-hidden">
+                    <Image
+                      src={item.image_url}
+                      alt={item.title}
+                      fill
+                      sizes="(min-width: 1024px) 32vw, (min-width: 640px) 48vw, 92vw"
+                      className="object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.035]"
+                    />
+                  </div>
+                  <span className="absolute left-3 top-3 bg-wine-deep/60 px-2 py-1 font-mono text-[7px] uppercase tracking-[0.18em] text-cream/80 backdrop-blur-sm">
                     Plate {String(index + 1).padStart(2, "0")}
                   </span>
-                  <span className="absolute inset-0 bg-ink/0 transition-colors duration-300 group-hover:bg-ink/10" />
                 </div>
-                <figcaption className="mt-3 flex items-start justify-between gap-4 border-t border-ink/20 pt-2">
+                <figcaption className="mt-2.5 flex items-start justify-between gap-4 border-t border-cream/12 pt-2">
                   <div>
-                    <p className="font-display text-xl leading-tight tracking-tight">
+                    <p className="font-display text-xl leading-tight tracking-tight text-cream">
                       {item.title}
                     </p>
                     {item.caption ? (
-                      <p className="mt-1 max-w-sm font-body text-sm leading-snug text-cocoa">
+                      <p className="mt-1 max-w-sm font-body text-[11px] leading-snug text-cream/45">
                         {item.caption}
                       </p>
                     ) : null}
                   </div>
-                  <span className="shrink-0 font-mono text-[9px] uppercase tracking-[0.14em] text-cocoa">
+                  <span className="shrink-0 font-mono text-[8px] uppercase tracking-[0.16em] text-cream/35">
                     {item.year ?? ""}
                   </span>
                 </figcaption>

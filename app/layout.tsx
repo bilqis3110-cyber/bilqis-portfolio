@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { dmMono, fraunces, newsreader } from "@/lib/fonts";
+import { bodoni, manrope, pinyon } from "@/lib/fonts";
 import "./globals.css";
 
 const siteUrl =
@@ -8,11 +8,11 @@ const siteUrl =
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Bilqis Keysa Abiyana — Pelajar, Pemimpin, Pencerita",
+    default: "Bilqis Keysa Abiyana — Student Leader & Storyteller",
     template: "%s — Bilqis Keysa Abiyana",
   },
   description:
-    "Portofolio Bilqis Keysa Abiyana, pelajar SMAN 1 Gunungsindur, Ketua Pramuka 2025/2026, Master of Ceremony, penampil monolog dan puisi.",
+    "Portofolio Bilqis Keysa Abiyana — pelajar SMAN 1 Gunungsindur, Ketua Pramuka 2025/2026, public speaker, penampil monolog dan puisi.",
   keywords: [
     "Bilqis Keysa Abiyana",
     "portofolio pelajar",
@@ -26,16 +26,16 @@ export const metadata: Metadata = {
     type: "website",
     locale: "id_ID",
     siteName: "Bilqis Keysa Abiyana",
-    title: "Bilqis Keysa Abiyana — Pelajar, Pemimpin, Pencerita",
+    title: "Bilqis Keysa Abiyana — Student Leader & Storyteller",
     description:
-      "Dari panggung seminar hingga barisan Pramuka. Portofolio Bilqis Keysa Abiyana.",
+      "Cerita tentang keberanian, kepemimpinan, dan suara yang dilatih. Portofolio Bilqis Keysa Abiyana.",
     url: siteUrl,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Bilqis Keysa Abiyana — Pelajar, Pemimpin, Pencerita",
+    title: "Bilqis Keysa Abiyana — Student Leader & Storyteller",
     description:
-      "Dari panggung seminar hingga barisan Pramuka. Portofolio Bilqis Keysa Abiyana.",
+      "Cerita tentang keberanian, kepemimpinan, dan suara yang dilatih.",
   },
   robots: {
     index: true,
@@ -45,8 +45,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f2e9da",
-  colorScheme: "light",
+  themeColor: "#1a0508",
+  colorScheme: "light dark",
 };
 
 export default function RootLayout({
@@ -55,11 +55,9 @@ export default function RootLayout({
   return (
     <html
       lang="id"
-      className={`${fraunces.variable} ${newsreader.variable} ${dmMono.variable}`}
+      className={`${bodoni.variable} ${manrope.variable} ${pinyon.variable}`}
     >
-      <body className="antialiased">
-        {children}
-      </body>
+      <body className="antialiased">{children}</body>
     </html>
   );
 }

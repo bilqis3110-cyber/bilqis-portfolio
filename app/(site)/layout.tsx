@@ -18,7 +18,7 @@ export default async function SiteLayout({
     description: site.tagline,
     url: siteUrl,
     image: site.portrait_url ?? `${siteUrl}/opengraph-image`,
-    jobTitle: "Pelajar",
+    jobTitle: "Student Leader & Storyteller",
     alumniOf: {
       "@type": "EducationalOrganization",
       name: site.school,
@@ -42,15 +42,17 @@ export default async function SiteLayout({
       />
       <a
         href="#konten"
-        className="sr-only z-[120] bg-ink px-4 py-3 font-mono text-xs uppercase tracking-widest text-paper-light focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+        className="sr-only z-[120] bg-cream px-4 py-3 font-mono text-xs uppercase tracking-widest text-wine-deep focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
       >
         Lewati ke konten
       </a>
       <div className="paper-grain" aria-hidden="true" />
       <Cursor />
-      <SiteNav site={site} />
-      <main id="konten">{children}</main>
-      <SiteFooter site={site} />
+      <div className="min-h-svh bg-wine-deep text-cream">
+        <SiteNav site={site} />
+        <main id="konten">{children}</main>
+        <SiteFooter site={site} />
+      </div>
     </SmoothScroll>
   );
 }

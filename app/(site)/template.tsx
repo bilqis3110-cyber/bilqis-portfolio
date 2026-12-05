@@ -72,31 +72,25 @@ export default function SiteTemplate({
     <>
       <div
         ref={curtainRef}
-        className="page-curtain pointer-events-none fixed inset-0 z-[95] flex flex-col justify-between bg-ink px-6 py-8 text-paper-light md:px-12"
+        className="page-curtain pointer-events-none fixed inset-0 z-[95] flex flex-col justify-between bg-wine-deep px-6 py-8 text-cream md:px-12"
         style={{ display: "none" }}
         aria-hidden="true"
       >
         <div className="flex items-start justify-between">
-          <span className="font-mono text-[10px] uppercase tracking-[0.2em]">
-            The Bilqis Review
-          </span>
-          <span className="font-mono text-[10px] uppercase tracking-[0.2em]">
-            Ed. 01 / 2026
-          </span>
+          <span className="label text-cream/60">Bilqis Keysa Abiyana</span>
+          <span className="label text-cream/60">Portfolio — 2026</span>
         </div>
         <div className="flex items-end justify-between gap-6">
-          <span className="max-w-xs font-display text-3xl italic leading-none md:text-5xl">
-            Halaman baru,
+          <span className="max-w-md font-display text-4xl italic leading-[0.9] md:text-6xl">
+            Every story begins
             <br />
-            cerita yang sama.
+            with <span className="text-rose">courage.</span>
           </span>
-          <span className="font-mono text-[10px] uppercase tracking-[0.2em]">
-            BKA
-          </span>
+          <span className="font-script text-5xl text-rose md:text-7xl">Bilqis</span>
         </div>
         <div
           ref={lineRef}
-          className="h-px w-full origin-left bg-paper-light/40"
+          className="h-px w-full origin-left bg-cream/30"
         />
       </div>
       <div ref={contentRef}>{children}</div>

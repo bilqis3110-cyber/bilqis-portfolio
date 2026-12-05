@@ -5,14 +5,19 @@ import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowDown, ArrowUpRight } from "@/components/ui/icons";
-import { PortraitPlate } from "@/components/site/portrait-plate";
-import { Seal } from "@/components/ui/seal";
+import { AvailabilityBadge } from "@/components/site/availability-badge";
+import { PortraitArt } from "@/components/site/portrait-art";
 import type { SiteContent } from "@/lib/types";
+
+const disciplines = [
+  "Public Speaking",
+  "Monolog & Puisi",
+  "Leadership",
+  "Report Writing",
+];
 
 export function Hero({ site }: { site: SiteContent }) {
   const rootRef = useRef<HTMLElement>(null);
-  const words = site.display_name.split(/\s+/).filter(Boolean);
-  const lines = words.length > 0 ? words : ["Bilqis", "Keysa", "Abiyana"];
 
   useLayoutEffect(() => {
     const root = rootRef.current;
@@ -26,52 +31,64 @@ export function Hero({ site }: { site: SiteContent }) {
       media.add("(prefers-reduced-motion: no-preference)", () => {
         const intro = gsap.timeline({
           defaults: { ease: "power4.out" },
-          delay: 0.15,
+          delay: 0.2,
         });
 
         intro
           .fromTo(
-            ".hero-mask",
-            { clipPath: "inset(0% 0% 100% 0%)" },
+            ".hero-word",
+            { yPercent: 24, autoAlpha: 0, clipPath: "inset(0% 0% 100% 0%)" },
             {
-              clipPath: "inset(-20% -10% -45% -10%)",
-              duration: 0.8,
-              stagger: 0.07,
-              ease: "power4.out",
+              yPercent: 0,
+              autoAlpha: 1,
+              clipPath: "inset(0% 0% 0% 0%)",
+              duration: 1.1,
             },
             0,
-          )
-          .from(
-            ".hero-line",
-            {
-              yPercent: 118,
-              duration: 0.9,
-              stagger: 0.07,
-            },
-            0,
-          )
-          .from(
-            ".hero-fade",
-            { autoAlpha: 0, y: 18, duration: 0.65, stagger: 0.06 },
-            "-=0.55",
           )
           .fromTo(
-            ".hero-plate",
+            ".hero-portrait",
             { clipPath: "inset(100% 0% 0% 0%)" },
             {
               clipPath: "inset(0% 0% 0% 0%)",
-              duration: 1,
+              duration: 1.1,
               ease: "power4.inOut",
             },
-            0.1,
+            0.15,
           )
           .from(
-            ".hero-seal",
-            { autoAlpha: 0, scale: 0.82, duration: 0.7 },
-            "-=0.55",
+            ".hero-name",
+            { y: 46, autoAlpha: 0, duration: 0.9 },
+            0.45,
+          )
+          .from(
+            ".hero-fade",
+            { y: 16, autoAlpha: 0, duration: 0.7, stagger: 0.07 },
+            0.6,
+          )
+          .from(
+            ".hero-script",
+            { x: 24, autoAlpha: 0, duration: 0.8 },
+            0.85,
+          )
+          .from(
+            ".hero-badge",
+            { scale: 0.85, autoAlpha: 0, duration: 0.7 },
+            1,
           );
 
-        const parallax = gsap.to(".hero-plate", {
+        const wordParallax = gsap.to(".hero-word", {
+          yPercent: -8,
+          ease: "none",
+          scrollTrigger: {
+            trigger: root,
+            start: "top top",
+            end: "bottom top",
+            scrub: 1,
+          },
+        });
+
+        const portraitParallax = gsap.to(".hero-portrait-inner", {
           yPercent: 4,
           ease: "none",
           scrollTrigger: {
@@ -84,8 +101,10 @@ export function Hero({ site }: { site: SiteContent }) {
 
         return () => {
           intro.kill();
-          parallax.scrollTrigger?.kill();
-          parallax.kill();
+          wordParallax.scrollTrigger?.kill();
+          wordParallax.kill();
+          portraitParallax.scrollTrigger?.kill();
+          portraitParallax.kill();
         };
       });
 
@@ -98,105 +117,102 @@ export function Hero({ site }: { site: SiteContent }) {
   return (
     <section
       ref={rootRef}
-      className="relative overflow-hidden pb-10 pt-4 md:pb-14 md:pt-6"
+      className="relative overflow-hidden bg-wine-deep pt-24 md:pt-28"
     >
-      <div className="container-editorial">
-        <div className="hero-fade rule flex items-center justify-between gap-4 py-3">
-          <span className="label">{site.hero_kicker}</span>
-          <span className="label hidden sm:block">
-            {site.location} — Jawa Barat
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_90%_at_50%_0%,#5a0f1b_0%,#3b0a12_36%,#1a0508_76%)]" />
+      <div className="pointer-events-none absolute -left-48 top-1/4 size-[42rem] rounded-full bg-rose/10 blur-[120px]" />
+      <div className="pointer-events-none absolute -right-44 top-16 size-[38rem] rounded-full bg-[#7a1f2b]/35 blur-[110px]" />
+      <div className="pointer-events-none absolute inset-0 opacity-[0.13] [background-image:radial-gradient(circle_at_20%_30%,#c98b8b_0,transparent_36%),radial-gradient(circle_at_80%_70%,#c98b8b_0,transparent_34%)]" />
+
+      <div className="container-editorial relative">
+        <div className="hero-fade flex items-center justify-between border-b border-cream/12 pb-4">
+          <span className="label text-[8px] text-cream/45">
+            Creative Portfolio — 2026
           </span>
-          <span className="label">Hlm. 01</span>
+          <span className="label hidden text-[8px] text-cream/45 sm:block">
+            Based in Gunungsindur, Indonesia
+          </span>
+          <span className="label text-[8px] text-cream/45">Ed. 01</span>
         </div>
 
-        <div className="grid gap-10 pt-8 md:grid-cols-12 md:gap-6 md:pt-12 lg:gap-8">
-          <div className="md:col-span-7 xl:col-span-8">
-            <p className="hero-fade label mb-5 flex items-center gap-3">
-              <span className="inline-block size-1.5 rounded-full bg-oxblood" />
-              {site.tagline}
-            </p>
+        <div className="relative mt-4">
+          <p className="hero-word display-portfolio pointer-events-none absolute left-1/2 top-0 z-0 w-full -translate-x-1/2 text-center text-cream max-sm:text-[15.5vw]">
+            PORTFOLIO
+          </p>
 
-            <h1 className="display-hero">
-              {lines.map((word, index) => (
-                <span
-                  key={`${word}-${index}`}
-                  className="hero-mask block"
-                >
-                  <span className="hero-line block">
-                    {index === lines.length - 1 ? (
-                      <em className="font-[380] not-italic">{word}</em>
-                    ) : (
-                      word
-                    )}
-                  </span>
-                </span>
-              ))}
-            </h1>
+          <div className="relative grid items-end gap-8 pt-[28vw] sm:pt-[24vw] md:grid-cols-12 md:gap-4 md:pt-[11vw]">
+            <div className="hero-left z-30 md:col-span-4 md:pb-6">
+              <p className="hero-fade label text-[8px] text-cream/50">I&apos;m</p>
+              <h1 className="hero-name mt-3 font-display text-[clamp(3.8rem,7.2vw,7.6rem)] leading-[0.82] tracking-[-0.05em] text-cream">
+                BILQIS
+              </h1>
+              <p className="hero-fade mt-1 font-display text-[clamp(1.6rem,2.4vw,2.6rem)] italic leading-none text-rose">
+                Keysa Abiyana
+              </p>
+              <p className="hero-fade mt-4 font-mono text-[9px] uppercase leading-relaxed tracking-[0.22em] text-cream/65">
+                Student Leader
+                <br />
+                &amp; Storyteller
+              </p>
 
-            <div className="mt-8 grid gap-6 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end md:mt-10">
-              <p className="hero-fade max-w-md font-body text-lg leading-relaxed text-cocoa md:text-xl">
+              <div className="hero-fade mt-6 h-px w-14 bg-cream/30" />
+              <p className="hero-fade mt-5 max-w-[19rem] font-body text-[13px] leading-relaxed text-cream/55">
                 {site.hero_quote}
               </p>
-              <div className="hero-fade flex flex-wrap gap-3">
-                <Link href="/tentang" className="btn-stamp">
-                  Baca profil
-                  <ArrowUpRight className="size-4" />
-                </Link>
-                <Link href="/karya" className="btn-outline">
-                  Lihat karya
-                </Link>
+
+              <Link href="/tentang" className="hero-fade btn-outline-cream mt-7">
+                Kenali saya
+                <ArrowUpRight className="size-3.5" />
+              </Link>
+            </div>
+
+            <div className="hero-portrait relative z-20 mx-auto w-[78%] max-w-[360px] md:col-span-4 md:-mt-[17vw] md:w-full md:max-w-none md:self-end">
+              <div className="hero-portrait-inner relative h-[58vh] min-h-[420px] md:h-[68vh] md:min-h-[520px]">
+                <PortraitArt
+                  src={site.portrait_url}
+                  priority
+                  className="h-full w-full"
+                />
+              </div>
+            </div>
+
+            <div className="hero-right z-30 md:col-span-4 md:pb-2">
+              <p className="hero-script font-script text-[clamp(2.2rem,3.4vw,3.6rem)] leading-[0.85] text-rose md:-rotate-6">
+                Stories that
+                <br />
+                move people.
+              </p>
+
+              <ul className="hero-fade mt-8 space-y-3 border-t border-cream/12 pt-5">
+                {disciplines.map((item) => (
+                  <li
+                    key={item}
+                    className="flex items-center gap-3 font-mono text-[9px] uppercase tracking-[0.18em] text-cream/55"
+                  >
+                    <span className="text-rose">+</span>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+
+              <div className="hero-badge mt-8 flex justify-end md:mt-12">
+                <AvailabilityBadge size={118} className="text-cream/55" />
               </div>
             </div>
           </div>
-
-          <div className="relative md:col-span-5 xl:col-span-4 md:pl-4">
-            <div className="hero-plate relative">
-              <PortraitPlate
-                src={site.portrait_url}
-                priority
-                className="shadow-[0_0_0_1px_rgba(35,26,19,0.06)]"
-              />
-            </div>
-            <div className="hero-seal absolute -left-10 -top-10 z-10 hidden sm:block lg:-left-14">
-              <Seal size={130} className="text-ink/80" />
-            </div>
-            <div className="hero-fade mt-3 flex items-start justify-between gap-4 border-t border-ink/20 pt-3">
-              <p className="label">Fig. 01 — Potret</p>
-              <p className="max-w-[14rem] whitespace-nowrap text-right font-mono text-[8px] uppercase leading-relaxed tracking-[0.14em] text-cocoa">
-                {site.school} · {site.period}
-              </p>
-            </div>
-          </div>
         </div>
 
-        <div className="hero-fade mt-10 grid grid-cols-2 gap-x-6 gap-y-6 border-t border-ink/20 pt-5 md:mt-14 md:grid-cols-4">
-          <div>
-            <p className="label mb-2">Basis</p>
-            <p className="font-body text-base leading-snug text-ink/85">
-              {site.location}
-            </p>
-          </div>
-          <div>
-            <p className="label mb-2">Pendidikan</p>
-            <p className="font-body text-base leading-snug text-ink/85">
-              {site.school}
-            </p>
-          </div>
-          <div>
-            <p className="label mb-2">Peran</p>
-            <p className="font-body text-base leading-snug text-ink/85">
-              Ketua Pramuka 2025/2026
-            </p>
-          </div>
-          <div className="flex items-end justify-between gap-4">
-            <div>
-              <p className="label mb-2">Bahasa</p>
-              <p className="font-body text-base leading-snug text-ink/85">
-                Indonesia & Inggris
-              </p>
-            </div>
-            <ArrowDown className="mb-1 size-5 shrink-0 animate-[soft-pulse_2.4s_ease-in-out_infinite] text-oxblood" />
-          </div>
+        <div className="hero-fade mt-8 flex items-center justify-between border-t border-cream/12 py-4 md:mt-12">
+          <span className="label flex items-center gap-2 text-[8px] text-cream/40">
+            <ArrowDown className="size-3.5 animate-[soft-pulse_2.4s_ease-in-out_infinite] text-rose" />
+            Scroll to explore
+          </span>
+          <span className="font-script text-xl text-rose/80 md:text-2xl">
+            Bilqis
+          </span>
+          <span className="label text-[8px] text-cream/40">
+            {site.location}
+          </span>
         </div>
       </div>
     </section>
