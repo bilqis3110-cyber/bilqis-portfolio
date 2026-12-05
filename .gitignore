@@ -41,3 +41,6 @@ coverage/
 .superpowers/
 
 .vercel
+
+# playwright mcp artifacts
+.playwright-mcp/
