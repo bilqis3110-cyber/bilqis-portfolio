@@ -95,4 +95,6 @@ the only signal.
   the bare layout does not read as a SaaS template.
 - Signature moves present: rotating seal, plate numbers, editorial
   spreads, page curtain.
-- Full visual QA pending render at 360 / 768 / 1440 and reduced motion.
+- Visual QA completed at 390, 768, and 1440 px; reduced-motion and
+  keyboard paths checked; hero intro and page curtain tuned for first
+  paint.
