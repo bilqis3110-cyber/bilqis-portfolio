@@ -26,7 +26,7 @@ export function Hero({ site }: { site: SiteContent }) {
       media.add("(prefers-reduced-motion: no-preference)", () => {
         const intro = gsap.timeline({
           defaults: { ease: "power4.out" },
-          delay: 0.55,
+          delay: 0.15,
         });
 
         intro
@@ -35,8 +35,8 @@ export function Hero({ site }: { site: SiteContent }) {
             { clipPath: "inset(0% 0% 100% 0%)" },
             {
               clipPath: "inset(-20% -10% -45% -10%)",
-              duration: 0.95,
-              stagger: 0.085,
+              duration: 0.8,
+              stagger: 0.07,
               ease: "power4.out",
             },
             0,
@@ -45,30 +45,30 @@ export function Hero({ site }: { site: SiteContent }) {
             ".hero-line",
             {
               yPercent: 118,
-              duration: 1.15,
-              stagger: 0.085,
+              duration: 0.9,
+              stagger: 0.07,
             },
             0,
           )
           .from(
             ".hero-fade",
-            { autoAlpha: 0, y: 18, duration: 0.8, stagger: 0.07 },
-            "-=0.8",
+            { autoAlpha: 0, y: 18, duration: 0.65, stagger: 0.06 },
+            "-=0.55",
           )
           .fromTo(
             ".hero-plate",
             { clipPath: "inset(100% 0% 0% 0%)" },
             {
               clipPath: "inset(0% 0% 0% 0%)",
-              duration: 1.2,
+              duration: 1,
               ease: "power4.inOut",
             },
             0.1,
           )
           .from(
             ".hero-seal",
-            { autoAlpha: 0, scale: 0.82, duration: 0.9 },
-            "-=0.65",
+            { autoAlpha: 0, scale: 0.82, duration: 0.7 },
+            "-=0.55",
           );
 
         const parallax = gsap.to(".hero-plate", {
