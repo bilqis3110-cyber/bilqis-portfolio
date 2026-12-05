@@ -19,13 +19,7 @@ export function Cursor() {
     const xTo = gsap.quickTo(ring, "x", { duration: 0.28, ease: "power3" });
     const yTo = gsap.quickTo(ring, "y", { duration: 0.28, ease: "power3" });
 
-    let visible = false;
-
     const move = (event: PointerEvent) => {
-      if (!visible) {
-        visible = true;
-        gsap.to(ring, { autoAlpha: 1, duration: 0.25 });
-      }
       xTo(event.clientX);
       yTo(event.clientY);
     };
@@ -37,6 +31,7 @@ export function Cursor() {
       if (!target) return;
       label.textContent = target.dataset.cursor || "Lihat";
       gsap.to(ring, {
+        autoAlpha: 1,
         scale: 1,
         width: 92,
         height: 92,
@@ -53,17 +48,16 @@ export function Cursor() {
       if (!target) return;
       label.textContent = "";
       gsap.to(ring, {
-        scale: 1,
+        autoAlpha: 0,
         width: 14,
         height: 14,
         backgroundColor: "rgba(35, 26, 19, 0.9)",
-        duration: 0.24,
+        duration: 0.2,
         ease: "power3.out",
       });
     };
 
     const leaveWindow = () => {
-      visible = false;
       gsap.to(ring, { autoAlpha: 0, duration: 0.2 });
     };
 
