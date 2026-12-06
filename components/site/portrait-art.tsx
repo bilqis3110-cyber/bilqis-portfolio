@@ -109,7 +109,7 @@ export function PortraitArt({
           fill
           priority={priority}
           sizes="(min-width: 1024px) 42vw, 92vw"
-          className="mask-fade-b object-cover object-top"
+          className="mask-fade-b object-cover object-top [filter:saturate(0.94)_contrast(1.02)_sepia(0.06)]"
         />
       ) : (
         <div className="absolute inset-0">
@@ -123,7 +123,9 @@ export function PortraitArt({
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-wine-deep to-transparent" />
 
       <div className="absolute bottom-5 left-5 z-10">
-        <p className="label text-cream/55">{caption}</p>
+        <p className="label text-cream/55 [text-shadow:0_1px_14px_rgba(26,5,8,0.85)]">
+          {caption}
+        </p>
       </div>
       {!src ? (
         <div className="absolute bottom-5 right-5 z-10 text-right">
