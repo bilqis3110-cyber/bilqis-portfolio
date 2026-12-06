@@ -2,21 +2,21 @@
 
 import { useLayoutEffect, useRef } from "react";
 import Link from "next/link";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowDown, ArrowUpRight } from "@/components/ui/icons";
-import { AmbientCanvas } from "@/components/site/ambient-canvas";
-import { AvailabilityBadge } from "@/components/site/availability-badge";
+import { Draggable } from "gsap/Draggable";
+import { InertiaPlugin } from "gsap/InertiaPlugin";
+import { ArrowUpRight } from "@/components/ui/icons";
 import { Magnetic } from "@/components/site/magnetic";
-import { PortraitArt } from "@/components/site/portrait-art";
+import { CloudBank, WindowPortrait } from "@/components/site/window-portrait";
+import {
+  finePointer,
+  gsap,
+  onReady,
+  reducedMotion,
+  registerGsap,
+} from "@/lib/motion";
 import type { SiteContent } from "@/lib/types";
 
-const disciplines = [
-  "Public Speaking",
-  "Monolog & Puisi",
-  "Leadership",
-  "Report Writing",
-];
+const FIRST = "Bilqis".split("");
 
 export function Hero({ site }: { site: SiteContent }) {
   const rootRef = useRef<HTMLElement>(null);
@@ -24,223 +24,164 @@ export function Hero({ site }: { site: SiteContent }) {
   useLayoutEffect(() => {
     const root = rootRef.current;
     if (!root) return;
-
-    gsap.registerPlugin(ScrollTrigger);
-
-    const context = gsap.context(() => {
-      const media = gsap.matchMedia();
-
-      media.add("(prefers-reduced-motion: no-preference)", () => {
-        const intro = gsap.timeline({
-          defaults: { ease: "power4.out" },
-          delay: 0.15,
-        });
-
-        intro
-          .fromTo(
-            ".hero-word",
-            {
-              yPercent: 18,
-              rotateX: -30,
-              autoAlpha: 0.35,
-              clipPath: "inset(0% 0% 100% 0%)",
-              transformPerspective: 1000,
-            },
-            {
-              yPercent: 0,
-              rotateX: 0,
-              autoAlpha: 1,
-              clipPath: "inset(0% 0% 0% 0%)",
-              duration: 1.05,
-              ease: "power4.out",
-            },
-            0,
-          )
-          .fromTo(
-            ".hero-portrait",
-            { autoAlpha: 0.6, y: 28, scale: 1.04 },
-            {
-              autoAlpha: 1,
-              y: 0,
-              scale: 1,
-              duration: 1.1,
-              ease: "power4.out",
-            },
-            0.12,
-          )
-          .fromTo(
-            ".hero-name",
-            {
-              y: 34,
-              rotateX: -30,
-              autoAlpha: 0.55,
-              transformPerspective: 800,
-            },
-            {
-              y: 0,
-              rotateX: 0,
-              autoAlpha: 1,
-              duration: 0.85,
-              ease: "power4.out",
-            },
-            0.48,
-          )
-          .fromTo(
-            ".hero-fade",
-            { y: 14, autoAlpha: 0.4 },
-            {
-              y: 0,
-              autoAlpha: 1,
-              duration: 0.7,
-              stagger: 0.07,
-              ease: "power3.out",
-            },
-            0.62,
-          )
-          .fromTo(
-            ".hero-script",
-            { x: 18, autoAlpha: 0.4 },
-            { x: 0, autoAlpha: 1, duration: 0.8, ease: "power3.out" },
-            0.85,
-          )
-          .fromTo(
-            ".hero-badge",
-            { scale: 0.9, autoAlpha: 0.4 },
-            { scale: 1, autoAlpha: 1, duration: 0.7, ease: "power3.out" },
-            1,
-          );
-
-        intro.eventCallback("onComplete", () => {
-          gsap.set(".hero-word, .hero-portrait", {
-            clearProps: "clipPath,transform,opacity,visibility",
-          });
-        });
-
-        const wordParallax = gsap.to(".hero-word", {
-          yPercent: -8,
-          ease: "none",
-          scrollTrigger: {
-            trigger: root,
-            start: "top top",
-            end: "bottom top",
-            scrub: 1,
-          },
-        });
-
-        const portraitParallax = gsap.to(".hero-portrait-inner", {
-          yPercent: 4,
-          ease: "none",
-          scrollTrigger: {
-            trigger: root,
-            start: "top top",
-            end: "bottom top",
-            scrub: 1,
-          },
-        });
-
-        return () => {
-          intro.kill();
-          wordParallax.scrollTrigger?.kill();
-          wordParallax.kill();
-          portraitParallax.scrollTrigger?.kill();
-          portraitParallax.kill();
-        };
-      });
-
-      return () => media.revert();
-    }, root);
-
-    const reduceMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-    const canTilt =
-      !reduceMotion &&
-      window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-    const portrait = root.querySelector<HTMLElement>(".hero-portrait-inner");
-
-    if (canTilt && portrait) {
-      gsap.set(portrait, {
-        transformPerspective: 1100,
-        transformOrigin: "50% 42%",
-        transformStyle: "preserve-3d",
-      });
-
-      const rotateX = gsap.quickTo(portrait, "rotateX", {
-        duration: 0.8,
-        ease: "power3",
-      });
-      const rotateY = gsap.quickTo(portrait, "rotateY", {
-        duration: 0.8,
-        ease: "power3",
-      });
-
-      const onMove = (event: PointerEvent) => {
-        const bounds = root.getBoundingClientRect();
-        const x = (event.clientX - bounds.left) / bounds.width - 0.5;
-        const y = (event.clientY - bounds.top) / bounds.height - 0.5;
-        rotateY(x * 10);
-        rotateX(-y * 8);
-      };
-
-      const onLeave = () => {
-        rotateX(0);
-        rotateY(0);
-      };
-
-      root.addEventListener("pointermove", onMove);
-      root.addEventListener("pointerleave", onLeave);
-
-      const safety = window.setTimeout(() => {
-        gsap.killTweensOf(
-          ".hero-word, .hero-name, .hero-portrait, .hero-fade, .hero-script, .hero-badge",
-        );
-        gsap.set(".hero-word, .hero-name", {
-          yPercent: 0,
-          y: 0,
-          rotateX: 0,
-          autoAlpha: 1,
-          clearProps: "clipPath,transform",
-        });
-        gsap.set(".hero-fade, .hero-script, .hero-badge", {
-          autoAlpha: 1,
-          x: 0,
-          y: 0,
-          scale: 1,
-        });
-        gsap.set(".hero-portrait", {
-          clearProps: "clipPath,transform,opacity,visibility",
-        });
-      }, 2400);
-
-      return () => {
-        clearTimeout(safety);
-        root.removeEventListener("pointermove", onMove);
-        root.removeEventListener("pointerleave", onLeave);
-        context.revert();
-      };
+    if (reducedMotion()) {
+      root
+        .querySelectorAll<HTMLElement>("[data-hero-hide]")
+        .forEach((element) => (element.style.visibility = "visible"));
+      return;
     }
 
-    const safety = window.setTimeout(() => {
-      gsap.killTweensOf(
-        ".hero-word, .hero-name, .hero-portrait, .hero-fade, .hero-script, .hero-badge",
-      );
-      gsap.set(".hero-word, .hero-name", {
-        yPercent: 0,
-        y: 0,
-        rotateX: 0,
-        autoAlpha: 1,
+    registerGsap();
+    gsap.registerPlugin(Draggable, InertiaPlugin);
+
+    const q = gsap.utils.selector(root);
+    const cleanups: Array<() => void> = [];
+
+    const context = gsap.context(() => {
+      /* ── Initial states ─────────────────────────────────────────── */
+      gsap.set(q("[data-hero-hide]"), { autoAlpha: 1 });
+      gsap.set(q(".hero-letter"), {
+        yPercent: 120,
+        rotateX: -80,
+        transformPerspective: 800,
+        transformOrigin: "50% 100%",
       });
-      gsap.set(".hero-fade, .hero-script, .hero-badge", {
-        autoAlpha: 1,
-        x: 0,
-        y: 0,
-        scale: 1,
+      gsap.set(q("[data-window-frame]"), { scale: 0.6, autoAlpha: 0, rotate: -6 });
+      gsap.set(q("[data-window-photo]"), { yPercent: 45, autoAlpha: 0 });
+      gsap.set(q("[data-window-clouds]"), { yPercent: 60, autoAlpha: 0 });
+      gsap.set(q(".hero-pass"), { y: 140, rotate: -24, autoAlpha: 0 });
+      gsap.set(q(".hero-sticker"), { scale: 0, rotate: "-=50" });
+      gsap.set(q("[data-hero-fade]"), { y: 30, autoAlpha: 0 });
+      gsap.set(q(".hero-bank"), { yPercent: 50, autoAlpha: 0 });
+
+      /* ── Take-off ───────────────────────────────────────────────── */
+      const intro = gsap.timeline({ paused: true, defaults: { ease: "expo.out" } });
+      intro
+        .to(q(".hero-bank"), { yPercent: 0, autoAlpha: 1, duration: 2 }, 0)
+        .to(q(".hero-letter"), { yPercent: 0, rotateX: 0, duration: 1.6, stagger: 0.07 }, 0.1)
+        .to(
+          q("[data-window-frame]"),
+          { scale: 1, autoAlpha: 1, rotate: 0, duration: 1.6, ease: "elastic.out(1, 0.75)" },
+          0.3,
+        )
+        .to(q("[data-window-photo]"), { yPercent: 0, autoAlpha: 1, duration: 1.6 }, 0.75)
+        .to(q("[data-window-clouds]"), { yPercent: 0, autoAlpha: 1, duration: 1.8 }, 0.9)
+        .to(q("[data-hero-fade]"), { y: 0, autoAlpha: 1, duration: 1.1, stagger: 0.06 }, 0.7)
+        .to(
+          q(".hero-pass"),
+          { y: 0, rotate: -5, autoAlpha: 1, duration: 1.4, ease: "back.out(1.4)" },
+          1.05,
+        )
+        .to(
+          q(".hero-sticker"),
+          { scale: 1, rotate: "+=50", duration: 0.9, stagger: 0.1, ease: "back.out(2.2)" },
+          1.35,
+        );
+      cleanups.push(onReady(() => intro.play()));
+
+      /* ── Scroll: fly past the window into the sky ───────────────── */
+      const scroll = { trigger: root, start: "top top", end: "bottom top", scrub: 0.9 };
+
+      q(".hero-letter-wrap").forEach((letter, index) => {
+        const spread = index - (FIRST.length - 1) / 2;
+        gsap.to(letter, {
+          xPercent: spread * 40,
+          yPercent: -60,
+          scale: 1.6,
+          autoAlpha: 0,
+          ease: "power1.in",
+          scrollTrigger: scroll,
+        });
       });
-      gsap.set(".hero-portrait", { clearProps: "clipPath" });
-    }, 2400);
+      gsap.to(q(".hero-portrait-wrap"), {
+        scale: 1.35,
+        yPercent: -8,
+        autoAlpha: 0,
+        ease: "power1.in",
+        scrollTrigger: { ...scroll, start: "10% top" },
+      });
+      gsap.to(q(".hero-pass-wrap"), {
+        yPercent: -60,
+        xPercent: -20,
+        rotate: -18,
+        ease: "none",
+        scrollTrigger: scroll,
+      });
+      gsap.to(q(".hero-copy"), {
+        yPercent: -30,
+        autoAlpha: 0,
+        ease: "none",
+        scrollTrigger: { ...scroll, start: "15% top", end: "70% top" },
+      });
+      gsap.to(q(".hero-bank-scroll"), {
+        yPercent: -40,
+        scale: 1.3,
+        ease: "none",
+        scrollTrigger: scroll,
+      });
+
+      /* ── Pointer parallax ───────────────────────────────────────── */
+      if (finePointer()) {
+        const layers = [
+          { el: q(".hero-name")[0], depth: -18 },
+          { el: q(".hero-portrait-tilt")[0], depth: 22 },
+          { el: q("[data-window-photo]")[0], depth: 10 },
+          { el: q(".hero-sticker-layer")[0], depth: 40 },
+          { el: q(".hero-bank-inner")[0], depth: 30 },
+        ].filter((layer) => layer.el);
+        const movers = layers.map((layer) => ({
+          x: gsap.quickTo(layer.el, "x", { duration: 1, ease: "power3" }),
+          y: gsap.quickTo(layer.el, "y", { duration: 1, ease: "power3" }),
+          depth: layer.depth,
+        }));
+        const tilt = q(".hero-portrait-tilt")[0];
+        gsap.set(tilt, { transformPerspective: 1000 });
+        const rx = gsap.quickTo(tilt, "rotateX", { duration: 1, ease: "power3" });
+        const ry = gsap.quickTo(tilt, "rotateY", { duration: 1, ease: "power3" });
+
+        const onMove = (event: PointerEvent) => {
+          const nx = event.clientX / window.innerWidth - 0.5;
+          const ny = event.clientY / window.innerHeight - 0.5;
+          movers.forEach((mover) => {
+            mover.x(nx * mover.depth);
+            mover.y(ny * mover.depth * 0.6);
+          });
+          ry(nx * 12);
+          rx(-ny * 8);
+        };
+        const onLeave = () => {
+          movers.forEach((mover) => {
+            mover.x(0);
+            mover.y(0);
+          });
+          rx(0);
+          ry(0);
+        };
+        root.addEventListener("pointermove", onMove);
+        root.addEventListener("pointerleave", onLeave);
+        cleanups.push(() => {
+          root.removeEventListener("pointermove", onMove);
+          root.removeEventListener("pointerleave", onLeave);
+        });
+      }
+
+      /* ── Things you can pick up ─────────────────────────────────── */
+      const draggables = Draggable.create(q(".hero-drag"), {
+        bounds: root,
+        inertia: true,
+        zIndexBoost: true,
+        onPress() {
+          gsap.to(this.target, { scale: 1.06, duration: 0.25 });
+        },
+        onRelease() {
+          gsap.to(this.target, { scale: 1, duration: 0.7, ease: "elastic.out(1, 0.5)" });
+        },
+      });
+      cleanups.push(() => draggables.forEach((draggable) => draggable.kill()));
+    }, root);
 
     return () => {
-      clearTimeout(safety);
+      cleanups.forEach((cleanup) => cleanup());
       context.revert();
     };
   }, []);
@@ -248,112 +189,228 @@ export function Hero({ site }: { site: SiteContent }) {
   return (
     <section
       ref={rootRef}
-      className="relative overflow-hidden bg-wine-deep pt-24 md:pt-28"
+      className="relative isolate min-h-svh overflow-hidden pb-24 pt-24 md:pt-28"
+      aria-labelledby="hero-title"
     >
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_90%_at_50%_0%,#5a0f1b_0%,#3b0a12_36%,#1a0508_76%)]" />
-      <div className="pointer-events-none absolute -left-48 top-1/4 size-[42rem] rounded-full bg-rose/10 blur-[120px]" />
-      <div className="pointer-events-none absolute -right-44 top-16 size-[38rem] rounded-full bg-[#7a1f2b]/35 blur-[110px]" />
-      <div className="pointer-events-none absolute inset-0 opacity-[0.13] [background-image:radial-gradient(circle_at_20%_30%,#c98b8b_0,transparent_36%),radial-gradient(circle_at_80%_70%,#c98b8b_0,transparent_34%)]" />
-      <div className="pointer-events-none absolute inset-0 z-[1]">
-        <AmbientCanvas density={26} />
-      </div>
-
-      <div className="container-editorial relative">
-        <div className="hero-fade flex items-center justify-between border-b border-cream/12 pb-4">
-          <span className="label text-[8px] text-cream/45">
-            Creative Portfolio — 2026
-          </span>
-          <span className="label hidden text-[8px] text-cream/45 sm:block">
-            Based in Gunungsindur, Indonesia
-          </span>
-          <span className="label text-[8px] text-cream/45">Ed. 01</span>
+      <div className="shell relative">
+        {/* Flight strip */}
+        <div
+          data-hero-hide
+          data-hero-fade
+          className="eyebrow sky-ink flex items-center justify-between gap-4 border-b border-night/20 pb-3 text-night/70"
+        >
+          <span>Penerbangan BK-2026</span>
+          <span className="hidden md:block">GNS ✈ MSD · Gate 01 · Boarding 06:30</span>
+          <span>{site.school}</span>
         </div>
 
-        <div className="relative mt-4">
-          <p
-            className="hero-word display-portfolio pointer-events-none absolute left-1/2 top-0 z-[2] w-full -translate-x-1/2 text-center text-[16.5vw] text-cream max-sm:text-[15.5vw] lg:text-[18vw]"
-            aria-hidden="true"
-          >
-            PORTFOLIO
-          </p>
+        <div className="relative mt-6 grid gap-10 lg:mt-8 lg:grid-cols-12 lg:gap-6">
+          {/* Copy */}
+          <div className="hero-copy relative z-20 lg:col-span-7 lg:pt-6">
+            <p data-hero-hide data-hero-fade className="hand sky-ink text-[clamp(1.8rem,2.6vw,2.6rem)] text-flare">
+              halo, penumpang! saya —
+            </p>
+            <h1 id="hero-title" className="sr-only">
+              {site.display_name} — Student Leader &amp; Storyteller
+            </h1>
+            <div
+              aria-hidden="true"
+              data-hero-hide
+              className="hero-name display-xxl sky-ink mt-1 flex text-[clamp(6rem,21vw,22rem)] leading-[0.82] text-night"
+            >
+              {FIRST.map((letter, index) => (
+                <span key={index} className="hero-letter-wrap inline-block overflow-clip pb-[0.08em] pr-[0.01em]">
+                  <span className="hero-letter inline-block will-change-transform">
+                    {letter}
+                  </span>
+                </span>
+              ))}
+            </div>
+            <p
+              data-hero-hide
+              data-hero-fade
+              className="display-md sky-ink -mt-[0.1em] text-night/85"
+            >
+              Keysa Abiyana
+            </p>
 
-          <div className="relative grid items-end gap-8 pt-[28vw] sm:pt-[24vw] md:grid-cols-12 md:gap-5 md:pt-[17vw] lg:gap-4 lg:pt-[11vw]">
-            <div className="hero-left z-30 md:col-span-5 lg:col-span-4 lg:pb-6">
-              <p className="hero-fade label text-[8px] text-cream/50">I&apos;m</p>
-              <h1 className="hero-name mt-3 font-display text-[clamp(3.8rem,7.2vw,7.6rem)] leading-[0.82] tracking-[-0.05em] text-cream">
-                BILQIS
-              </h1>
-              <p className="hero-fade mt-1 font-display text-[clamp(1.6rem,2.4vw,2.6rem)] italic leading-none text-rose">
-                Keysa Abiyana
-              </p>
-              <p className="hero-fade mt-4 font-mono text-[9px] uppercase leading-relaxed tracking-[0.22em] text-cream/65">
-                Student Leader
-                <br />
-                &amp; Storyteller
-              </p>
+            <p
+              data-hero-hide
+              data-hero-fade
+              className="lede sky-ink mt-6 max-w-[30rem] text-night/80"
+            >
+              {site.hero_quote}
+            </p>
 
-              <div className="hero-fade mt-6 h-px w-14 bg-cream/30" />
-              <p className="hero-fade mt-5 max-w-[19rem] font-body text-[13px] leading-relaxed text-cream/55">
-                {site.hero_quote}
-              </p>
-
-              <Magnetic strength={0.16} className="hero-fade mt-7">
-                <Link href="/tentang" className="btn-outline-cream">
-                  Kenali saya
+            <div data-hero-hide data-hero-fade className="mt-8 flex flex-wrap items-center gap-3">
+              <Magnetic strength={0.25}>
+                <Link href="/karya" className="btn btn-night" data-cursor="Terbang">
+                  Lihat karya
                   <ArrowUpRight className="size-3.5" />
                 </Link>
               </Magnetic>
+              <Magnetic strength={0.25}>
+                <Link href="/tentang" className="btn btn-paper">
+                  Kenali saya
+                </Link>
+              </Magnetic>
             </div>
+          </div>
 
-            <div className="hero-portrait relative z-20 mx-auto w-[78%] max-w-[360px] md:col-span-7 md:w-full md:max-w-none md:self-end lg:col-span-4 lg:-mt-[17vw] lg:w-full lg:max-w-none lg:self-end">
-              <div className="hero-portrait-inner relative h-[58vh] min-h-[420px] md:h-[50vh] md:min-h-[400px] lg:h-[68vh] lg:min-h-[520px]">
-                <PortraitArt
-                  src={site.portrait_url}
-                  priority
-                  className="h-full w-full"
-                />
+          {/* Window + boarding pass */}
+          <div className="relative z-10 lg:col-span-5">
+            <div
+              data-hero-hide
+              className="hero-portrait-wrap relative mx-auto mt-6 w-[80vw] max-w-[420px] sm:w-[56vw] lg:mt-10 lg:w-full lg:max-w-[460px]"
+            >
+              <div className="hero-portrait-tilt relative">
+                <WindowPortrait src={site.portrait_url} priority />
+              </div>
+
+              <div className="hero-sticker-layer pointer-events-none absolute inset-0 z-20">
+                <button
+                  type="button"
+                  data-hero-hide
+                  data-cursor="Seret"
+                  aria-label="Label bagasi: Ketua Pramuka 2025/2026"
+                  className="hero-sticker hero-drag pointer-events-auto absolute -right-[8%] top-[14%] w-[8.5rem] rotate-[10deg] cursor-grab touch-none select-none text-left active:cursor-grabbing"
+                >
+                  <span className="relative block rounded-[0.9rem] bg-acid px-3 pb-3 pt-6 shadow-[0_16px_30px_-14px_rgba(15,27,61,0.55)]">
+                    <span className="absolute left-1/2 top-2 size-2.5 -translate-x-1/2 rounded-full bg-[#9fc0f2] ring-2 ring-night/20" />
+                    <span className="eyebrow block text-night/60">Label bagasi</span>
+                    <span className="mt-1 block font-display text-xl leading-none">
+                      Ketua Pramuka
+                    </span>
+                    <span className="mt-1 block font-mono text-[10px]">25/26 · ✈ GNS</span>
+                  </span>
+                </button>
+
+                <div
+                  data-hero-hide
+                  data-cursor="Seret"
+                  aria-hidden="true"
+                  className="hero-sticker hero-drag pointer-events-auto absolute -left-[10%] top-[38%] size-[clamp(6.2rem,8.5vw,8rem)] cursor-grab touch-none select-none"
+                >
+                  <div className="spin-slow absolute inset-0">
+                    <svg viewBox="0 0 120 120" className="h-full w-full">
+                      <defs>
+                        <path id="stamp-circle" d="M60,60 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0" />
+                      </defs>
+                      <circle cx="60" cy="60" r="58" fill="#0f1b3d" />
+                      <circle cx="60" cy="60" r="52" fill="none" stroke="#ffc94a" strokeDasharray="2 4" />
+                      <text fill="#fffdf7" fontSize="9" letterSpacing="1.6" style={{ fontFamily: "var(--font-martian)" }}>
+                        <textPath href="#stamp-circle">MC • MONOLOG • PUISI • SPEAKER •</textPath>
+                      </text>
+                    </svg>
+                  </div>
+                  <span className="absolute inset-0 grid place-items-center text-2xl text-acid">✈</span>
+                </div>
               </div>
             </div>
 
-            <div className="hero-right z-30 md:col-span-12 md:flex md:items-end md:gap-8 md:border-t md:border-cream/12 md:pt-6 lg:col-span-4 lg:block lg:border-0 lg:pt-0 lg:pb-2">
-              <p className="hero-script font-script text-[clamp(2.2rem,3.4vw,3.6rem)] leading-[0.85] text-rose md:max-w-[13rem] md:shrink-0 lg:max-w-none lg:-rotate-6">
-                Stories that
-                <br />
-                move people.
-              </p>
-
-              <ul className="hero-fade mt-8 space-y-3 border-t border-cream/12 pt-5 md:mt-0 md:grid md:flex-1 md:grid-cols-2 md:gap-x-6 md:gap-y-2 md:space-y-0 md:border-0 md:pt-0 lg:mt-8 lg:block lg:space-y-3 lg:border-t lg:border-cream/12 lg:pt-5">
-                {disciplines.map((item) => (
-                  <li
-                    key={item}
-                    className="flex items-center gap-3 font-mono text-[9px] uppercase tracking-[0.18em] text-cream/55"
-                  >
-                    <span className="text-rose">+</span>
-                    {item}
-                  </li>
-                ))}
-              </ul>
-
-              <div className="hero-badge mt-8 flex justify-end md:mt-0 md:shrink-0 lg:mt-12">
-                <AvailabilityBadge size={118} className="text-cream/55" />
-              </div>
+            {/* Boarding pass */}
+            <div className="hero-pass-wrap relative z-30 mx-auto -mt-10 w-[min(92vw,26rem)] lg:absolute lg:-left-[38%] lg:bottom-[2%] lg:mt-0">
+              <BoardingPass site={site} />
             </div>
           </div>
         </div>
 
-        <div className="hero-fade mt-8 flex items-center justify-between border-t border-cream/12 py-4 lg:mt-12">
-          <span className="label flex items-center gap-2 text-[8px] text-cream/40">
-            <ArrowDown className="size-3.5 animate-[soft-pulse_2.4s_ease-in-out_infinite] text-rose" />
-            Scroll to explore
+        <div
+          data-hero-hide
+          data-hero-fade
+          className="eyebrow sky-ink relative z-20 mt-16 flex items-center justify-between gap-4 text-night/70 lg:mt-10"
+        >
+          <span className="flex items-center gap-3">
+            <span className="relative h-8 w-px overflow-hidden bg-night/20">
+              <span className="absolute inset-x-0 top-0 h-1/2 animate-[scroll-cue_1.8s_ease-in-out_infinite] bg-night" />
+            </span>
+            Scroll untuk lepas landas
           </span>
-          <span className="font-script text-xl text-rose/80 md:text-2xl">
-            Bilqis
-          </span>
-          <span className="label text-[8px] text-cream/40">
-            {site.location}
-          </span>
+          <span className="hidden sm:block">Seret boarding pass-nya ✦</span>
+          <span>{site.location}</span>
+        </div>
+      </div>
+
+      {/* Cloud floor */}
+      <div
+        data-hero-hide
+        className="hero-bank pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[34vh] min-h-[180px]"
+        aria-hidden="true"
+      >
+        <div className="hero-bank-scroll absolute inset-0">
+          <div className="hero-bank-inner absolute -inset-x-[10%] bottom-[-6vh] h-full">
+            <CloudBank />
+          </div>
         </div>
       </div>
     </section>
+  );
+}
+
+function BoardingPass({ site }: { site: SiteContent }) {
+  return (
+    <div
+      data-hero-hide
+      data-cursor="Seret"
+      className="hero-pass hero-drag relative cursor-grab touch-none select-none text-night active:cursor-grabbing"
+      style={{ filter: "drop-shadow(0 22px 26px rgba(15,27,61,0.3))" }}
+    >
+      <div className="ticket rounded-[1.2rem] [--cut:62%]">
+        <div className="flex items-center justify-between rounded-t-[1.2rem] bg-night px-4 py-2.5 text-bone">
+          <span className="font-mono text-[10px] uppercase tracking-[0.06em]">
+            Boarding pass
+          </span>
+          <span className="font-display text-base leading-none">
+            BK Air <span className="text-acid">✈</span>
+          </span>
+        </div>
+
+        <div className="px-5 pb-3 pt-3">
+          <p className="eyebrow text-night/50">Penumpang</p>
+          <p className="font-mono text-[12px] font-semibold uppercase leading-tight">
+            {site.display_name}
+          </p>
+
+          <div className="mt-3 flex items-end justify-between gap-2">
+            <div>
+              <p className="font-display text-[2.6rem] leading-none">GNS</p>
+              <p className="eyebrow text-night/50">Gunungsindur</p>
+            </div>
+            <div className="mb-3 flex flex-1 items-center gap-1 px-1 text-stage">
+              <span className="h-px flex-1 border-t border-dashed border-stage/60" />
+              <span className="text-lg leading-none">✈</span>
+              <span className="h-px flex-1 border-t border-dashed border-stage/60" />
+            </div>
+            <div className="text-right">
+              <p className="font-display text-[2.6rem] leading-none">MSD</p>
+              <p className="eyebrow text-night/50">Masa Depan</p>
+            </div>
+          </div>
+        </div>
+
+        <div className="border-t-2 border-dashed border-night/15 px-5 pb-4 pt-3">
+          <dl className="grid grid-cols-4 gap-2">
+            {[
+              ["Flight", "BK26"],
+              ["Kelas", "XI"],
+              ["Kursi", "11A"],
+              ["Gate", "01"],
+            ].map(([label, value]) => (
+              <div key={label}>
+                <dt className="eyebrow text-[9px] text-night/45">{label}</dt>
+                <dd className="font-mono text-sm font-semibold">{value}</dd>
+              </div>
+            ))}
+          </dl>
+          <div className="mt-3 flex items-center justify-between gap-3">
+            <div
+              aria-hidden="true"
+              className="h-9 flex-1 bg-[repeating-linear-gradient(90deg,#0f1b3d_0_2px,transparent_2px_4px,#0f1b3d_4px_5px,transparent_5px_8px,#0f1b3d_8px_11px,transparent_11px_13px)]"
+            />
+            <p className="hand -rotate-6 text-2xl text-flare">siap terbang!</p>
+          </div>
+        </div>
+      </div>
+    </div>
   );
 }

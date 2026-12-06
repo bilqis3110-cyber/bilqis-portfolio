@@ -1,22 +1,37 @@
-import { Bodoni_Moda, Manrope, Pinyon_Script } from "next/font/google";
+import {
+  Gloock,
+  Martian_Mono,
+  Nanum_Pen_Script,
+  Schibsted_Grotesk,
+} from "next/font/google";
 
-export const bodoni = Bodoni_Moda({
+/** Display: a high-contrast serif with quirky, dreamy curves. */
+export const gloock = Gloock({
   subsets: ["latin"],
-  variable: "--font-bodoni",
+  variable: "--font-gloock",
   display: "swap",
-  style: ["normal", "italic"],
-  weight: ["400", "500", "600", "700", "800", "900"],
-});
-
-export const manrope = Manrope({
-  subsets: ["latin"],
-  variable: "--font-manrope",
-  display: "swap",
-});
-
-export const pinyon = Pinyon_Script({
-  subsets: ["latin"],
-  variable: "--font-pinyon",
   weight: "400",
+});
+
+/** Body + UI. */
+export const schibsted = Schibsted_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-schibsted",
   display: "swap",
+});
+
+/** Instruments, flight codes, labels. */
+export const martian = Martian_Mono({
+  subsets: ["latin"],
+  variable: "--font-martian",
+  display: "swap",
+  axes: ["wdth"],
+});
+
+/** Handwritten notes, like the margin of a school notebook. */
+export const nanumPen = Nanum_Pen_Script({
+  subsets: ["latin"],
+  variable: "--font-nanum-pen",
+  display: "swap",
+  weight: "400",
 });

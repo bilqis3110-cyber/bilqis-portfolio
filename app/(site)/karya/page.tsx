@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "@/components/ui/icons";
 import { PageHeader } from "@/components/site/page-header";
+import { Reveal } from "@/components/site/reveal";
 import { WorkCard } from "@/components/site/work-card";
 import { getWorks } from "@/lib/data";
 import { cn } from "@/lib/utils";
@@ -34,40 +35,38 @@ export default async function KaryaPage({
     <>
       <PageHeader
         index="02"
-        label="Selected Work"
-        page="Archive — 2026"
+        label="Karya"
+        page="Arsip — 2026"
         title={
           <>
-            Karya &amp;
-            <br />
-            <em className="text-rose">catatan.</em>
+            Karya &amp; <span className="serif-i text-stage">catatan.</span>
           </>
         }
         lead="Dokumentasi dari panggung, kepanitiaan, dan meja kerja. Setiap karya punya peran, proses, dan pelajaran."
         aside={
           <div className="flex items-end gap-3 md:justify-end">
-            <p className="font-display text-7xl leading-none tracking-[-0.05em] text-cream">
+            <p className="display-xxl text-8xl leading-[0.8]">
               {String(filtered.length).padStart(2, "0")}
             </p>
-            <p className="mb-2 max-w-[7rem] font-mono text-[8px] uppercase leading-relaxed tracking-[0.18em] text-cream/40">
+            <p className="eyebrow mb-1 max-w-[8rem] text-night/50">
               {active ? `Karya dalam ${active}` : "Karya terbit"}
             </p>
           </div>
         }
       />
 
-      <div className="container-editorial mt-10 md:mt-14">
-        <div className="flex flex-wrap items-center gap-2 border-y border-cream/12 py-3">
+      <div className="shell mt-12 md:mt-16">
+        <div className="flex flex-wrap items-center gap-2">
           <Link
             href="/karya"
             className={cn(
-              "border px-3 py-2 font-mono text-[8px] uppercase tracking-[0.16em] transition-colors",
+              "chip border transition-colors duration-300",
               !active
-                ? "border-cream bg-cream text-wine-deep"
-                : "border-cream/20 text-cream/55 hover:border-cream/50 hover:text-cream",
+                ? "border-night bg-night text-bone"
+                : "border-night/20 hover:border-night hover:bg-night hover:text-bone",
             )}
           >
-            Semua <sup className="ml-1 text-[7px]">{works.length}</sup>
+            Semua <sup className="ml-0.5 opacity-60">{works.length}</sup>
           </Link>
           {categories.map((category) => {
             const count = works.filter((work) => work.category === category).length;
@@ -76,13 +75,13 @@ export default async function KaryaPage({
                 key={category}
                 href={`/karya?kategori=${encodeURIComponent(category)}`}
                 className={cn(
-                  "border px-3 py-2 font-mono text-[8px] uppercase tracking-[0.16em] transition-colors",
+                  "chip border transition-colors duration-300",
                   active === category
-                    ? "border-cream bg-cream text-wine-deep"
-                    : "border-cream/20 text-cream/55 hover:border-cream/50 hover:text-cream",
+                    ? "border-night bg-night text-bone"
+                    : "border-night/20 hover:border-night hover:bg-night hover:text-bone",
                 )}
               >
-                {category} <sup className="ml-1 text-[7px]">{count}</sup>
+                {category} <sup className="ml-0.5 opacity-60">{count}</sup>
               </Link>
             );
           })}
@@ -90,36 +89,40 @@ export default async function KaryaPage({
       </div>
 
       {filtered.length > 0 ? (
-        <div className="container-editorial mt-10 grid grid-cols-1 gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 md:mt-14">
+        <Reveal
+          stagger={0.08}
+          className="shell mt-10 grid grid-cols-1 gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-3 md:mt-14"
+        >
           {filtered.map((work, index) => (
-            <WorkCard
+            <div
               key={work.id}
-              work={work}
-              index={index}
-              priority={index < 3}
-            />
+              data-reveal
+              className={index % 3 === 1 ? "lg:mt-20" : undefined}
+            >
+              <WorkCard work={work} index={index} priority={index < 3} />
+            </div>
           ))}
-        </div>
+        </Reveal>
       ) : (
-        <div className="container-editorial mt-10">
-          <div className="border border-cream/15 p-8">
-            <p className="label mb-3 text-[8px] text-cream/40">Arsip — kosong</p>
-            <p className="max-w-xl font-display text-3xl leading-tight text-cream/75">
+        <div className="shell mt-10">
+          <div className="rounded-[1.6rem] bg-bone-2 p-8">
+            <p className="eyebrow mb-3 text-night/50">Arsip — kosong</p>
+            <p className="max-w-xl text-3xl font-semibold leading-tight">
               Belum ada karya di kategori ini. Coba kategori lain, atau kembali
               ke seluruh arsip.
             </p>
-            <Link href="/karya" className="btn-outline-cream mt-6">
+            <Link href="/karya" className="btn btn-night mt-6">
               Seluruh arsip
             </Link>
           </div>
         </div>
       )}
 
-      <div className="container-editorial mt-16 flex flex-wrap items-center justify-between gap-4 border-t border-cream/12 pt-5">
-        <p className="font-body text-sm italic text-cream/45">
+      <div className="shell mt-24 flex flex-wrap items-center justify-between gap-4 border-t border-night/15 py-8">
+        <p className="serif-i text-2xl text-night/70">
           Arsip ini tumbuh seiring perjalanan.
         </p>
-        <Link href="/kontak" className="label link-sweep inline-flex items-center gap-2 text-[8px] text-cream/55">
+        <Link href="/kontak" className="btn btn-line">
           Ajak kolaborasi
           <ArrowUpRight className="size-3.5" />
         </Link>

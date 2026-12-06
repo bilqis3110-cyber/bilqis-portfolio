@@ -2,18 +2,15 @@ import Link from "next/link";
 
 export default function RootNotFound() {
   return (
-    <main className="flex min-h-svh flex-col items-center justify-center bg-wine-deep px-6 text-center text-cream">
-      <p className="font-mono text-[9px] uppercase tracking-[0.24em] text-rose/75">
-        404 — Bilqis Keysa Abiyana
-      </p>
-      <h1 className="mt-6 max-w-2xl font-display text-6xl leading-[0.88] tracking-tight md:text-8xl">
-        Halaman ini belum masuk edisi.
+    <main className="flex min-h-svh flex-col items-center justify-center bg-bone px-6 text-center text-night">
+      <p className="eyebrow text-night/55">404 — Bilqis Keysa Abiyana</p>
+      <h1 className="display-xl mt-6 max-w-3xl">
+        Halaman ini <span className="serif-i text-stage">belum ada.</span>
       </h1>
-      <p className="mt-5 max-w-md font-body text-sm text-cream/50 md:text-base">
-        Tautannya mungkin berubah. Kembali ke halaman utama untuk membuka
-        terbitan.
+      <p className="lede mt-5 max-w-md text-night/65">
+        Tautannya mungkin berubah. Kembali ke halaman utama.
       </p>
-      <Link href="/" className="btn-cream mt-8">
+      <Link href="/" className="btn btn-night mt-8">
         Kembali ke beranda
       </Link>
     </main>

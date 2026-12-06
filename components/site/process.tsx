@@ -1,168 +1,238 @@
 "use client";
 
 import { useLayoutEffect, useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import {
-  CheckIcon,
-  EyeIcon,
-  PencilIcon,
-  StarIcon,
-  WorkIcon,
-} from "@/components/ui/icons";
+import { MotionPathPlugin } from "gsap/MotionPathPlugin";
+import { SplitReveal } from "@/components/site/split-reveal";
+import { gsap, reducedMotion, registerGsap, ScrollTrigger } from "@/lib/motion";
+import { cn } from "@/lib/utils";
 
 const steps = [
   {
+    code: "DNGR",
     title: "Pahami",
-    note: "Mendengarkan tujuan, audiens, dan konteks acara.",
-    icon: EyeIcon,
+    note: "Mendengarkan tujuan, audiens, dan konteks acara sebelum menulis satu kata pun.",
+    alt: "1.000 ft",
   },
   {
+    code: "SUSN",
     title: "Susun",
-    note: "Menyusun alur, naskah, dan rencana yang jelas.",
-    icon: WorkIcon,
+    note: "Menyusun alur, naskah, dan rencana yang jelas — siapa bicara kapan, dan kenapa.",
+    alt: "8.500 ft",
   },
   {
+    code: "LATH",
     title: "Latih",
-    note: "Menguji tempo, suara, dan detail sampai siap.",
-    icon: PencilIcon,
+    note: "Menguji tempo, suara, dan detail sampai bagian yang sulit terasa ringan.",
+    alt: "21.000 ft",
   },
   {
+    code: "TMPL",
     title: "Tampil",
-    note: "Hadir dengan tenang, hangat, dan bertanggung jawab.",
-    icon: StarIcon,
+    note: "Hadir dengan tenang, hangat, dan bertanggung jawab di depan semua orang.",
+    alt: "35.000 ft",
   },
   {
+    code: "EVAL",
     title: "Evaluasi",
-    note: "Menutup dengan catatan, umpan balik, dan perbaikan.",
-    icon: CheckIcon,
+    note: "Menutup dengan catatan, umpan balik, dan laporan yang jujur.",
+    alt: "Mendarat",
   },
 ];
 
+/**
+ * The process as a flight plan. A route curves through five waypoints
+ * and a plane flies along it as you scroll, drawing the line behind it.
+ */
 export function Process() {
   const rootRef = useRef<HTMLElement>(null);
+  const routeRef = useRef<HTMLDivElement>(null);
 
   useLayoutEffect(() => {
     const root = rootRef.current;
-    if (!root) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const route = routeRef.current;
+    if (!root || !route) return;
 
-    gsap.registerPlugin(ScrollTrigger);
+    const svg = route.querySelector<SVGSVGElement>("svg");
+    const base = route.querySelector<SVGPathElement>("[data-route-base]");
+    const done = route.querySelector<SVGPathElement>("[data-route-done]");
+    const plane = route.querySelector<HTMLElement>("[data-route-plane]");
+    if (!svg || !base || !done || !plane) return;
 
-    const context = gsap.context(() => {
-      const line = root.querySelector<HTMLElement>("[data-process-line]");
-      if (line) {
-        gsap.fromTo(
-          line,
-          { scaleX: 0 },
-          {
-            scaleX: 1,
-            ease: "none",
-            scrollTrigger: {
-              trigger: root,
-              start: "top 65%",
-              end: "bottom 75%",
-              scrub: 1,
-            },
-          },
-        );
+    const build = () => {
+      const box = route.getBoundingClientRect();
+      const points = Array.from(route.querySelectorAll<HTMLElement>("[data-waypoint]")).map((dot) => {
+        const rect = dot.getBoundingClientRect();
+        return { x: rect.left + rect.width / 2 - box.left, y: rect.top + rect.height / 2 - box.top };
+      });
+      if (points.length < 2) return;
+      const start = { x: points[0].x, y: Math.max(0, points[0].y - 140) };
+      const all = [start, ...points];
+      let d = `M${all[0].x},${all[0].y}`;
+      for (let i = 1; i < all.length; i += 1) {
+        const a = all[i - 1];
+        const b = all[i];
+        const bend = (b.y - a.y) * 0.55;
+        d += ` C${a.x},${a.y + bend} ${b.x},${b.y - bend} ${b.x},${b.y}`;
       }
+      svg.setAttribute("viewBox", `0 0 ${box.width} ${box.height}`);
+      base.setAttribute("d", d);
+      done.setAttribute("d", d);
+    };
 
-      gsap.fromTo(
-        root.querySelectorAll("[data-process-step]"),
-        {
-          y: 36,
-          autoAlpha: 0.3,
-          rotateY: -18,
-          transformPerspective: 900,
-        },
-        {
-          y: 0,
-          autoAlpha: 1,
-          rotateY: 0,
-          duration: 0.8,
-          stagger: 0.08,
-          ease: "power3.out",
-          scrollTrigger: { trigger: root, start: "top 70%", once: true },
-        },
-      );
+    build();
+    if (reducedMotion()) {
+      plane.style.display = "none";
+      const onResize = () => build();
+      window.addEventListener("resize", onResize);
+      return () => window.removeEventListener("resize", onResize);
+    }
 
-      gsap.fromTo(
-        root.querySelectorAll("[data-process-icon]"),
-        { scale: 0.7, rotate: -18 },
-        {
-          scale: 1,
-          rotate: 0,
-          duration: 0.7,
-          stagger: 0.08,
-          ease: "back.out(1.6)",
-          scrollTrigger: { trigger: root, start: "top 70%", once: true },
-        },
-      );
-    }, root);
+    registerGsap();
+    gsap.registerPlugin(MotionPathPlugin);
 
-    return () => context.revert();
+    let context = gsap.context(() => {});
+    const animate = () => {
+      context.revert();
+      build();
+      context = gsap.context(() => {
+        const length = done.getTotalLength();
+        gsap.set(done, { strokeDasharray: length, strokeDashoffset: length });
+        const timeline = gsap.timeline({
+          defaults: { ease: "none" },
+          scrollTrigger: {
+            trigger: route,
+            start: "top 65%",
+            end: "bottom 55%",
+            scrub: 1,
+          },
+        });
+        timeline
+          .to(done, { strokeDashoffset: 0 }, 0)
+          .to(
+            plane,
+            {
+              motionPath: { path: base, align: base, alignOrigin: [0.5, 0.5], autoRotate: 90 },
+            },
+            0,
+          );
+
+        gsap.utils.toArray<HTMLElement>("[data-waypoint-card]").forEach((card) => {
+          const fromLeft = card.dataset.side === "left";
+          gsap.fromTo(
+            card,
+            { x: fromLeft ? -80 : 80, rotate: fromLeft ? -4 : 4, autoAlpha: 0 },
+            {
+              x: 0,
+              rotate: 0,
+              autoAlpha: 1,
+              duration: 1.2,
+              ease: "expo.out",
+              scrollTrigger: { trigger: card, start: "top 82%", once: true },
+            },
+          );
+        });
+        gsap.utils.toArray<HTMLElement>("[data-waypoint]").forEach((dot) => {
+          gsap.fromTo(
+            dot,
+            { scale: 0.4 },
+            {
+              scale: 1,
+              ease: "back.out(3)",
+              duration: 0.6,
+              scrollTrigger: { trigger: dot, start: "top 60%", toggleActions: "play none none reverse" },
+            },
+          );
+        });
+      }, root);
+    };
+    animate();
+
+    let resizeTimer = 0;
+    let lastWidth = window.innerWidth;
+    const onResize = () => {
+      if (window.innerWidth === lastWidth) return;
+      lastWidth = window.innerWidth;
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(() => {
+        animate();
+        ScrollTrigger.refresh();
+      }, 200);
+    };
+    window.addEventListener("resize", onResize);
+
+    return () => {
+      window.removeEventListener("resize", onResize);
+      window.clearTimeout(resizeTimer);
+      context.revert();
+    };
   }, []);
 
   return (
-    <section
-      ref={rootRef}
-      className="container-editorial py-20 md:py-28"
-      aria-labelledby="process-title"
-    >
-      <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
-        <div className="lg:col-span-3">
-          <p className="label mb-4 text-[8px] text-cream/40">03 — My Process</p>
-          <h2 id="process-title" className="display-section text-cream">
-            My
-            <br />
-            <em className="text-rose">Process</em>
-          </h2>
-          <p className="mt-5 max-w-[15rem] font-body text-sm leading-relaxed text-cream/50">
-            Pendekatan yang saya pakai dari ide pertama sampai penutupan
-            tanggung jawab.
+    <section ref={rootRef} className="relative py-24 md:py-36" aria-labelledby="process-title">
+      <div className="shell">
+        <div className="mx-auto max-w-3xl text-center">
+          <p className="eyebrow sky-light text-bone/80">(05) — Cara saya bekerja</p>
+          <p className="hand sky-light mt-4 text-3xl text-acid md:text-4xl">rencana penerbangan</p>
+          <SplitReveal id="process-title" className="display-xl sky-light text-bone">
+            Lima titik, satu tanggung jawab.
+          </SplitReveal>
+          <p className="lede sky-light mx-auto mt-6 max-w-lg text-bone/80">
+            Pendekatan yang sama dipakai dari ide pertama sampai laporan
+            terakhir — di panggung maupun di balik layar.
           </p>
-          <span className="mt-5 block font-display text-2xl text-rose/70">✦</span>
         </div>
 
-        <div className="relative min-w-0 lg:col-span-9">
-          <div className="pointer-events-none absolute left-6 right-6 top-6 hidden h-px origin-left bg-cream/15 xl:block">
-            <div
-              data-process-line
-              className="h-px w-full origin-left bg-rose/60"
-            />
+        <div ref={routeRef} className="relative mx-auto mt-24 max-w-5xl pb-10 md:mt-32">
+          <svg className="pointer-events-none absolute inset-0 h-full w-full overflow-visible" aria-hidden="true">
+            <path data-route-base fill="none" stroke="#fffdf7" strokeOpacity="0.55" strokeWidth="2" strokeDasharray="2 9" strokeLinecap="round" />
+            <path data-route-done fill="none" stroke="#ffc94a" strokeWidth="3" strokeLinecap="round" />
+          </svg>
+
+          <div
+            data-route-plane
+            aria-hidden="true"
+            className="pointer-events-none absolute left-0 top-0 z-20 grid size-12 place-items-center rounded-full bg-bone text-2xl text-night shadow-[0_0_0_6px_rgba(255,253,247,0.25),0_14px_24px_-10px_rgba(15,27,61,0.7)]"
+          >
+            <svg viewBox="0 0 24 24" className="size-6" fill="currentColor">
+              <path d="M12 2c.9 0 1.5 1.2 1.5 2.6V9l7.5 4.4v2.1l-7.5-2.2v4.6l2.3 1.7V21L12 20l-3.8 1v-1.4l2.3-1.7v-4.6L3 15.5v-2.1L10.5 9V4.6C10.5 3.2 11.1 2 12 2z" />
+            </svg>
           </div>
-          <div className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain pb-4 sm:grid sm:grid-cols-2 sm:gap-8 sm:overflow-visible sm:pb-0 lg:grid-cols-3 xl:grid-cols-5 xl:gap-4">
+
+          <ol className="relative grid gap-16 md:gap-24">
             {steps.map((step, index) => {
-              const Icon = step.icon;
+              const left = index % 2 === 0;
               return (
-                <div
+                <li
                   key={step.title}
-                  className="relative w-[72vw] max-w-[260px] shrink-0 snap-start rounded-[10px] border border-cream/10 bg-wine/20 p-4 sm:w-auto sm:max-w-none sm:shrink sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0"
-                  data-process-step
+                  className="relative grid grid-cols-[3rem_1fr] items-center gap-5 md:grid-cols-[1fr_4rem_1fr] md:gap-8"
                 >
-                  <div
-                    data-process-icon
-                    className="relative z-10 mb-5 grid size-12 place-items-center rounded-full border border-cream/25 bg-wine-deep text-cream"
+                  <span
+                    data-waypoint
+                    className="relative z-10 col-start-1 row-start-1 mx-auto grid size-11 place-items-center rounded-full bg-night font-mono text-xs text-acid ring-4 ring-bone/80 md:col-start-2"
                   >
-                    <Icon className="size-4" />
+                    0{index + 1}
+                  </span>
+                  <div
+                    data-waypoint-card
+                    data-side={left ? "left" : "right"}
+                    className={cn(
+                      "col-start-2 row-start-1 rounded-[1.4rem] bg-bone/95 p-6 text-night shadow-[0_30px_60px_-30px_rgba(15,27,61,0.7)] backdrop-blur md:p-8",
+                      left ? "md:col-start-1 md:text-right" : "md:col-start-3",
+                    )}
+                  >
+                    <p className={cn("flex items-center gap-3 font-mono text-[11px] uppercase text-night/50", left && "md:justify-end")}>
+                      <span>WPT 0{index + 1} · {step.code}</span>
+                      <span className="rounded-full bg-night/5 px-2 py-0.5 text-stage">{step.alt}</span>
+                    </p>
+                    <h3 className="mt-3 font-display text-[clamp(2.4rem,4.6vw,4rem)] leading-none">
+                      {step.title}
+                    </h3>
+                    <p className="mt-3 text-base leading-snug text-night/70 md:text-lg">{step.note}</p>
                   </div>
-                  <p className="font-mono text-[8px] tracking-[0.2em] text-rose/80">
-                    {String(index + 1).padStart(2, "0")}
-                  </p>
-                  <h3 className="mt-2 font-display text-2xl leading-none tracking-tight text-cream">
-                    {step.title}
-                  </h3>
-                  <p className="mt-2 max-w-[11rem] font-body text-[11px] leading-relaxed text-cream/45">
-                    {step.note}
-                  </p>
-                </div>
+                </li>
               );
             })}
-          </div>
-          <p className="mt-3 font-mono text-[8px] uppercase tracking-[0.16em] text-cream/30 sm:hidden">
-            Geser untuk melihat proses →
-          </p>
+          </ol>
         </div>
       </div>
     </section>

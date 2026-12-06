@@ -1,5 +1,5 @@
-import Link from "next/link";
-import { ArrowUpRight } from "@/components/ui/icons";
+import { Reveal } from "@/components/site/reveal";
+import { SplitReveal } from "@/components/site/split-reveal";
 import { cn } from "@/lib/utils";
 
 type PageHeaderProps = {
@@ -9,10 +9,10 @@ type PageHeaderProps = {
   title: React.ReactNode;
   lead?: string;
   aside?: React.ReactNode;
-  actionHref?: string;
-  actionLabel?: string;
+  className?: string;
 };
 
+/** Shared opening for subpages: meta strip, rising headline, lead + aside. */
 export function PageHeader({
   index,
   label,
@@ -20,39 +20,41 @@ export function PageHeader({
   title,
   lead,
   aside,
-  actionHref,
-  actionLabel,
+  className,
 }: PageHeaderProps) {
   return (
-    <header className="container-editorial pt-32 md:pt-40">
-      <div className="flex items-center justify-between gap-4 border-b border-cream/15 pb-3">
-        <span className="label text-[8px] text-cream/40">
-          <span className="text-rose">{index}</span> — {label}
+    <header className={cn("shell pt-32 md:pt-40", className)}>
+      <div className="eyebrow flex items-center justify-between gap-4 border-b border-night/15 pb-3 text-night/55">
+        <span>
+          ({index}) — {label}
         </span>
-        {actionHref ? (
-          <Link href={actionHref} className="label link-sweep text-[8px] text-cream/55">
-            {actionLabel}
-          </Link>
-        ) : (
-          <span className="label text-[8px] text-cream/40">{page}</span>
-        )}
+        <span>{page}</span>
       </div>
 
-      <div className="mt-8 grid gap-8 md:mt-12 md:grid-cols-12 md:items-end">
-        <div className="md:col-span-8">
-          <h1 className="display-page text-cream">{title}</h1>
+      <SplitReveal
+        as="h1"
+        immediate
+        delay={0.1}
+        className="display-xl mt-10 max-w-[14ch] !text-[clamp(3.6rem,12vw,12.5rem)] md:mt-14"
+      >
+        {title}
+      </SplitReveal>
+
+      {lead || aside ? (
+        <Reveal
+          delay={0.35}
+          className="mt-10 grid gap-10 border-t border-night/15 pt-8 md:mt-14 md:grid-cols-12"
+        >
           {lead ? (
-            <p className="mt-5 max-w-xl font-body text-sm leading-relaxed text-cream/50 md:text-base">
-              {lead}
-            </p>
+            <p className="lede max-w-xl text-night/70 md:col-span-7">{lead}</p>
           ) : null}
-        </div>
-        {aside ? (
-          <div className={cn("md:col-span-4 md:pb-2", !lead && "md:text-right")}>
-            {aside}
-          </div>
-        ) : null}
-      </div>
+          {aside ? (
+            <div className={cn("md:col-span-4", lead ? "md:col-start-9" : "md:col-span-12")}>
+              {aside}
+            </div>
+          ) : null}
+        </Reveal>
+      ) : null}
     </header>
   );
 }

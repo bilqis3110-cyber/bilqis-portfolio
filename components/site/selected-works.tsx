@@ -1,208 +1,209 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, ChevronLeft, ChevronRight } from "@/components/ui/icons";
-import { Tilt } from "@/components/site/tilt";
-import { WorkCover } from "@/components/site/work-cover";
+import { ArrowUpRight } from "@/components/ui/icons";
+import { Magnetic } from "@/components/site/magnetic";
+import { SplitReveal } from "@/components/site/split-reveal";
+import { WorkCard } from "@/components/site/work-card";
+import { gsap, reducedMotion, registerGsap, ScrollTrigger } from "@/lib/motion";
 import type { Work } from "@/lib/types";
 
+/**
+ * Selected work as postcards drifting past on a horizontal rail. Swipe,
+ * drag with the mouse or use the arrows. As the page scrolls, each card
+ * floats at its own depth, like islands seen from the window.
+ */
 export function SelectedWorks({ works }: { works: Work[] }) {
-  const trackRef = useRef<HTMLDivElement>(null);
+  const sectionRef = useRef<HTMLElement>(null);
   const railRef = useRef<HTMLDivElement>(null);
+  const [edges, setEdges] = useState({ start: true, end: false });
+  const shown = works.slice(0, 8);
 
   useEffect(() => {
     const rail = railRef.current;
     if (!rail) return;
-    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
 
+    const update = () => {
+      const max = rail.scrollWidth - rail.clientWidth;
+      setEdges({ start: rail.scrollLeft < 8, end: rail.scrollLeft > max - 8 });
+    };
+    update();
+    rail.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+
+    // Mouse drag to scroll; touch already scrolls natively.
     let dragging = false;
-    let moved = false;
+    let moved = 0;
     let startX = 0;
-    let startY = 0;
-    let startScroll = 0;
-    let pointerId = -1;
-    let suppressClickUntil = 0;
-    const previousUserSelect = document.body.style.userSelect;
-
-    const onPointerDown = (event: PointerEvent) => {
+    let startLeft = 0;
+    const down = (event: PointerEvent) => {
       if (event.pointerType !== "mouse" || event.button !== 0) return;
       dragging = true;
-      moved = false;
+      moved = 0;
       startX = event.clientX;
-      startY = event.clientY;
-      startScroll = rail.scrollLeft;
-      pointerId = event.pointerId;
-      rail.style.cursor = "grabbing";
-      document.body.style.userSelect = "none";
+      startLeft = rail.scrollLeft;
+      rail.style.scrollSnapType = "none";
     };
-
-    const onPointerMove = (event: PointerEvent) => {
-      if (!dragging || event.pointerId !== pointerId) return;
-      const dx = event.clientX - startX;
-      const dy = event.clientY - startY;
-      if (!moved && Math.abs(dx) + Math.abs(dy) > 6) moved = true;
-      if (!moved) return;
-      if (event.cancelable) event.preventDefault();
-
-      rail.scrollLeft = startScroll - dx;
+    const move = (event: PointerEvent) => {
+      if (!dragging) return;
+      const delta = event.clientX - startX;
+      moved = Math.max(moved, Math.abs(delta));
+      rail.scrollLeft = startLeft - delta;
     };
-
-    const finish = (event: PointerEvent) => {
-      if (!dragging || event.pointerId !== pointerId) return;
+    const up = () => {
+      if (!dragging) return;
       dragging = false;
-      pointerId = -1;
-      rail.style.cursor = "";
-      document.body.style.userSelect = previousUserSelect;
-      if (moved) suppressClickUntil = Date.now() + 320;
+      rail.style.scrollSnapType = "";
     };
-
-    const onClick = (event: MouseEvent) => {
-      if (Date.now() >= suppressClickUntil) return;
-      event.preventDefault();
-      event.stopPropagation();
+    const click = (event: MouseEvent) => {
+      if (moved > 6) {
+        event.preventDefault();
+        event.stopPropagation();
+        moved = 0;
+      }
     };
-
-    const onDragStart = (event: DragEvent) => event.preventDefault();
-
-    rail.addEventListener("pointerdown", onPointerDown);
-    window.addEventListener("pointermove", onPointerMove, { passive: false });
-    window.addEventListener("pointerup", finish);
-    window.addEventListener("pointercancel", finish);
-    rail.addEventListener("click", onClick, true);
-    rail.addEventListener("dragstart", onDragStart);
+    rail.addEventListener("pointerdown", down);
+    window.addEventListener("pointermove", move);
+    window.addEventListener("pointerup", up);
+    rail.addEventListener("click", click, true);
 
     return () => {
-      rail.removeEventListener("pointerdown", onPointerDown);
-      window.removeEventListener("pointermove", onPointerMove);
-      window.removeEventListener("pointerup", finish);
-      window.removeEventListener("pointercancel", finish);
-      rail.removeEventListener("click", onClick, true);
-      rail.removeEventListener("dragstart", onDragStart);
-      document.body.style.userSelect = previousUserSelect;
-      rail.style.cursor = "";
+      rail.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+      rail.removeEventListener("pointerdown", down);
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerup", up);
+      rail.removeEventListener("click", click, true);
     };
   }, []);
 
-  const slide = (direction: -1 | 1) => {
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section || reducedMotion()) return;
+    registerGsap();
+    const context = gsap.context(() => {
+      gsap.utils.toArray<HTMLElement>("[data-float]").forEach((card, index) => {
+        const depth = [60, -40, 90, -20, 70, -50, 40, -30][index % 8];
+        gsap.fromTo(
+          card,
+          { y: depth },
+          {
+            y: -depth,
+            ease: "none",
+            scrollTrigger: {
+              trigger: section,
+              start: "top bottom",
+              end: "bottom top",
+              scrub: 1.2,
+            },
+          },
+        );
+      });
+      gsap.from("[data-float]", {
+        xPercent: 40,
+        autoAlpha: 0,
+        rotate: 8,
+        duration: 1.3,
+        stagger: 0.09,
+        ease: "expo.out",
+        scrollTrigger: { trigger: railRef.current, start: "top 80%", once: true },
+      });
+    }, section);
+    ScrollTrigger.refresh();
+    return () => context.revert();
+  }, []);
+
+  const nudge = (direction: number) => {
     const rail = railRef.current;
     if (!rail) return;
-
-    const firstCard = trackRef.current?.firstElementChild as HTMLElement | null;
-    const step = firstCard
-      ? Math.round(firstCard.getBoundingClientRect().width + 16)
-      : Math.round(rail.clientWidth * 0.8);
-
-    rail.scrollBy({ left: direction * step, behavior: "auto" });
+    const card = rail.querySelector<HTMLElement>("[data-float]");
+    const step = card ? card.offsetWidth + 32 : rail.clientWidth * 0.8;
+    rail.scrollBy({ left: direction * step, behavior: reducedMotion() ? "auto" : "smooth" });
   };
 
   return (
-    <section
-      className="relative overflow-hidden py-20 md:py-28"
-      aria-labelledby="selected-work"
-    >
-      <div className="container-editorial w-full">
-        <div className="grid gap-10 xl:grid-cols-12 xl:gap-8">
-          <div className="xl:col-span-3">
-            <p className="label mb-4 text-[8px] text-cream/40">
-              02 — Selected Work
-            </p>
-            <h2 id="selected-work" className="display-section text-cream">
-              Selected
-              <br />
-              <em className="text-rose">Work</em>
-            </h2>
-            <p className="mt-5 max-w-[16rem] font-body text-sm leading-relaxed text-cream/50">
-              Pilihan dokumentasi dari panggung, kepanitiaan, dan meja kerja.
-              Setiap karya punya peran, proses, dan pelajaran.
-            </p>
-            <span className="mt-5 block font-display text-2xl text-rose/70">✦</span>
-            <Link href="/karya" className="btn-outline-cream mt-7">
-              View all work
-              <ArrowUpRight className="size-3.5" />
-            </Link>
-            <div className="mt-5 hidden items-center gap-2 md:flex">
-              <button
-                type="button"
-                onClick={() => slide(-1)}
-                aria-label="Geser karya ke kiri"
-                className="grid size-10 place-items-center border border-cream/25 text-cream/65 transition-colors hover:border-cream hover:bg-cream hover:text-wine-deep"
-              >
-                <ChevronLeft className="size-4" />
-              </button>
-              <button
-                type="button"
-                onClick={() => slide(1)}
-                aria-label="Geser karya ke kanan"
-                className="grid size-10 place-items-center border border-cream/25 text-cream/65 transition-colors hover:border-cream hover:bg-cream hover:text-wine-deep"
-              >
-                <ChevronRight className="size-4" />
-              </button>
-              <span className="ml-2 font-mono text-[8px] uppercase tracking-[0.16em] text-cream/30">
-                Geser karya
-              </span>
-            </div>
-            <p className="mt-4 font-mono text-[8px] uppercase tracking-[0.16em] text-cream/30 md:hidden">
-              ← Geser kartu →
-            </p>
+    <section ref={sectionRef} className="relative overflow-hidden py-24 md:py-36" aria-labelledby="selected-work">
+      <div className="shell">
+        <div className="grid gap-8 md:grid-cols-12 md:items-end">
+          <p className="eyebrow sky-ink text-night/60 md:col-span-3">(03) — Karya pilihan</p>
+          <div className="md:col-span-9">
+            <p className="hand sky-ink text-3xl text-flare md:text-4xl">kartu pos dari perjalanan</p>
+            <SplitReveal id="selected-work" className="display-xl sky-ink text-night">
+              Dari panggung ke meja kerja
+            </SplitReveal>
           </div>
-
-          <div className="min-w-0 xl:col-span-9">
-            {works.length > 0 ? (
-              <div
-                ref={railRef}
-                className="works-track-wrap no-scrollbar cursor-grab select-none snap-x snap-mandatory overflow-x-auto overscroll-x-contain pb-3"
-              >
-                <div
-                  ref={trackRef}
-                  className="flex w-max gap-4 pr-[8vw]"
+          <div className="flex flex-wrap items-center justify-between gap-4 md:col-span-9 md:col-start-4">
+            <Magnetic strength={0.3}>
+              <Link href="/karya" className="btn btn-night" data-cursor="Arsip">
+                Semua karya ({String(works.length).padStart(2, "0")})
+                <ArrowUpRight className="size-3.5" />
+              </Link>
+            </Magnetic>
+            {shown.length > 1 ? (
+              <div className="flex gap-2">
+                <button
+                  type="button"
+                  onClick={() => nudge(-1)}
+                  disabled={edges.start}
+                  aria-label="Kartu sebelumnya"
+                  className="grid size-12 place-items-center rounded-full bg-bone text-night shadow-[0_10px_24px_-12px_rgba(15,27,61,0.6)] transition-[opacity,transform] duration-300 hover:-translate-x-0.5 disabled:opacity-35"
                 >
-                  {works.map((work, index) => (
-                    <div
-                      key={work.id}
-                      className="w-[78vw] max-w-[340px] shrink-0 snap-start sm:w-[44vw] xl:w-[clamp(250px,20vw,300px)]"
-                    >
-                      <Tilt>
-                        <Link
-                          href={`/karya/${work.slug}`}
-                          className="group block"
-                          data-cursor="Buka karya"
-                        >
-                          <div className="relative aspect-[3/4] overflow-hidden border border-cream/12">
-                            <WorkCover
-                              work={work}
-                              index={index}
-                              priority={index === 0}
-                            />
-                            <span className="absolute left-3 top-3 z-10 grid size-7 place-items-center rounded-full border border-cream/25 bg-wine-deep/35 text-[8px] text-cream/70 opacity-0 backdrop-blur-sm transition-opacity duration-300 group-hover:opacity-100">
-                              {String(index + 1).padStart(2, "0")}
-                            </span>
-                          </div>
-                          <div className="mt-2 flex items-center justify-between gap-2 border-t border-cream/12 pt-2">
-                            <span className="font-mono text-[8px] uppercase tracking-[0.16em] text-cream/45">
-                              {work.category}
-                            </span>
-                            <span className="font-mono text-[8px] uppercase tracking-[0.16em] text-cream/35">
-                              {work.year ?? "—"}
-                            </span>
-                          </div>
-                        </Link>
-                      </Tilt>
-                    </div>
-                  ))}
-                </div>
+                  <span aria-hidden="true" className="-scale-x-100 text-lg">✈</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => nudge(1)}
+                  disabled={edges.end}
+                  aria-label="Kartu berikutnya"
+                  className="grid size-12 place-items-center rounded-full bg-night text-bone shadow-[0_10px_24px_-12px_rgba(15,27,61,0.6)] transition-[opacity,transform] duration-300 hover:translate-x-0.5 disabled:opacity-35"
+                >
+                  <span aria-hidden="true" className="text-lg">✈</span>
+                </button>
               </div>
-            ) : (
-              <div className="flex h-full min-h-64 items-center border border-cream/15 p-8">
-                <p className="max-w-md font-display text-3xl leading-tight text-cream/70">
-                  Arsip karya sedang disiapkan. Sementara itu, kenali
-                  perjalanannya lebih dulu.
-                </p>
-              </div>
-            )}
+            ) : null}
           </div>
         </div>
       </div>
+
+      {shown.length > 0 ? (
+        <div
+          ref={railRef}
+          className="no-scrollbar mt-14 flex cursor-grab snap-x snap-mandatory gap-8 overflow-x-auto overscroll-x-contain px-[max(1.25rem,calc((100vw-80rem)/2+2rem))] pb-24 pt-20 active:cursor-grabbing md:mt-16"
+          tabIndex={0}
+          role="region"
+          aria-label="Karya pilihan, geser ke samping"
+        >
+          {shown.map((work, index) => (
+            <div
+              key={work.id}
+              data-float
+              className="w-[min(82vw,23rem)] shrink-0 snap-center md:snap-start"
+            >
+              <WorkCard work={work} index={index} priority={index < 2} />
+            </div>
+          ))}
+          <div className="flex w-[min(70vw,18rem)] shrink-0 snap-center items-center">
+            <Link
+              href="/karya"
+              className="group grid aspect-square w-full place-items-center rounded-full border-2 border-dashed border-bone bg-bone/20 text-center backdrop-blur-sm transition-colors duration-500 hover:bg-bone/50"
+              data-cursor="Arsip"
+            >
+              <span>
+                <span className="hand block text-4xl text-night">lihat semua</span>
+                <span className="eyebrow mt-2 block text-night/60">{works.length} karya ✈</span>
+              </span>
+            </Link>
+          </div>
+        </div>
+      ) : (
+        <div className="shell">
+          <p className="mt-14 max-w-xl text-2xl text-night/70">
+            Arsip karya sedang disiapkan. Sementara itu, kenali perjalanannya
+            lebih dulu.
+          </p>
+        </div>
+      )}
     </section>
   );
 }

@@ -1,10 +1,9 @@
 "use client";
 
-import { useLayoutEffect, useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ServiceArt } from "@/components/site/service-art";
-import { Tilt } from "@/components/site/tilt";
+import { useEffect, useRef } from "react";
+import { Reveal } from "@/components/site/reveal";
+import { SplitReveal } from "@/components/site/split-reveal";
+import { reducedMotion } from "@/lib/motion";
 import type { Skill } from "@/lib/types";
 
 const fallback: Skill[] = [
@@ -26,130 +25,179 @@ const fallback: Skill[] = [
   },
 ];
 
-const kinds = ["speaking", "performance", "leadership", "report"] as const;
+const times = ["06:30", "07:45", "09:10", "10:25", "13:00", "15:40"];
+const gates = ["A1", "A3", "B2", "B7", "C1", "C4"];
+const statuses = [
+  { label: "Boarding", tone: "bg-acid text-night animate-[blink_1.4s_steps(2)_infinite]" },
+  { label: "Tepat waktu", tone: "bg-bone/10 text-bone" },
+  { label: "Terbang", tone: "bg-stage text-bone" },
+  { label: "Panggilan akhir", tone: "bg-flare text-night" },
+];
+const FLAPS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ&0123456789";
 
-function kindFor(label: string, index: number) {
-  const value = label.toLowerCase();
-  if (value.includes("speak") || value.includes("mc")) return "speaking";
-  if (
-    value.includes("monolog") ||
-    value.includes("puisi") ||
-    value.includes("perform")
-  ) {
-    return "performance";
-  }
-  if (
-    value.includes("pemimpin") ||
-    value.includes("organisasi") ||
-    value.includes("lead")
-  ) {
-    return "leadership";
-  }
-  if (
-    value.includes("laporan") ||
-    value.includes("report") ||
-    value.includes("administr")
-  ) {
-    return "report";
-  }
-  return kinds[index % kinds.length];
-}
-
+/**
+ * Skills as a split-flap departure board. Each destination rattles
+ * through random letters before it settles, row by row, when the board
+ * flies into view.
+ */
 export function Services({ skills }: { skills: Skill[] }) {
-  const wrapperRef = useRef<HTMLDivElement>(null);
-  const services = (skills.length >= 4 ? skills.slice(0, 4) : fallback).map(
-    (skill, index) => ({ ...skill, kind: kindFor(skill.label, index) }),
-  );
+  const boardRef = useRef<HTMLDivElement>(null);
+  const services = skills.length >= 4 ? skills.slice(0, 6) : fallback;
 
-  useLayoutEffect(() => {
-    const wrapper = wrapperRef.current;
-    if (!wrapper) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  useEffect(() => {
+    const board = boardRef.current;
+    if (!board || reducedMotion()) return;
 
-    gsap.registerPlugin(ScrollTrigger);
+    const tiles = Array.from(board.querySelectorAll<HTMLElement>("[data-flap]"));
+    tiles.forEach((tile) => {
+      if (tile.dataset.flap !== " ") tile.textContent = " ";
+    });
 
-    const context = gsap.context(() => {
-      gsap.fromTo(
-        wrapper,
-        {
-          y: 80,
-          rotateX: 10,
-          scale: 0.97,
-          autoAlpha: 0.3,
-          transformPerspective: 1300,
-        },
-        {
-          y: 0,
-          rotateX: 0,
-          scale: 1,
-          autoAlpha: 1,
-          duration: 1.1,
-          ease: "power3.out",
-          scrollTrigger: { trigger: wrapper, start: "top 88%", once: true },
-        },
-      );
+    let frame = 0;
+    let start = 0;
+    let last = 0;
+    const settleAt = tiles.map((tile) => {
+      const row = Number(tile.dataset.row ?? 0);
+      const col = Number(tile.dataset.col ?? 0);
+      return 450 + row * 260 + col * 55 + Math.random() * 260;
+    });
 
-      gsap.fromTo(
-        wrapper.querySelectorAll("[data-service]"),
-        { y: 28, autoAlpha: 0 },
-        {
-          y: 0,
-          autoAlpha: 1,
-          duration: 0.8,
-          stagger: 0.08,
-          delay: 0.2,
-          ease: "power3.out",
-          scrollTrigger: { trigger: wrapper, start: "top 88%", once: true },
-        },
-      );
-    }, wrapper);
+    const tick = (now: number) => {
+      if (!start) start = now;
+      const elapsed = now - start;
+      if (now - last > 55) {
+        last = now;
+        let pending = 0;
+        tiles.forEach((tile, index) => {
+          const final = tile.dataset.flap ?? "";
+          if (final === " ") return;
+          if (elapsed >= settleAt[index]) {
+            if (tile.textContent !== final) tile.textContent = final;
+            return;
+          }
+          pending += 1;
+          tile.textContent = FLAPS[Math.floor(Math.random() * FLAPS.length)];
+        });
+        if (pending === 0) return;
+      }
+      frame = requestAnimationFrame(tick);
+    };
 
-    return () => context.revert();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          observer.disconnect();
+          frame = requestAnimationFrame(tick);
+        }
+      },
+      { threshold: 0.25 },
+    );
+    observer.observe(board);
+
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+      tiles.forEach((tile) => (tile.textContent = tile.dataset.flap ?? ""));
+    };
   }, []);
 
   return (
-    <section className="container-editorial relative z-30 -mt-8 md:-mt-14">
-      <div ref={wrapperRef}>
-        <Tilt
-          max={3}
-          scale={1.003}
-          className="grid gap-px overflow-hidden rounded-[10px] border border-wine/10 bg-wine/15 text-wine-deep shadow-[0_30px_80px_rgba(0,0,0,0.28)] sm:grid-cols-2 lg:grid-cols-[0.85fr_repeat(4,1fr)]"
-        >
-          <div className="bg-cream p-5 sm:col-span-2 sm:flex sm:items-end sm:justify-between sm:gap-6 md:p-6 lg:col-span-1 lg:flex-col lg:items-start lg:justify-between lg:p-7">
-            <div>
-              <p className="label label-wine text-[8px]">What</p>
-              <h2 className="mt-1 font-display text-4xl leading-none tracking-tight md:text-5xl">
-                I Do
-              </h2>
-              <span className="mt-4 block font-display text-2xl text-wine/50">✦</span>
-            </div>
-            <p className="mt-5 max-w-[17rem] font-body text-[11px] leading-relaxed text-wine/55 sm:mt-0 lg:mt-6">
-              Empat hal yang paling sering saya kerjakan — dari panggung sampai
-              meja kerja.
-            </p>
+    <section className="relative py-24 md:py-36" aria-labelledby="services-title">
+      <div className="shell">
+        <div className="grid gap-8 md:grid-cols-12 md:items-end">
+          <p className="eyebrow sky-ink text-night/60 md:col-span-3">(02) — Keahlian</p>
+          <div className="md:col-span-9">
+            <p className="hand sky-ink text-3xl text-flare md:text-4xl">mau terbang ke mana?</p>
+            <SplitReveal id="services-title" className="display-xl sky-ink text-night">
+              Papan keberangkatan
+            </SplitReveal>
           </div>
+        </div>
 
-          {services.map((service, index) => (
-            <article
-              key={service.label}
-              className="bg-cream p-4 sm:p-5"
-              data-service
-            >
-              <ServiceArt kind={service.kind} />
-              <p className="mt-4 font-display text-lg leading-tight tracking-tight md:text-xl">
-                {service.label}
-              </p>
-              {service.note ? (
-                <p className="mt-2 line-clamp-4 font-body text-[11px] leading-relaxed text-wine/55">
-                  {service.note}
-                </p>
-              ) : null}
-              <p className="mt-5 font-mono text-[9px] tracking-[0.18em] text-wine/45">
-                {String(index + 1).padStart(2, "0")}
-              </p>
-            </article>
-          ))}
-        </Tilt>
+        <Reveal y={80} className="mt-12 md:mt-16">
+          <div
+            ref={boardRef}
+            className="relative overflow-hidden rounded-[1.8rem] bg-night p-3 text-bone shadow-[0_50px_90px_-40px_rgba(15,27,61,0.75),inset_0_0_0_1px_rgba(255,255,255,0.06)] md:p-5"
+          >
+            {/* Board header */}
+            <div className="flex items-center justify-between gap-4 rounded-[1.2rem] bg-night-2 px-4 py-3 md:px-6">
+              <span className="flex items-center gap-3">
+                <span className="grid size-8 place-items-center rounded-full bg-acid text-night">✈</span>
+                <span className="font-display text-xl md:text-2xl">Keberangkatan</span>
+                <span className="eyebrow hidden text-bone/40 sm:inline">/ Departures</span>
+              </span>
+              <span className="eyebrow hidden text-acid sm:inline">Bandara GNS · Terminal SMA</span>
+            </div>
+
+            <div className="eyebrow mt-4 hidden grid-cols-[4.5rem_minmax(0,1.7fr)_minmax(0,1fr)_3rem_8.5rem] gap-6 px-6 text-bone/40 lg:grid">
+              <span>Waktu</span>
+              <span>Tujuan</span>
+              <span>Keterangan</span>
+              <span>Gate</span>
+              <span className="text-right">Status</span>
+            </div>
+
+            <ul className="mt-2">
+              {services.map((service, row) => {
+                const status = statuses[row % statuses.length];
+                const words = service.label.toUpperCase().split(" ");
+                const longest = Math.max(...words.map((word) => word.length));
+                let col = 0;
+                return (
+                  <li
+                    key={service.label}
+                    className="group grid grid-cols-[3.6rem_1fr] items-center gap-x-4 gap-y-3 border-t border-bone/10 px-3 py-5 transition-colors duration-500 hover:bg-bone/[0.04] lg:grid-cols-[4.5rem_minmax(0,1.7fr)_minmax(0,1fr)_3rem_8.5rem] lg:gap-6 lg:px-6 lg:py-6"
+                  >
+                    <span className="font-mono text-sm text-acid md:text-base">{times[row % times.length]}</span>
+
+                    <h3 className="@container min-w-0">
+                      <span className="sr-only">{service.label}</span>
+                      <span aria-hidden="true" className="flex flex-wrap gap-x-[0.5em] gap-y-1.5"
+                        style={{ fontSize: `min(1.3rem, ${(94 / (longest * 1.2)).toFixed(2)}cqw)` }}>
+                        {words.map((word, wordIndex) => (
+                          <span key={wordIndex} className="flex gap-[0.12em]">
+                            {word.split("").map((char, charIndex) => {
+                              const index = col++;
+                              return (
+                                <span
+                                  key={charIndex}
+                                  data-flap={char}
+                                  data-row={row}
+                                  data-col={index}
+                                  className="flap grid h-[1.55em] w-[1.08em] place-items-center rounded-[0.18em] bg-night-3 font-mono font-semibold leading-none text-bone transition-colors duration-500 group-hover:bg-acid group-hover:text-night"
+                                >
+                                  {char}
+                                </span>
+                              );
+                            })}
+                          </span>
+                        ))}
+                      </span>
+                    </h3>
+
+                    {service.note ? (
+                      <p className="col-start-2 text-sm leading-snug text-bone/60 lg:col-start-auto md:text-base">
+                        {service.note}
+                      </p>
+                    ) : (
+                      <span className="hidden lg:block" />
+                    )}
+
+                    <span className="hidden font-mono text-sm text-bone/70 lg:block">
+                      {gates[row % gates.length]}
+                    </span>
+
+                    <span className="col-start-2 lg:col-start-auto lg:justify-self-end">
+                      <span className={`inline-flex rounded-full px-3 py-1 font-mono text-[11px] uppercase tracking-[0.04em] ${status.tone}`}>
+                        {status.label}
+                      </span>
+                    </span>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        </Reveal>
       </div>
     </section>
   );

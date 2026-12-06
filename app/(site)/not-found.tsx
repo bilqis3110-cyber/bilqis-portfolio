@@ -1,51 +1,38 @@
 import Link from "next/link";
 import { ArrowUpRight } from "@/components/ui/icons";
-import { Seal } from "@/components/ui/seal";
 
 export default function SiteNotFound() {
   return (
-    <div className="container-editorial flex min-h-[78svh] flex-col justify-center pb-16 pt-36 md:pb-24 md:pt-44">
-      <div className="flex items-center justify-between gap-4 border-b border-cream/15 py-3">
-        <span className="label text-[8px] text-cream/40">
-          <span className="text-rose">404</span> — Halaman tidak ditemukan
+    <div className="shell flex min-h-[86svh] flex-col justify-center pb-20 pt-32 md:pt-40">
+      <p className="eyebrow border-b border-night/15 pb-3 text-night/55">
+        (404) — Halaman tidak ditemukan
+      </p>
+      <div className="relative mt-8">
+        <p
+          aria-hidden="true"
+          className="display-xxl select-none text-[38vw] leading-[0.8] text-night [font-variation-settings:'wdth'_100,'opsz'_96]"
+        >
+          4<span className="text-stage">0</span>4
+        </p>
+        <span className="chip absolute right-[8%] top-[12%] rotate-[8deg] bg-acid px-5 py-3 text-sm text-night">
+          Ups, salah panggung ✦
         </span>
-        <span className="label text-[8px] text-cream/40">Hlm. ?</span>
       </div>
-
-      <div className="mt-10 grid gap-10 md:mt-16 md:grid-cols-12 md:items-center">
-        <div className="md:col-span-8">
-          <p className="label mb-5 text-[8px] text-rose/75">Koreksi cetak</p>
-          <h1 className="display-page text-cream">
-            Halaman ini
-            <br />
-            <em className="text-rose">belum masuk edisi.</em>
-          </h1>
-          <p className="mt-6 max-w-lg font-body text-sm leading-relaxed text-cream/50 md:text-base">
-            Mungkin tautannya berubah, mungkin halamannya belum ditulis. Yang
-            jelas, arsipnya masih ada di tempat lain.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/" className="btn-cream">
-              Kembali ke beranda
-              <ArrowUpRight className="size-3.5" />
-            </Link>
-            <Link href="/karya" className="btn-outline-cream">
-              Lihat arsip karya
-            </Link>
-          </div>
-        </div>
-
-        <div className="md:col-span-4 md:justify-self-end">
-          <div className="flex flex-col items-center gap-4 border border-cream/15 bg-wine/25 p-8">
-            <p className="font-display text-8xl leading-none tracking-tighter text-cream/15">
-              404
-            </p>
-            <Seal size={112} className="text-cream/60" />
-            <p className="max-w-[10rem] text-center font-mono text-[8px] uppercase leading-relaxed tracking-[0.16em] text-cream/35">
-              Silakan kembali ke halaman yang masih terbit.
-            </p>
-          </div>
-        </div>
+      <h1 className="mt-8 max-w-2xl text-[clamp(1.8rem,3.4vw,3rem)] font-bold leading-tight tracking-tight">
+        Halaman ini <span className="serif-i text-stage">belum masuk edisi.</span>
+      </h1>
+      <p className="lede mt-4 max-w-lg text-night/65">
+        Mungkin tautannya berubah, mungkin halamannya belum ditulis. Arsipnya
+        masih ada di tempat lain.
+      </p>
+      <div className="mt-8 flex flex-wrap gap-3">
+        <Link href="/" className="btn btn-night">
+          Kembali ke beranda
+          <ArrowUpRight className="size-3.5" />
+        </Link>
+        <Link href="/karya" className="btn btn-line">
+          Lihat karya
+        </Link>
       </div>
     </div>
   );
