@@ -4,7 +4,7 @@ import { useEffect, useLayoutEffect, useRef } from "react";
 import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowUpRight } from "@/components/ui/icons";
+import { ArrowUpRight, ChevronLeft, ChevronRight } from "@/components/ui/icons";
 import { Tilt } from "@/components/site/tilt";
 import { WorkCover } from "@/components/site/work-cover";
 import type { Work } from "@/lib/types";
@@ -151,6 +151,22 @@ export function SelectedWorks({ works }: { works: Work[] }) {
     };
   }, []);
 
+  const slide = (direction: -1 | 1) => {
+    const rail = railRef.current;
+    if (!rail) return;
+
+    const firstCard = trackRef.current?.firstElementChild as HTMLElement | null;
+    const step = firstCard
+      ? Math.round(firstCard.getBoundingClientRect().width + 16)
+      : Math.round(rail.clientWidth * 0.8);
+
+    if (window.matchMedia("(min-width: 1280px)").matches) {
+      window.scrollBy({ top: direction * step, behavior: "smooth" });
+    } else {
+      rail.scrollBy({ left: direction * step, behavior: "smooth" });
+    }
+  };
+
   return (
     <section
       ref={pinRef}
@@ -177,7 +193,28 @@ export function SelectedWorks({ works }: { works: Work[] }) {
               View all work
               <ArrowUpRight className="size-3.5" />
             </Link>
-            <p className="mt-4 font-mono text-[8px] uppercase tracking-[0.16em] text-cream/30">
+            <div className="mt-5 hidden items-center gap-2 md:flex">
+              <button
+                type="button"
+                onClick={() => slide(-1)}
+                aria-label="Geser karya ke kiri"
+                className="grid size-10 place-items-center border border-cream/25 text-cream/65 transition-colors hover:border-cream hover:bg-cream hover:text-wine-deep"
+              >
+                <ChevronLeft className="size-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() => slide(1)}
+                aria-label="Geser karya ke kanan"
+                className="grid size-10 place-items-center border border-cream/25 text-cream/65 transition-colors hover:border-cream hover:bg-cream hover:text-wine-deep"
+              >
+                <ChevronRight className="size-4" />
+              </button>
+              <span className="ml-2 font-mono text-[8px] uppercase tracking-[0.16em] text-cream/30">
+                Geser karya
+              </span>
+            </div>
+            <p className="mt-4 font-mono text-[8px] uppercase tracking-[0.16em] text-cream/30 md:hidden">
               ← Geser kartu →
             </p>
           </div>
@@ -186,7 +223,6 @@ export function SelectedWorks({ works }: { works: Work[] }) {
             {works.length > 0 ? (
               <div
                 ref={railRef}
-                data-cursor="Geser"
                 className="works-track-wrap no-scrollbar cursor-grab select-none snap-x snap-mandatory overflow-x-auto overscroll-x-contain pb-3 xl:overflow-hidden"
               >
                 <div
