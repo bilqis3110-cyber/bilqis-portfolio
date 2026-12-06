@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
-import { onReady } from "@/lib/motion";
+import { flightState, onReady } from "@/lib/motion";
 
 /* ────────────────────────────────────────────────────────────────────
    The living sky behind every public page.
@@ -14,6 +14,8 @@ import { onReady } from "@/lib/motion";
    • A paper plane flies with the reader and leaves a contrail that stays
      put in the page (world space), so the flight path scrolls away
      behind it.
+   • Speed: scrolling fast widens the lens, stretches the clouds into
+     streaks and tilts the horizon. The pointer steers the camera.
    ──────────────────────────────────────────────────────────────────── */
 
 type RGB = [number, number, number];
@@ -120,6 +122,7 @@ function makeCloud(seed: number) {
 }
 
 type Cloud = { x: number; y: number; z: number; sprite: number; size: number };
+type Streak = { x: number; y: number; z: number };
 
 export function Sky() {
   const pathname = usePathname();
@@ -177,6 +180,19 @@ export function Sky() {
         size: 0.8 + random() * 0.9,
       };
     });
+    const streaks: Streak[] = Array.from({ length: small ? 26 : 48 }, () => {
+      const a = random() * Math.PI * 2;
+      const r = 0.5 + random() * 1.6;
+      return { x: Math.cos(a) * r * 1.4, y: Math.sin(a) * r * 0.8, z: random() * DEPTH };
+    });
+    const fly = flightState();
+    let camX = 0;
+    let camY = 0;
+    let warp = 0;
+    let roll = 0;
+    let jetStart = performance.now() + 4000;
+    let jetY = 0.18;
+    let jetDir = 1;
     const stars = Array.from({ length: small ? 90 : 170 }, () => ({
       x: random(),
       y: random() * 0.85,
@@ -216,6 +232,13 @@ export function Sky() {
       velocity += (scrollY - lastScroll - velocity) * 0.2;
       lastScroll = scrollY;
       const t = now / 1000;
+      if (!reduce) {
+        camX += (fly.px * 1.1 - camX) * 0.045;
+        camY += (fly.py * 0.7 - camY) * 0.045;
+        warp += (fly.speed - warp) * 0.08;
+        const targetRoll = -camX * 0.07 + Math.max(-1, Math.min(1, velocity / 50)) * 0.035;
+        roll += (targetRoll - roll) * 0.06;
+      }
 
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.globalCompositeOperation = "source-over";
@@ -224,8 +247,12 @@ export function Sky() {
 
       /* ── Clouds (3D fly-through) ─────────────────────────────── */
       const camZ = scrollY * (small ? 0.0042 : 0.0034) + (reduce ? 0 : t * 0.06);
-      const F = Math.max(W, H) * 0.62;
+      const F = Math.max(W, H) * 0.62 * (1 - warp * 0.24);
       const horizon = H * 0.4;
+      // Bank the camera: the whole cloud layer rolls around the centre.
+      ctx.translate(W / 2, horizon);
+      ctx.rotate(roll);
+      ctx.translate(-W / 2, -horizon);
       const visible = clouds
         .map((cloud) => {
           const z = NEAR + ((((cloud.z - camZ) % DEPTH) + DEPTH) % DEPTH);
@@ -237,16 +264,57 @@ export function Sky() {
         const scale = F / z;
         const w = cloud.size * 0.9 * scale;
         const h = w * 0.5625;
-        const sx = W / 2 + cloud.x * scale * 0.55;
-        const sy = horizon + cloud.y * scale * 0.42;
+        const sx = W / 2 + (cloud.x - camX) * scale * 0.55;
+        const sy = horizon + (cloud.y - camY) * scale * 0.42;
         if (sx + w / 2 < -50 || sx - w / 2 > W + 50 || sy - h > H + 50) continue;
         const alpha =
           smooth(DEPTH + NEAR, DEPTH * 0.62, z) * smooth(NEAR, NEAR + 1.1, z) * 0.92;
         if (alpha < 0.01) continue;
         ctx.globalAlpha = alpha;
         ctx.drawImage(sprites[cloud.sprite], sx - w / 2, sy - h / 2, w, h);
+        if (warp > 0.06) {
+          // Motion smear: ghost copies pushed out from the vanishing point.
+          const dx = sx - W / 2;
+          const dy = sy - horizon;
+          const len = Math.hypot(dx, dy) || 1;
+          for (let k = 1; k <= 2; k += 1) {
+            const push = (warp * w * 0.22 * k) / len;
+            ctx.globalAlpha = alpha * warp * (0.42 / k);
+            ctx.drawImage(
+              sprites[cloud.sprite],
+              sx + dx * push - (w * (1 + warp * 0.12 * k)) / 2,
+              sy + dy * push - h / 2,
+              w * (1 + warp * 0.12 * k),
+              h,
+            );
+          }
+        }
       }
 
+      /* Speed streaks rushing out of the vanishing point. */
+      if (warp > 0.04) {
+        ctx.lineCap = "round";
+        for (const streak of streaks) {
+          const z = NEAR + ((((streak.z - camZ * 1.6) % DEPTH) + DEPTH) % DEPTH);
+          const z2 = z + 0.6 + warp * 2.2;
+          const s1 = F / z;
+          const s2 = F / z2;
+          const x1 = W / 2 + (streak.x - camX) * s1 * 0.55;
+          const y1 = horizon + (streak.y - camY) * s1 * 0.42;
+          const x2 = W / 2 + (streak.x - camX) * s2 * 0.55;
+          const y2 = horizon + (streak.y - camY) * s2 * 0.42;
+          const a = warp * 0.55 * smooth(DEPTH, DEPTH * 0.5, z) * smooth(NEAR, NEAR + 0.8, z);
+          if (a < 0.02) continue;
+          ctx.globalAlpha = a;
+          ctx.strokeStyle = "#ffffff";
+          ctx.lineWidth = Math.min(3, 0.6 + s1 / 260);
+          ctx.beginPath();
+          ctx.moveTo(x2, y2);
+          ctx.lineTo(x1, y1);
+          ctx.stroke();
+        }
+      }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       /* Tint clouds for the hour. */
       const tint = sample(TINT, p);
       const tintColor = mixRGB(tint.a[1], tint.b[1], tint.t);
@@ -258,13 +326,52 @@ export function Sky() {
         ctx.fillRect(0, 0, W, H);
       }
 
-      /* ── Behind the clouds: sun / moon, stars, sky ───────────── */
+      /* ── Behind the clouds: a jet, sun / moon, stars, sky ──── */
       ctx.globalCompositeOperation = "destination-over";
       ctx.globalAlpha = 1;
 
+      // Now and then a jet crosses far away, drawing a long contrail.
+      if (!reduce) {
+        const JET = 16000;
+        if (now - jetStart > JET + 3000) {
+          jetStart = now;
+          jetY = 0.1 + random() * 0.22;
+          jetDir = random() < 0.5 ? 1 : -1;
+        }
+        const jt = (now - jetStart) / JET;
+        if (jt > 0 && jt < 1.2) {
+          const travel = Math.min(1, jt);
+          const jx = jetDir > 0 ? mix(-0.05, 1.05, travel) : mix(1.05, -0.05, travel);
+          const x = jx * W - camX * 30;
+          const y = jetY * H - camY * 18 + Math.sin(travel * 3) * 6;
+          const fade = jt > 1 ? 1 - (jt - 1) / 0.2 : 1;
+          const tail = W * 0.38;
+          const trailGrad = ctx.createLinearGradient(x, y, x - tail * jetDir, y + 10);
+          trailGrad.addColorStop(0, `rgba(255,255,255,${0.75 * fade})`);
+          trailGrad.addColorStop(1, "rgba(255,255,255,0)");
+          ctx.strokeStyle = trailGrad;
+          ctx.lineWidth = 2.2;
+          ctx.beginPath();
+          ctx.moveTo(x - 8 * jetDir, y);
+          ctx.lineTo(x - tail * jetDir, y + 10);
+          ctx.stroke();
+          const nightish = smooth(0.7, 0.9, p);
+          ctx.fillStyle = nightish > 0.5 ? `rgba(255,230,170,${fade})` : `rgba(15,27,61,${0.75 * fade})`;
+          ctx.beginPath();
+          ctx.ellipse(x, y, 7, 1.6, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.beginPath();
+          ctx.moveTo(x - 1 * jetDir, y);
+          ctx.lineTo(x - 4 * jetDir, y - 5);
+          ctx.lineTo(x - 6 * jetDir, y - 5);
+          ctx.lineTo(x - 4 * jetDir, y);
+          ctx.fill();
+        }
+      }
+
       // Sun travels an arc and sinks toward the horizon by sunset.
       const sunP = Math.min(1, p / 0.76);
-      const sunX = W * (0.18 + 0.64 * sunP);
+      const sunX = W * (0.18 + 0.64 * sunP) - camX * 24;
       const sunY = H * (0.62 - Math.sin(sunP * Math.PI) * 0.46 + smooth(0.55, 1, sunP) * 0.28);
       const sunAlpha = 1 - smooth(0.7, 0.8, p);
       if (sunAlpha > 0.01) {
@@ -283,8 +390,8 @@ export function Sky() {
       // Moon and stars after dusk.
       const night = smooth(0.74, 0.95, p);
       if (night > 0.01) {
-        const mx = W * 0.78;
-        const my = H * 0.2;
+        const mx = W * 0.78 - camX * 18;
+        const my = H * 0.2 - camY * 12;
         const mr = Math.min(W, H) * 0.045;
         const halo = ctx.createRadialGradient(mx, my, mr * 0.9, mx, my, mr * 5);
         halo.addColorStop(0, `rgba(220,230,255,${0.35 * night})`);
@@ -367,7 +474,7 @@ export function Sky() {
         }
 
         const flip = Math.cos(angle) < 0;
-        plane.style.transform = `translate3d(${worldX}px, ${py * H}px, 0) translate(-50%, -50%) rotate(${angle}rad) scaleY(${flip ? -1 : 1})`;
+        plane.style.transform = `translate3d(${worldX}px, ${py * H}px, 0) translate(-50%, -50%) rotate(${angle}rad) scale(${1 + warp * 0.35}, ${(flip ? -1 : 1) * (1 - warp * 0.25)})`;
         plane.style.opacity = intro > 0 ? "1" : "0";
       }
 

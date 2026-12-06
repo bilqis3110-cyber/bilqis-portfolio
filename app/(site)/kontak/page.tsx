@@ -74,7 +74,7 @@ export default async function KontakPage() {
       <section className="shell mt-14 md:mt-20">
         <div className="grid gap-8 lg:grid-cols-12 lg:gap-8">
           <Reveal className="min-w-0 lg:col-span-7">
-            <div className="notebook rounded-[1.2rem] py-6 pl-[4.4rem] pr-6 shadow-[0_40px_80px_-40px_rgba(15,27,61,0.6)] md:py-10 md:pl-20 md:pr-10">
+            <div data-tilt data-tilt-max="2" data-sway="0.4" data-lift="12" className="notebook rounded-[1.2rem] py-6 pl-[4.4rem] pr-6 shadow-[0_40px_80px_-40px_rgba(15,27,61,0.6)] md:py-10 md:pl-20 md:pr-10">
               <div className="mb-8 flex flex-wrap items-center justify-between gap-3">
                 <p className="font-display text-3xl">Tulis pesan <span className="hand text-flare">untuk menara kontrol</span></p>
                 <p className="chip bg-bone-2 text-night/70">Aman · langsung ke inbox</p>
@@ -84,7 +84,7 @@ export default async function KontakPage() {
           </Reveal>
 
           <Reveal stagger={0.08} as="aside" className="min-w-0 space-y-5 lg:col-span-5">
-            <div data-reveal className="rounded-[2rem] bg-night p-6 text-bone md:p-8">
+            <div data-reveal><div data-tilt="glare" className="rounded-[2rem] bg-night p-6 text-bone md:p-8">
               <p className="eyebrow text-bone/50">Yang bisa saya bantu</p>
               <ul className="mt-5">
                 {[
@@ -102,9 +102,9 @@ export default async function KontakPage() {
                   </li>
                 ))}
               </ul>
-            </div>
+            </div></div>
 
-            <div data-reveal className="rounded-[2rem] bg-acid p-6 md:p-8">
+            <div data-reveal><div data-tilt="glare" data-tilt-max="6" className="rounded-[2rem] bg-acid p-6 md:p-8">
               <p className="eyebrow text-night/60">Kanal langsung</p>
               {channels.length > 0 ? (
                 <ul className="mt-4 space-y-2">
@@ -116,6 +116,7 @@ export default async function KontakPage() {
                           href={channel.href}
                           target={channel.external ? "_blank" : undefined}
                           rel={channel.external ? "noreferrer" : undefined}
+                          data-magnetic="0.12"
                           className="group flex items-center justify-between gap-3 rounded-full bg-night/5 px-4 py-3 transition-colors hover:bg-night hover:text-bone"
                         >
                           <span className="flex items-center gap-3 font-semibold">
@@ -134,14 +135,14 @@ export default async function KontakPage() {
                   saat sudah siap.
                 </p>
               )}
-            </div>
+            </div></div>
 
-            <div data-reveal className="rounded-[2rem] bg-stage p-6 text-bone md:p-8">
+            <div data-reveal><div data-tilt="glare" data-tilt-max="14" className="rounded-[2rem] bg-stage p-6 text-bone md:p-8">
               <p className="serif-i text-3xl leading-tight md:text-4xl">
                 “Setiap pesan dibaca, setiap undangan dipertimbangkan.”
               </p>
               <p className="eyebrow mt-5 text-bone/60">— Bilqis</p>
-            </div>
+            </div></div>
           </Reveal>
         </div>
       </section>

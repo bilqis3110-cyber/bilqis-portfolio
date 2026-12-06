@@ -94,7 +94,41 @@ export function Services({ skills }: { skills: Skill[] }) {
     );
     observer.observe(board);
 
+    // Hovering a row makes its letters flip again, like a board updating.
+    const rowTimers = new Map<number, number>();
+    const rows = Array.from(board.querySelectorAll<HTMLElement>("li"));
+    const reflap = (row: number) => {
+      if (rowTimers.has(row) || frame === 0) return;
+      const rowTiles = tiles.filter((tile) => tile.dataset.row === String(row) && tile.dataset.flap !== " ");
+      const begin = performance.now();
+      const ends = rowTiles.map((_, index) => 140 + index * 32 + Math.random() * 140);
+      const id = window.setInterval(() => {
+        const elapsed = performance.now() - begin;
+        let pending = 0;
+        rowTiles.forEach((tile, index) => {
+          if (elapsed >= ends[index]) {
+            tile.textContent = tile.dataset.flap ?? "";
+          } else {
+            pending += 1;
+            tile.textContent = FLAPS[Math.floor(Math.random() * FLAPS.length)];
+          }
+        });
+        if (!pending) {
+          window.clearInterval(id);
+          rowTimers.delete(row);
+        }
+      }, 50);
+      rowTimers.set(row, id);
+    };
+    const enters = rows.map((row, index) => {
+      const enter = () => reflap(index);
+      row.addEventListener("pointerenter", enter);
+      return () => row.removeEventListener("pointerenter", enter);
+    });
+
     return () => {
+      enters.forEach((off) => off());
+      rowTimers.forEach((id) => window.clearInterval(id));
       observer.disconnect();
       cancelAnimationFrame(frame);
       tiles.forEach((tile) => (tile.textContent = tile.dataset.flap ?? ""));

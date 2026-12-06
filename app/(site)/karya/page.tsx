@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "@/components/ui/icons";
+import { Depth } from "@/components/site/depth";
 import { PageHeader } from "@/components/site/page-header";
 import { Reveal } from "@/components/site/reveal";
 import { WorkCard } from "@/components/site/work-card";
@@ -59,6 +60,7 @@ export default async function KaryaPage({
         <div className="flex flex-wrap items-center gap-2">
           <Link
             href="/karya"
+            data-magnetic="0.35"
             className={cn(
               "chip border transition-colors duration-300",
               !active
@@ -74,6 +76,7 @@ export default async function KaryaPage({
               <Link
                 key={category}
                 href={`/karya?kategori=${encodeURIComponent(category)}`}
+                data-magnetic="0.35"
                 className={cn(
                   "chip border transition-colors duration-300",
                   active === category
@@ -89,6 +92,7 @@ export default async function KaryaPage({
       </div>
 
       {filtered.length > 0 ? (
+        <Depth tilt={8} far={360}>
         <Reveal
           stagger={0.08}
           className="shell mt-10 grid grid-cols-1 gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-3 md:mt-14"
@@ -99,10 +103,18 @@ export default async function KaryaPage({
               data-reveal
               className={index % 3 === 1 ? "lg:mt-20" : undefined}
             >
-              <WorkCard work={work} index={index} priority={index < 3} />
+              <div
+                data-tilt="glare"
+                data-tilt-max="14"
+                data-speed={index % 3 === 1 ? "0.06" : undefined}
+                className="rounded-[1.1rem]"
+              >
+                <WorkCard work={work} index={index} priority={index < 3} />
+              </div>
             </div>
           ))}
         </Reveal>
+        </Depth>
       ) : (
         <div className="shell mt-10">
           <div className="rounded-[1.6rem] bg-bone-2 p-8">

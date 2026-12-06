@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowUpRight } from "@/components/ui/icons";
+import { Depth } from "@/components/site/depth";
 import { Reveal } from "@/components/site/reveal";
 import { SplitReveal } from "@/components/site/split-reveal";
 import { WorkCover } from "@/components/site/work-cover";
@@ -95,8 +96,12 @@ export default async function WorkDetailPage({
           </div>
         </header>
 
-        <Reveal className="relative mt-10 aspect-[16/10] overflow-hidden rounded-[1.8rem] md:mt-14 md:aspect-[16/8]">
-          <WorkCover work={work} index={index} detail priority sizes="100vw" />
+        <Reveal className="mt-10 md:mt-14">
+          <div data-tilt="glare" data-tilt-max="4" data-sway="0.5" data-lift="24" className="relative aspect-[16/10] overflow-hidden rounded-[1.8rem] md:aspect-[16/8]">
+            <div data-parallax="6" className="absolute inset-0">
+              <WorkCover work={work} index={index} detail priority sizes="100vw" />
+            </div>
+          </div>
         </Reveal>
 
         <div className="mt-14 grid gap-12 lg:mt-20 lg:grid-cols-12 lg:gap-10">
@@ -137,14 +142,16 @@ export default async function WorkDetailPage({
               <Reveal stagger={0.1} className="mt-12 grid gap-5 sm:grid-cols-2">
                 {work.gallery_urls.map((url, galleryIndex) => (
                   <figure key={url} data-reveal>
-                    <div className="relative aspect-[4/5] overflow-hidden rounded-[1.4rem] bg-bone-2">
-                      <Image
-                        src={url}
-                        alt={`${work.title} — foto ${galleryIndex + 1}`}
-                        fill
-                        sizes="(min-width: 768px) 35vw, 90vw"
-                        className="object-cover"
-                      />
+                    <div data-tilt="glare" data-tilt-max="12" className="relative aspect-[4/5] overflow-hidden rounded-[1.4rem] bg-bone-2">
+                      <div data-parallax="8" className="absolute inset-0">
+                        <Image
+                          src={url}
+                          alt={`${work.title} — foto ${galleryIndex + 1}`}
+                          fill
+                          sizes="(min-width: 768px) 35vw, 90vw"
+                          className="object-cover"
+                        />
+                      </div>
                     </div>
                     <figcaption className="eyebrow mt-2 text-night/45">
                       Foto {String(galleryIndex + 1).padStart(2, "0")}
@@ -158,6 +165,7 @@ export default async function WorkDetailPage({
       </article>
 
       {next ? (
+        <Depth tilt={14}>
         <section className="mx-3 mt-24 rounded-[2rem] bg-night py-16 text-bone shadow-[0_50px_90px_-40px_rgba(15,27,61,0.75)] md:mx-6 md:mt-32 md:rounded-[2.6rem] md:py-24">
           <Link
             href={`/karya/${next.slug}`}
@@ -181,6 +189,7 @@ export default async function WorkDetailPage({
             </div>
           </Link>
         </section>
+        </Depth>
       ) : null}
     </>
   );

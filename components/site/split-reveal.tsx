@@ -19,6 +19,8 @@ type SplitRevealProps = {
   immediate?: boolean;
   delay?: number;
   type?: "words" | "chars";
+  /** Words lean away from the pointer (see Interactions). */
+  react?: boolean;
 };
 
 /**
@@ -33,6 +35,7 @@ export function SplitReveal({
   immediate = false,
   delay = 0,
   type = "words",
+  react = true,
 }: SplitRevealProps) {
   const ref = useRef<HTMLElement>(null);
 
@@ -52,6 +55,7 @@ export function SplitReveal({
       split = SplitText.create(element, {
         type: type === "chars" ? "lines,words,chars" : "lines,words",
         linesClass: "split-line",
+        wordsClass: "split-word",
         mask: "lines",
         autoSplit: true,
         onSplit(self) {
@@ -60,10 +64,11 @@ export function SplitReveal({
           tween?.kill();
           tween = gsap.fromTo(
             targets,
-            { yPercent: 115, rotate: 4 },
+            { yPercent: 115, rotate: 4, rotationX: -75, transformPerspective: 700, transformOrigin: "50% 100%" },
             {
               yPercent: 0,
               rotate: 0,
+              rotationX: 0,
               duration: 1.15,
               delay,
               ease: "expo.out",
@@ -123,6 +128,7 @@ export function SplitReveal({
       ref={ref as any}
       id={id}
       data-hero-hide={immediate ? "" : undefined}
+      data-react={react && type === "words" ? "" : undefined}
       className={cn(className)}
     >
       {children}

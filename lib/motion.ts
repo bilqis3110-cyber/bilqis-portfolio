@@ -68,4 +68,48 @@ export function onReady(callback: () => void) {
   };
 }
 
+/**
+ * Shared flight state: smoothed scroll velocity (px per frame, signed),
+ * speed (0–1) and the pointer position (-0.5…0.5 from the centre). One
+ * loop feeds every effect, so the sky, sections and objects move as one.
+ * Also mirrored to CSS as --fly-v (-1…1) and --fly-s (0…1) on <html>.
+ */
+const flight = { velocity: 0, speed: 0, px: 0, py: 0 };
+let tracking = false;
+
+export function flightState() {
+  if (!tracking && typeof window !== "undefined") {
+    tracking = true;
+    let last = window.scrollY;
+    let lastV = "";
+    const root = document.documentElement;
+    const tick = () => {
+      const y = window.scrollY;
+      const delta = y - last;
+      last = y;
+      // Ignore teleports (route changes, anchor jumps).
+      const v = Math.abs(delta) > 400 ? 0 : delta;
+      flight.velocity += (v - flight.velocity) * 0.16;
+      flight.speed = Math.min(1, Math.abs(flight.velocity) / 42);
+      const cssV = Math.max(-1, Math.min(1, flight.velocity / 42)).toFixed(3);
+      if (cssV !== lastV) {
+        root.style.setProperty("--fly-v", cssV);
+        root.style.setProperty("--fly-s", flight.speed.toFixed(3));
+        lastV = cssV;
+      }
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+    window.addEventListener(
+      "pointermove",
+      (event) => {
+        flight.px = event.clientX / window.innerWidth - 0.5;
+        flight.py = event.clientY / window.innerHeight - 0.5;
+      },
+      { passive: true },
+    );
+  }
+  return flight;
+}
+
 export { gsap, ScrollTrigger, SplitText };
