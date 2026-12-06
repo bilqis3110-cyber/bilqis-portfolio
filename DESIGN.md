@@ -68,11 +68,13 @@ Distribution ~65% wine/deep, 25% cream, 10% rose. Hairlines use cream at
   original dark line-art tiles.
 - Selected Work: dark cards, outlined plate numbers, cream titles; the
   archive uses the same language. At ≥1280 the rail pins and tracks
-  horizontally; below that it stays a snap-scroll rail.
+  horizontally; below that it stays a snap-scroll rail that can also be
+  dragged with a mouse. On phones the rail is full-width and swipeable.
 - Stats: four real archive counts in a wine band, big Bodoni numerals that
   count up once on entry.
 - Process: five steps on a hairline that draws with scroll; circular line
-  icons pop in.
+  icons pop in. On phones the steps become a horizontal snap rail of cards
+  instead of a tall vertical list.
 - Contact: a wine card with cream type, small portrait, availability
   badge, and a script "Beautiful".
 - Subpages repeat the same masthead/spread language; About uses a cream

@@ -1,6 +1,6 @@
 "use client";
 
-import { useLayoutEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -12,6 +12,7 @@ import type { Work } from "@/lib/types";
 export function SelectedWorks({ works }: { works: Work[] }) {
   const pinRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
+  const railRef = useRef<HTMLDivElement>(null);
 
   useLayoutEffect(() => {
     if (works.length < 2) return;
@@ -72,6 +73,84 @@ export function SelectedWorks({ works }: { works: Work[] }) {
     return () => media.revert();
   }, [works.length]);
 
+  useEffect(() => {
+    const rail = railRef.current;
+    if (!rail) return;
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+
+    const isPinned = () => window.matchMedia("(min-width: 1280px)").matches;
+    let dragging = false;
+    let moved = false;
+    let startX = 0;
+    let startY = 0;
+    let startScroll = 0;
+    let pointerId = -1;
+    let suppressClickUntil = 0;
+    const previousUserSelect = document.body.style.userSelect;
+
+    const onPointerDown = (event: PointerEvent) => {
+      if (event.pointerType !== "mouse" || event.button !== 0) return;
+      dragging = true;
+      moved = false;
+      startX = event.clientX;
+      startY = event.clientY;
+      startScroll = isPinned() ? window.scrollY : rail.scrollLeft;
+      pointerId = event.pointerId;
+      rail.style.cursor = "grabbing";
+      document.body.style.userSelect = "none";
+    };
+
+    const onPointerMove = (event: PointerEvent) => {
+      if (!dragging || event.pointerId !== pointerId) return;
+      const dx = event.clientX - startX;
+      const dy = event.clientY - startY;
+      if (!moved && Math.abs(dx) + Math.abs(dy) > 6) moved = true;
+      if (!moved) return;
+      if (event.cancelable) event.preventDefault();
+
+      if (isPinned()) {
+        window.scrollTo({ top: startScroll - dx, behavior: "auto" });
+      } else {
+        rail.scrollLeft = startScroll - dx;
+      }
+    };
+
+    const finish = (event: PointerEvent) => {
+      if (!dragging || event.pointerId !== pointerId) return;
+      dragging = false;
+      pointerId = -1;
+      rail.style.cursor = "";
+      document.body.style.userSelect = previousUserSelect;
+      if (moved) suppressClickUntil = Date.now() + 320;
+    };
+
+    const onClick = (event: MouseEvent) => {
+      if (Date.now() >= suppressClickUntil) return;
+      event.preventDefault();
+      event.stopPropagation();
+    };
+
+    const onDragStart = (event: DragEvent) => event.preventDefault();
+
+    rail.addEventListener("pointerdown", onPointerDown);
+    window.addEventListener("pointermove", onPointerMove, { passive: false });
+    window.addEventListener("pointerup", finish);
+    window.addEventListener("pointercancel", finish);
+    rail.addEventListener("click", onClick, true);
+    rail.addEventListener("dragstart", onDragStart);
+
+    return () => {
+      rail.removeEventListener("pointerdown", onPointerDown);
+      window.removeEventListener("pointermove", onPointerMove);
+      window.removeEventListener("pointerup", finish);
+      window.removeEventListener("pointercancel", finish);
+      rail.removeEventListener("click", onClick, true);
+      rail.removeEventListener("dragstart", onDragStart);
+      document.body.style.userSelect = previousUserSelect;
+      rail.style.cursor = "";
+    };
+  }, []);
+
   return (
     <section
       ref={pinRef}
@@ -98,11 +177,18 @@ export function SelectedWorks({ works }: { works: Work[] }) {
               View all work
               <ArrowUpRight className="size-3.5" />
             </Link>
+            <p className="mt-4 font-mono text-[8px] uppercase tracking-[0.16em] text-cream/30">
+              ← Geser kartu →
+            </p>
           </div>
 
           <div className="min-w-0 xl:col-span-9">
             {works.length > 0 ? (
-              <div className="works-track-wrap no-scrollbar snap-x snap-mandatory overflow-x-auto overscroll-x-contain pb-3 xl:overflow-hidden">
+              <div
+                ref={railRef}
+                data-cursor="Geser"
+                className="works-track-wrap no-scrollbar cursor-grab select-none snap-x snap-mandatory overflow-x-auto overscroll-x-contain pb-3 xl:overflow-hidden"
+              >
                 <div
                   ref={trackRef}
                   className="flex w-max gap-4 pr-[8vw] xl:will-change-transform"

@@ -125,18 +125,22 @@ export function Process() {
           <span className="mt-5 block font-display text-2xl text-rose/70">✦</span>
         </div>
 
-        <div className="relative lg:col-span-9">
+        <div className="relative min-w-0 lg:col-span-9">
           <div className="pointer-events-none absolute left-6 right-6 top-6 hidden h-px origin-left bg-cream/15 xl:block">
             <div
               data-process-line
               className="h-px w-full origin-left bg-rose/60"
             />
           </div>
-          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 xl:gap-4">
+          <div className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain pb-4 sm:grid sm:grid-cols-2 sm:gap-8 sm:overflow-visible sm:pb-0 lg:grid-cols-3 xl:grid-cols-5 xl:gap-4">
             {steps.map((step, index) => {
               const Icon = step.icon;
               return (
-                <div key={step.title} className="relative" data-process-step>
+                <div
+                  key={step.title}
+                  className="relative w-[72vw] max-w-[260px] shrink-0 snap-start rounded-[10px] border border-cream/10 bg-wine/20 p-4 sm:w-auto sm:max-w-none sm:shrink sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0"
+                  data-process-step
+                >
                   <div
                     data-process-icon
                     className="relative z-10 mb-5 grid size-12 place-items-center rounded-full border border-cream/25 bg-wine-deep text-cream"
@@ -156,6 +160,9 @@ export function Process() {
               );
             })}
           </div>
+          <p className="mt-3 font-mono text-[8px] uppercase tracking-[0.16em] text-cream/30 sm:hidden">
+            Geser untuk melihat proses →
+          </p>
         </div>
       </div>
     </section>
