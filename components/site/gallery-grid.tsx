@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import { Lightbox } from "@/components/site/lightbox";
-import { Tilt } from "@/components/site/tilt";
+import { Reveal } from "@/components/site/reveal";
 import type { GalleryItem } from "@/lib/types";
 
 export function GalleryGrid({ items }: { items: GalleryItem[] }) {
@@ -11,7 +11,7 @@ export function GalleryGrid({ items }: { items: GalleryItem[] }) {
 
   return (
     <>
-      <div className="columns-1 gap-5 sm:columns-2 lg:columns-3 lg:gap-6">
+      <Reveal stagger={0.06} className="columns-1 gap-6 sm:columns-2 lg:columns-3">
         {items.map((item, index) => {
           const aspect =
             index % 5 === 0
@@ -21,11 +21,7 @@ export function GalleryGrid({ items }: { items: GalleryItem[] }) {
                 : "aspect-[4/5]";
 
           return (
-            <Tilt
-              key={item.id}
-              max={5}
-              className="mb-5 break-inside-avoid"
-            >
+            <div key={item.id} data-reveal className="mb-8 break-inside-avoid">
               <button
                 type="button"
                 onClick={() => setActive(index)}
@@ -33,44 +29,42 @@ export function GalleryGrid({ items }: { items: GalleryItem[] }) {
                 data-cursor="Perbesar"
                 aria-label={`Perbesar ${item.title}`}
               >
-              <figure>
-                <div
-                  className={`relative ${aspect} overflow-hidden border border-cream/15 bg-wine/30 p-1.5 transition-colors duration-300 group-hover:border-rose/45`}
-                >
-                  <div className="relative h-full w-full overflow-hidden">
+                <figure>
+                  <div
+                    className={`relative ${aspect} overflow-hidden rounded-[1.6rem] bg-bone-2 transition-[border-radius] duration-700 group-hover:rounded-[2.8rem]`}
+                  >
                     <Image
                       src={item.image_url}
                       alt={item.title}
                       fill
                       sizes="(min-width: 1024px) 32vw, (min-width: 640px) 48vw, 92vw"
-                      className="object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.035]"
+                      className="object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06]"
                     />
+                    <span className="chip absolute left-3 top-3 bg-bone/85 text-night backdrop-blur">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
                   </div>
-                  <span className="absolute left-3 top-3 bg-wine-deep/60 px-2 py-1 font-mono text-[7px] uppercase tracking-[0.18em] text-cream/80 backdrop-blur-sm">
-                    Plate {String(index + 1).padStart(2, "0")}
-                  </span>
-                </div>
-                <figcaption className="mt-2.5 flex items-start justify-between gap-4 border-t border-cream/12 pt-2">
-                  <div>
-                    <p className="font-display text-xl leading-tight tracking-tight text-cream">
-                      {item.title}
-                    </p>
-                    {item.caption ? (
-                      <p className="mt-1 max-w-sm font-body text-[11px] leading-snug text-cream/45">
-                        {item.caption}
+                  <figcaption className="mt-3 flex items-start justify-between gap-4">
+                    <div>
+                      <p className="text-xl font-bold leading-tight tracking-tight transition-colors duration-300 group-hover:text-stage">
+                        {item.title}
                       </p>
-                    ) : null}
-                  </div>
-                  <span className="shrink-0 font-mono text-[8px] uppercase tracking-[0.16em] text-cream/35">
-                    {item.year ?? ""}
-                  </span>
-                </figcaption>
-              </figure>
+                      {item.caption ? (
+                        <p className="mt-1 max-w-sm text-sm leading-snug text-night/60">
+                          {item.caption}
+                        </p>
+                      ) : null}
+                    </div>
+                    <span className="eyebrow shrink-0 text-night/45">
+                      {item.year ?? ""}
+                    </span>
+                  </figcaption>
+                </figure>
               </button>
-            </Tilt>
+            </div>
           );
         })}
-      </div>
+      </Reveal>
 
       {active !== null ? (
         <Lightbox

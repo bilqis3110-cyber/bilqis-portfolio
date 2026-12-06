@@ -3,6 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowUpRight } from "@/components/ui/icons";
+import { Reveal } from "@/components/site/reveal";
+import { SplitReveal } from "@/components/site/split-reveal";
 import { WorkCover } from "@/components/site/work-cover";
 import { getWorkBySlug, getWorks } from "@/lib/data";
 import { splitParagraphs } from "@/lib/utils";
@@ -58,154 +60,128 @@ export default async function WorkDetailPage({
 
   return (
     <>
-      <article className="container-editorial pt-32 md:pt-40">
-        <div className="flex items-center justify-between gap-4 border-b border-cream/15 pb-3">
-          <Link href="/karya" className="label link-sweep inline-flex items-center gap-2 text-[8px] text-cream/50">
-            ← Selected work
+      <article className="shell pt-32 md:pt-40">
+        <div className="eyebrow flex items-center justify-between gap-4 border-b border-night/15 pb-3 text-night/55">
+          <Link href="/karya" className="link-sweep">
+            ← Semua karya
           </Link>
-          <span className="label text-[8px] text-cream/40">
-            {work.category} — {work.year ?? "Arsip"}
+          <span>
+            Karya {String(index + 1).padStart(2, "0")} / {String(works.length).padStart(2, "0")}
           </span>
         </div>
 
         <header className="mt-10 grid gap-8 md:mt-14 md:grid-cols-12 md:items-end">
-          <div className="md:col-span-8">
-            <p className="label mb-4 text-[8px] text-rose/80">
-              Karya {String(index + 1).padStart(2, "0")} /{" "}
-              {String(works.length).padStart(2, "0")}
+          <div className="md:col-span-9">
+            <p className="chip bg-acid text-night">
+              {work.category} · {work.year ?? "Arsip"}
             </p>
-            <h1
+            <SplitReveal
+              as="h1"
+              immediate
               className={cn(
-                "display-page max-w-5xl break-words text-cream",
+                "display-xl mt-6 max-w-5xl break-words",
                 work.title.length > 28
-                  ? "text-[clamp(2rem,5vw,5.5rem)]"
-                  : "text-[clamp(2.2rem,8vw,9rem)]",
+                  ? "!text-[clamp(2.6rem,6.4vw,6.6rem)]"
+                  : "!text-[clamp(3rem,10vw,10rem)]",
               )}
             >
               {work.title}
-            </h1>
+            </SplitReveal>
           </div>
-          <div className="md:col-span-4 md:pb-2">
+          <div className="md:col-span-3 md:pb-2">
             {work.excerpt ? (
-              <p className="max-w-md font-body text-sm leading-relaxed text-cream/50 md:text-base">
-                {work.excerpt}
-              </p>
+              <p className="lede text-night/70">{work.excerpt}</p>
             ) : null}
           </div>
         </header>
 
-        <div className="relative mt-10 aspect-[16/9] overflow-hidden border border-cream/15 bg-wine md:mt-14">
-          {work.cover_url ? (
-            <Image
-              src={work.cover_url}
-              alt={work.title}
-              fill
-              priority
-              sizes="100vw"
-              className="object-cover"
-            />
-          ) : (
-            <WorkCover work={work} index={index} detail priority />
-          )}
-          <div className="absolute left-4 top-4 z-10">
-            <span className="border border-cream/25 bg-wine-deep/45 px-2 py-1 font-mono text-[7px] uppercase tracking-[0.18em] text-cream/75 backdrop-blur-sm">
-              Plate {String(index + 1).padStart(2, "0")}
-            </span>
-          </div>
-        </div>
+        <Reveal className="relative mt-10 aspect-[16/10] overflow-hidden rounded-[1.8rem] md:mt-14 md:aspect-[16/8]">
+          <WorkCover work={work} index={index} detail priority sizes="100vw" />
+        </Reveal>
 
-        <div className="mt-12 grid gap-10 lg:mt-16 lg:grid-cols-12 lg:gap-8">
+        <div className="mt-14 grid gap-12 lg:mt-20 lg:grid-cols-12 lg:gap-10">
           <aside className="lg:col-span-3">
-            <dl className="border-t border-cream/20">
-              <div className="border-b border-cream/12 py-3">
-                <dt className="label mb-1 text-[8px] text-cream/35">Kategori</dt>
-                <dd className="font-body text-sm text-cream/70">{work.category}</dd>
+            <dl className="grid grid-cols-3 gap-4 rounded-[1.4rem] bg-bone-2 p-5 lg:grid-cols-1">
+              <div>
+                <dt className="eyebrow text-night/45">Kategori</dt>
+                <dd className="mt-1 font-semibold">{work.category}</dd>
               </div>
-              <div className="border-b border-cream/12 py-3">
-                <dt className="label mb-1 text-[8px] text-cream/35">Tahun</dt>
-                <dd className="font-body text-sm text-cream/70">{work.year ?? "—"}</dd>
+              <div>
+                <dt className="eyebrow text-night/45">Tahun</dt>
+                <dd className="mt-1 font-semibold">{work.year ?? "—"}</dd>
               </div>
-              <div className="border-b border-cream/12 py-3">
-                <dt className="label mb-1 text-[8px] text-cream/35">Status</dt>
-                <dd className="font-body text-sm text-cream/70">
-                  {work.featured ? "Pilihan editor" : "Arsip"}
+              <div>
+                <dt className="eyebrow text-night/45">Status</dt>
+                <dd className="mt-1 font-semibold">
+                  {work.featured ? "Pilihan" : "Arsip"}
                 </dd>
               </div>
             </dl>
-            <Link href="/karya" className="btn-outline-cream mt-6 w-full justify-center">
-              Kembali ke arsip
-            </Link>
           </aside>
 
           <div className="lg:col-span-7 lg:col-start-5">
-            {firstParagraph ? (
-              <p className="dropcap-dark prose-editorial-dark">{firstParagraph}</p>
-            ) : null}
-            {rest.map((paragraph, paragraphIndex) => (
-              <p key={paragraphIndex} className="prose-editorial-dark mt-5">
-                {paragraph}
-              </p>
-            ))}
+            <Reveal stagger={0.08} className="prose-site">
+              {firstParagraph ? (
+                <p data-reveal className="text-xl leading-relaxed text-night md:text-2xl">
+                  {firstParagraph}
+                </p>
+              ) : null}
+              {rest.map((paragraph, paragraphIndex) => (
+                <p key={paragraphIndex} data-reveal>
+                  {paragraph}
+                </p>
+              ))}
+            </Reveal>
 
             {work.gallery_urls.length > 0 ? (
-              <div className="mt-10 grid gap-4 sm:grid-cols-2">
+              <Reveal stagger={0.1} className="mt-12 grid gap-5 sm:grid-cols-2">
                 {work.gallery_urls.map((url, galleryIndex) => (
-                  <figure key={url}>
-                    <div className="relative aspect-[4/5] overflow-hidden border border-cream/15 bg-wine">
+                  <figure key={url} data-reveal>
+                    <div className="relative aspect-[4/5] overflow-hidden rounded-[1.4rem] bg-bone-2">
                       <Image
                         src={url}
-                        alt={`${work.title} — plate ${galleryIndex + 1}`}
+                        alt={`${work.title} — foto ${galleryIndex + 1}`}
                         fill
                         sizes="(min-width: 768px) 35vw, 90vw"
                         className="object-cover"
                       />
                     </div>
-                    <figcaption className="mt-2 flex items-center justify-between gap-3 border-t border-cream/12 pt-2">
-                      <span className="label text-[7px] text-cream/35">
-                        Plate {String(galleryIndex + 1).padStart(2, "0")}
-                      </span>
-                      <span className="font-mono text-[7px] uppercase tracking-[0.16em] text-cream/30">
-                        {work.title}
-                      </span>
+                    <figcaption className="eyebrow mt-2 text-night/45">
+                      Foto {String(galleryIndex + 1).padStart(2, "0")}
                     </figcaption>
                   </figure>
                 ))}
-              </div>
+              </Reveal>
             ) : null}
           </div>
         </div>
       </article>
 
       {next ? (
-        <section className="container-editorial mt-20 border-t border-cream/15 pt-6 md:mt-28">
-          <p className="label mb-4 text-[8px] text-cream/35">Karya berikutnya</p>
+        <section className="mx-3 mt-24 rounded-[2rem] bg-night py-16 text-bone shadow-[0_50px_90px_-40px_rgba(15,27,61,0.75)] md:mx-6 md:mt-32 md:rounded-[2.6rem] md:py-24">
           <Link
             href={`/karya/${next.slug}`}
-            className="group flex items-end justify-between gap-6"
+            className="shell group block"
+            data-cursor="Lanjut"
           >
-            <div className="min-w-0">
-              <p className="label mb-2 text-[8px] text-rose/75">
-                {next.category}
-                {next.year ? ` — ${next.year}` : ""}
-              </p>
-              <h2 className="display-section max-w-4xl break-words text-cream transition-colors duration-300 group-hover:text-rose">
-                {next.title}
-              </h2>
+            <p className="eyebrow text-bone/50">Karya berikutnya →</p>
+            <div className="mt-6 flex items-end justify-between gap-6">
+              <div className="min-w-0">
+                <p className="eyebrow mb-3 text-acid">
+                  {next.category}
+                  {next.year ? ` · ${next.year}` : ""}
+                </p>
+                <h2 className="font-display max-w-5xl break-words text-[clamp(2.6rem,8vw,8rem)] leading-[0.9] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-4">
+                  {next.title}
+                </h2>
+              </div>
+              <span className="grid size-16 shrink-0 place-items-center rounded-full bg-acid text-night transition-transform duration-500 group-hover:rotate-45 md:size-24">
+                <ArrowUpRight className="size-6 md:size-8" />
+              </span>
             </div>
-            <ArrowUpRight className="mb-2 size-7 shrink-0 text-cream/50 transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 md:size-9" />
           </Link>
         </section>
       ) : null}
-
-      <section className="container-editorial mt-16 flex flex-col gap-5 border-t border-cream/12 pb-16 pt-6 sm:flex-row sm:items-center sm:justify-between">
-        <p className="font-display text-2xl italic leading-tight text-cream/55">
-          Punya ruang untuk proyek berikutnya?
-        </p>
-        <Link href="/kontak" className="btn-cream">
-          Bicara dengan Bilqis
-          <ArrowUpRight className="size-3.5" />
-        </Link>
-      </section>
     </>
   );
 }

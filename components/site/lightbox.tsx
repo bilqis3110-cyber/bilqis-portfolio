@@ -110,10 +110,10 @@ export function Lightbox({ items, index, onClose, onChange }: LightboxProps) {
       role="dialog"
       aria-modal="true"
       aria-label={`Galeri: ${item.title}`}
-      className="fixed inset-0 z-[110] flex flex-col bg-ink text-paper-light"
+      className="fixed inset-0 z-[110] flex flex-col bg-night text-bone"
     >
-      <header className="flex items-center justify-between gap-4 border-b border-paper-light/20 px-5 py-3 md:px-8">
-        <p className="label text-paper-light/70">
+      <header className="flex items-center justify-between gap-4 border-b border-bone/15 px-5 py-3 md:px-8">
+        <p className="eyebrow text-bone/60">
           Plate {String(index + 1).padStart(2, "0")} /{" "}
           {String(items.length).padStart(2, "0")}
         </p>
@@ -121,7 +121,7 @@ export function Lightbox({ items, index, onClose, onChange }: LightboxProps) {
           ref={closeRef}
           type="button"
           onClick={onClose}
-          className="grid size-11 place-items-center border border-paper-light/30 transition-colors hover:bg-paper-light hover:text-ink"
+          className="grid size-12 place-items-center rounded-full border border-bone/25 transition-colors hover:border-acid hover:bg-acid hover:text-night"
           aria-label="Tutup galeri"
         >
           <CloseIcon className="size-5" />
@@ -143,19 +143,19 @@ export function Lightbox({ items, index, onClose, onChange }: LightboxProps) {
             fill
             priority
             sizes="(min-width: 1024px) 80vw, 95vw"
-            className="object-contain"
+            className="rounded-[1.2rem] object-contain"
           />
         </div>
       </div>
 
-      <footer className="flex flex-col gap-5 border-t border-paper-light/20 px-5 py-5 sm:flex-row sm:items-end sm:justify-between md:px-8">
+      <footer className="flex flex-col gap-5 border-t border-bone/15 px-5 py-5 sm:flex-row sm:items-end sm:justify-between md:px-8">
         <div className="max-w-xl">
-          <p className="label mb-2 text-caramel">{item.year ?? "Arsip"}</p>
-          <h3 className="font-display text-2xl leading-tight tracking-tight md:text-3xl">
+          <p className="eyebrow mb-2 text-acid">{item.year ?? "Arsip"}</p>
+          <h3 className="text-2xl font-bold leading-tight tracking-tight md:text-4xl">
             {item.title}
           </h3>
           {item.caption ? (
-            <p className="mt-2 font-body text-base leading-snug text-paper-light/70">
+            <p className="mt-2 text-base leading-snug text-bone/65">
               {item.caption}
             </p>
           ) : null}
@@ -165,18 +165,18 @@ export function Lightbox({ items, index, onClose, onChange }: LightboxProps) {
           <button
             type="button"
             onClick={previous}
-            className="grid size-11 place-items-center border border-paper-light/30 transition-colors hover:bg-paper-light hover:text-ink"
+            className="grid size-12 place-items-center rounded-full border border-bone/25 transition-colors hover:border-acid hover:bg-acid hover:text-night"
             aria-label="Plate sebelumnya"
           >
             <ChevronLeft className="size-5" />
           </button>
-          <span className="min-w-16 text-center font-mono text-[10px] tracking-[0.14em] text-paper-light/60">
+          <span className="min-w-16 text-center font-mono text-xs text-bone/60">
             {index + 1} / {items.length}
           </span>
           <button
             type="button"
             onClick={next}
-            className="grid size-11 place-items-center border border-paper-light/30 transition-colors hover:bg-paper-light hover:text-ink"
+            className="grid size-12 place-items-center rounded-full border border-bone/25 transition-colors hover:border-acid hover:bg-acid hover:text-night"
             aria-label="Plate berikutnya"
           >
             <ChevronRight className="size-5" />

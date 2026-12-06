@@ -1,14 +1,13 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import {
   ArrowUpRight,
   InstagramIcon,
   MailIcon,
   WhatsAppIcon,
 } from "@/components/ui/icons";
-import { AvailabilityBadge } from "@/components/site/availability-badge";
 import { ContactForm } from "@/components/site/contact-form";
 import { PageHeader } from "@/components/site/page-header";
+import { Reveal } from "@/components/site/reveal";
 import { getSiteContent } from "@/lib/data";
 import { instagramHref, whatsappHref } from "@/lib/links";
 
@@ -25,64 +24,69 @@ export default async function KontakPage() {
   const site = await getSiteContent();
   const wa = site.whatsapp ? whatsappHref(site.whatsapp) : null;
 
+  const channels = [
+    site.email
+      ? { href: `mailto:${site.email}`, label: site.email, icon: MailIcon, external: false }
+      : null,
+    site.instagram
+      ? { href: instagramHref(site.instagram), label: "Instagram", icon: InstagramIcon, external: true }
+      : null,
+    wa ? { href: wa, label: "WhatsApp", icon: WhatsAppIcon, external: true } : null,
+  ].filter(Boolean) as Array<{
+    href: string;
+    label: string;
+    icon: typeof MailIcon;
+    external: boolean;
+  }>;
+
   return (
-    <div className="pb-8">
+    <div className="pb-24 md:pb-32">
       <PageHeader
         index="04"
-        label="Contact"
-        page="Let's talk — 2026"
+        label="Kontak"
+        page="Ayo bicara — 2026"
         title={
           <>
-            Mari
-            <br />
-            <em className="text-rose">bercerita.</em>
+            Mari <span className="serif-i text-stage">bercerita.</span>
           </>
         }
         lead={site.availability}
         aside={
-          <div className="space-y-4 border-t border-cream/15 pt-4">
+          <dl className="grid grid-cols-2 gap-x-6 gap-y-5">
             <div>
-              <p className="label mb-1 text-[8px] text-cream/35">Balasan</p>
-              <p className="font-body text-xs text-cream/65">1–2 hari</p>
+              <dt className="eyebrow text-night/45">Balasan</dt>
+              <dd className="mt-1 font-semibold">1–2 hari</dd>
             </div>
             <div>
-              <p className="label mb-1 text-[8px] text-cream/35">Lokasi</p>
-              <p className="font-body text-xs text-cream/65">{site.location}</p>
+              <dt className="eyebrow text-night/45">Lokasi</dt>
+              <dd className="mt-1 font-semibold">{site.location}</dd>
             </div>
-            <div>
-              <p className="label mb-1 text-[8px] text-cream/35">Sekolah</p>
-              <p className="font-body text-xs text-cream/65">
+            <div className="col-span-2">
+              <dt className="eyebrow text-night/45">Sekolah</dt>
+              <dd className="mt-1 font-semibold">
                 {site.school} · {site.period}
-              </p>
+              </dd>
             </div>
-          </div>
+          </dl>
         }
       />
 
-      <section className="container-editorial mt-10 md:mt-14">
-        <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
-          <div className="min-w-0 lg:col-span-7">
-            <div className="rounded-[10px] bg-cream px-5 py-7 text-wine-deep md:px-8 md:py-9">
-              <div className="mb-7 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-wine/15 pb-3">
-                <p className="label label-wine text-[8px]">Formulir pesan</p>
-                <p className="font-mono text-[8px] uppercase tracking-[0.16em] text-wine/40">
-                  Aman &amp; langsung ke inbox
-                </p>
+      <section className="shell mt-14 md:mt-20">
+        <div className="grid gap-8 lg:grid-cols-12 lg:gap-8">
+          <Reveal className="min-w-0 lg:col-span-7">
+            <div className="notebook rounded-[1.2rem] py-6 pl-[4.4rem] pr-6 shadow-[0_40px_80px_-40px_rgba(15,27,61,0.6)] md:py-10 md:pl-20 md:pr-10">
+              <div className="mb-8 flex flex-wrap items-center justify-between gap-3">
+                <p className="font-display text-3xl">Tulis pesan <span className="hand text-flare">untuk menara kontrol</span></p>
+                <p className="chip bg-bone-2 text-night/70">Aman · langsung ke inbox</p>
               </div>
               <ContactForm serverStartedAt={Date.now()} />
             </div>
-          </div>
+          </Reveal>
 
-          <aside className="min-w-0 lg:col-span-4 lg:col-start-9">
-            <p className="font-script text-4xl leading-none text-rose">
-              Let&apos;s create something beautiful.
-            </p>
-
-            <div className="mt-8 border-t border-cream/20 pt-4">
-              <p className="label mb-4 text-[8px] text-cream/35">
-                Yang bisa saya bantu
-              </p>
-              <ul>
+          <Reveal stagger={0.08} as="aside" className="min-w-0 space-y-5 lg:col-span-5">
+            <div data-reveal className="rounded-[2rem] bg-night p-6 text-bone md:p-8">
+              <p className="eyebrow text-bone/50">Yang bisa saya bantu</p>
+              <ul className="mt-5">
                 {[
                   "Master of Ceremony & moderator",
                   "Monolog dan pembacaan puisi",
@@ -91,76 +95,54 @@ export default async function KontakPage() {
                 ].map((item, index) => (
                   <li
                     key={item}
-                    className="flex gap-3 border-b border-cream/12 py-3 font-body text-xs leading-snug text-cream/65"
+                    className="flex items-baseline gap-4 border-b border-bone/12 py-3 text-lg last:border-0"
                   >
-                    <span className="font-mono text-[8px] text-rose/70">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
+                    <span className="font-mono text-xs text-acid">0{index + 1}</span>
                     {item}
                   </li>
                 ))}
               </ul>
             </div>
 
-            <div className="mt-7 border border-cream/15 bg-wine/25 p-5">
-              <p className="label mb-3 text-[8px] text-cream/35">Kanal langsung</p>
-              <div className="space-y-3">
-                {site.email ? (
-                  <a
-                    href={`mailto:${site.email}`}
-                    className="link-sweep flex items-center gap-3 font-body text-xs text-cream/65"
-                  >
-                    <MailIcon className="size-3.5 text-rose" />
-                    {site.email}
-                  </a>
-                ) : null}
-                {site.instagram ? (
-                  <a
-                    href={instagramHref(site.instagram)}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="link-sweep flex items-center gap-3 font-body text-xs text-cream/65"
-                  >
-                    <InstagramIcon className="size-3.5 text-rose" />
-                    Instagram
-                  </a>
-                ) : null}
-                {wa ? (
-                  <a
-                    href={wa}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="link-sweep flex items-center gap-3 font-body text-xs text-cream/65"
-                  >
-                    <WhatsAppIcon className="size-3.5 text-rose" />
-                    WhatsApp
-                  </a>
-                ) : null}
-
-                {!site.email && !site.instagram && !wa ? (
-                  <p className="font-body text-xs italic leading-snug text-cream/45">
-                    Formulir adalah jalur tercepat. Kanal lain akan hadir di sini
-                    saat sudah siap.
-                  </p>
-                ) : null}
-              </div>
+            <div data-reveal className="rounded-[2rem] bg-acid p-6 md:p-8">
+              <p className="eyebrow text-night/60">Kanal langsung</p>
+              {channels.length > 0 ? (
+                <ul className="mt-4 space-y-2">
+                  {channels.map((channel) => {
+                    const Icon = channel.icon;
+                    return (
+                      <li key={channel.href}>
+                        <a
+                          href={channel.href}
+                          target={channel.external ? "_blank" : undefined}
+                          rel={channel.external ? "noreferrer" : undefined}
+                          className="group flex items-center justify-between gap-3 rounded-full bg-night/5 px-4 py-3 transition-colors hover:bg-night hover:text-bone"
+                        >
+                          <span className="flex items-center gap-3 font-semibold">
+                            <Icon className="size-4" />
+                            {channel.label}
+                          </span>
+                          <ArrowUpRight className="size-4 transition-transform duration-500 group-hover:rotate-45" />
+                        </a>
+                      </li>
+                    );
+                  })}
+                </ul>
+              ) : (
+                <p className="mt-3 text-lg leading-snug">
+                  Formulir adalah jalur tercepat. Kanal lain akan hadir di sini
+                  saat sudah siap.
+                </p>
+              )}
             </div>
 
-            <div className="mt-8 flex items-center gap-5">
-              <AvailabilityBadge size={104} className="text-cream/45" />
-              <p className="font-display text-xl italic leading-tight text-cream/60">
+            <div data-reveal className="rounded-[2rem] bg-stage p-6 text-bone md:p-8">
+              <p className="serif-i text-3xl leading-tight md:text-4xl">
                 “Setiap pesan dibaca, setiap undangan dipertimbangkan.”
               </p>
+              <p className="eyebrow mt-5 text-bone/60">— Bilqis</p>
             </div>
-
-            <Link
-              href="#konten"
-              className="label link-sweep mt-8 inline-flex items-center gap-2 text-[8px] text-cream/40"
-            >
-              Kembali ke atas
-              <ArrowUpRight className="size-3.5" />
-            </Link>
-          </aside>
+          </Reveal>
         </div>
       </section>
     </div>

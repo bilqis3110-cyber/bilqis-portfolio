@@ -1,6 +1,7 @@
 import { getSiteContent } from "@/lib/data";
 import { Cursor } from "@/components/site/cursor";
-import { ScrollProgress } from "@/components/site/scroll-progress";
+import { Preloader } from "@/components/site/preloader";
+import { Sky } from "@/components/site/sky";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteNav } from "@/components/site/site-nav";
 import { SmoothScroll } from "@/components/site/smooth-scroll";
@@ -43,14 +44,15 @@ export default async function SiteLayout({
       />
       <a
         href="#konten"
-        className="sr-only z-[120] bg-cream px-4 py-3 font-mono text-xs uppercase tracking-widest text-wine-deep focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+        className="sr-only z-[220] rounded-full bg-acid px-4 py-3 font-mono text-xs uppercase tracking-widest text-night focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
       >
         Lewati ke konten
       </a>
-      <div className="paper-grain" aria-hidden="true" />
+      <Preloader />
+      <Sky />
+      <div className="grain" aria-hidden="true" />
       <Cursor />
-      <ScrollProgress />
-      <div className="min-h-svh bg-wine-deep text-cream">
+      <div className="relative min-h-svh text-night">
         <SiteNav site={site} />
         <main id="konten">{children}</main>
         <SiteFooter site={site} />

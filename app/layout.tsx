@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { bodoni, manrope, pinyon } from "@/lib/fonts";
+import { gloock, martian, nanumPen, schibsted } from "@/lib/fonts";
 import "./globals.css";
 
 const siteUrl =
@@ -45,8 +45,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#1a0508",
-  colorScheme: "light dark",
+  themeColor: "#9fc0f2",
+  colorScheme: "light",
 };
 
 export default function RootLayout({
@@ -55,8 +55,17 @@ export default function RootLayout({
   return (
     <html
       lang="id"
-      className={`${bodoni.variable} ${manrope.variable} ${pinyon.variable}`}
+      className={`${gloock.variable} ${schibsted.variable} ${martian.variable} ${nanumPen.variable}`}
+      suppressHydrationWarning
     >
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "(function(){var d=document.documentElement;d.classList.add('js');try{if(sessionStorage.getItem('bq-seen')||matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('seen')}catch(e){}})();",
+          }}
+        />
+      </head>
       <body className="antialiased">{children}</body>
     </html>
   );

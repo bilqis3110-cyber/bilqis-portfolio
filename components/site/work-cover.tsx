@@ -8,119 +8,118 @@ type WorkCoverProps = {
   priority?: boolean;
   className?: string;
   detail?: boolean;
+  sizes?: string;
 };
 
+/** One sky per time of day. Every generated cover is a little travel poster. */
+const skies = [
+  { name: "Fajar", sky: "linear-gradient(180deg,#ffb7a1 0%,#ffd9b8 45%,#fff1dc 100%)", sun: "#ff7a59", ink: "text-night", cloud: "#ffffff" },
+  { name: "Siang", sky: "linear-gradient(180deg,#2f6bff 0%,#6fa1ff 55%,#c7dcff 100%)", sun: "#ffe27a", ink: "text-bone", cloud: "#ffffff" },
+  { name: "Senja", sky: "linear-gradient(180deg,#5b3b8c 0%,#ff6b4a 55%,#ffc94a 100%)", sun: "#fff1b8", ink: "text-bone", cloud: "#ffd2c2" },
+  { name: "Malam", sky: "linear-gradient(180deg,#070f2b 0%,#1a2a57 60%,#2f4a8f 100%)", sun: "#fffdf7", ink: "text-bone", cloud: "#8aa2d8" },
+];
+
+/**
+ * A work's cover: the uploaded image when there is one, otherwise a
+ * generated travel poster (sky, sun, clouds and a plane) with the number
+ * and title.
+ */
 export function WorkCover({
   work,
   index,
   priority,
   className,
   detail = false,
+  sizes,
 }: WorkCoverProps) {
   const number = String(index + 1).padStart(2, "0");
+  const theme = skies[index % skies.length];
+
+  if (work.cover_url) {
+    return (
+      <div className={cn("relative h-full w-full overflow-hidden bg-night", className)}>
+        <Image
+          src={work.cover_url}
+          alt={work.title}
+          fill
+          priority={priority}
+          sizes={sizes ?? (detail ? "100vw" : "(min-width: 1024px) 30vw, 90vw")}
+          className="object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.05]"
+        />
+      </div>
+    );
+  }
+
+  const night = index % skies.length === 3;
+  const sunX = [72, 28, 50, 76][index % 4];
 
   return (
     <div
-      className={cn(
-        "relative h-full w-full overflow-hidden bg-wine-deep",
-        className,
-      )}
+      className={cn("relative h-full w-full overflow-hidden", theme.ink, className)}
+      style={{ background: theme.sky }}
     >
-      {work.cover_url ? (
-        <>
-          <Image
-            src={work.cover_url}
-            alt={work.title}
-            fill
-            priority={priority}
-            sizes={detail ? "100vw" : "(min-width: 1024px) 30vw, 100vw"}
-            className="object-cover transition-transform duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
+      <svg
+        viewBox="0 0 400 500"
+        preserveAspectRatio="xMidYMid slice"
+        className="absolute inset-0 h-full w-full"
+        aria-hidden="true"
+      >
+        {night
+          ? Array.from({ length: 26 }, (_, star) => (
+              <circle
+                key={star}
+                cx={(star * 137) % 400}
+                cy={(star * 71) % 300}
+                r={star % 5 === 0 ? 1.8 : 1}
+                fill="#fffdf7"
+                opacity={0.5 + (star % 3) * 0.2}
+              />
+            ))
+          : null}
+        <g className="transition-transform duration-[1400ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-4">
+          <circle cx={sunX * 4} cy="150" r="62" fill={theme.sun} opacity="0.95" />
+          <circle cx={sunX * 4} cy="150" r="92" fill={theme.sun} opacity="0.18" />
+        </g>
+        <g fill={theme.cloud} className="transition-transform duration-[1600ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-6">
+          <ellipse cx="90" cy="250" rx="80" ry="22" opacity="0.85" />
+          <ellipse cx="130" cy="236" rx="48" ry="26" opacity="0.85" />
+          <ellipse cx="320" cy="300" rx="90" ry="20" opacity="0.7" />
+        </g>
+        <g fill={theme.cloud}>
+          <ellipse cx="60" cy="470" rx="140" ry="56" />
+          <ellipse cx="220" cy="490" rx="150" ry="60" />
+          <ellipse cx="380" cy="470" rx="130" ry="58" />
+          <ellipse cx="150" cy="440" rx="70" ry="44" />
+          <ellipse cx="300" cy="446" rx="66" ry="40" />
+        </g>
+        <g className="transition-transform duration-[1400ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-10 group-hover:-translate-y-6">
+          <path
+            d="M250 210 l34 -8 l-14 -18 l8 -2 l22 16 l18 -4 c6 -1 10 3 6 6 l-18 6 l-6 26 l-8 2 l-2 -20 l-34 10 z"
+            fill={night ? "#fffdf7" : "#0f1b3d"}
+            opacity="0.9"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-wine-deep via-wine-deep/10 to-transparent" />
-          <div className="absolute inset-0 bg-gradient-to-r from-wine-deep/40 to-transparent" />
-          <div className="absolute inset-x-4 top-4 flex items-start justify-between gap-3">
-            <span className="border border-cream/25 bg-wine-deep/40 px-2 py-1 font-mono text-[7px] uppercase tracking-[0.18em] text-cream/80 backdrop-blur-sm">
-              {work.category}
-            </span>
-            <span className="font-mono text-[7px] uppercase tracking-[0.18em] text-cream/60">
-              {work.year ?? "Arsip"}
-            </span>
-          </div>
-          {!detail ? (
-            <div className="absolute inset-x-4 bottom-4">
-              <p className="font-mono text-[7px] uppercase tracking-[0.18em] text-cream/50">
-                Plate {number}
-              </p>
-              <p className="mt-2 font-display text-2xl leading-[0.95] tracking-tight text-cream md:text-3xl">
-                {work.title}
-              </p>
-            </div>
-          ) : null}
-        </>
-      ) : (
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_74%_18%,#5a0f1b_0%,#3b0a12_42%,#1a0508_82%)]">
-          <span
-            aria-hidden="true"
-            className="absolute -right-3 top-1/2 -translate-y-1/2 select-none font-display text-[clamp(12rem,26vw,24rem)] leading-none tracking-[-0.09em] text-transparent [-webkit-text-stroke:1px_rgba(243,231,211,0.18)]"
-          >
-            {number}
+          <path d="M120 236 Q 190 214 252 214" stroke={night ? "#fffdf7" : "#ffffff"} strokeWidth="2" strokeDasharray="5 6" fill="none" opacity="0.8" />
+        </g>
+      </svg>
+
+      <span
+        aria-hidden="true"
+        className={cn(
+          "display-xxl absolute -bottom-[0.1em] -left-[0.03em] select-none leading-none text-night/80 mix-blend-multiply",
+          detail ? "text-[clamp(10rem,30vw,28rem)]" : "text-[clamp(7rem,13vw,13rem)]",
+        )}
+      >
+        {number}
+      </span>
+
+      <div className="relative p-5 md:p-6">
+        <div className="flex items-start justify-between gap-3 font-mono text-[10px] uppercase tracking-[0.08em] opacity-80">
+          <span>{work.category}</span>
+          <span>
+            {theme.name} · {work.year ?? "Arsip"}
           </span>
-
-          <svg
-            viewBox="0 0 400 500"
-            className="absolute inset-0 h-full w-full text-rose/25"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="0.8"
-            aria-hidden="true"
-          >
-            <circle cx="310" cy="120" r="130" strokeDasharray="1 8" />
-            <circle cx="310" cy="120" r="90" />
-            <path d="M20 420C90 350 160 390 220 330s110-90 170-50" />
-            <path d="M20 438C90 368 160 408 220 348s110-90 170-50" />
-          </svg>
-
-          <div className="relative flex h-full flex-col justify-between p-4 md:p-6">
-            <div className="flex items-start justify-between gap-3">
-              <span className="font-mono text-[7px] uppercase tracking-[0.18em] text-cream/45">
-                {work.category}
-              </span>
-              <span className="font-mono text-[7px] uppercase tracking-[0.18em] text-cream/45">
-                {work.year ?? "—"}
-              </span>
-            </div>
-
-            <div>
-              <p className="mb-2 font-mono text-[7px] uppercase tracking-[0.18em] text-rose/75">
-                Plate {number}
-              </p>
-              <p
-                className={cn(
-                  "font-display leading-[0.93] tracking-[-0.035em] text-cream",
-                  detail
-                    ? "text-[clamp(2.2rem,5vw,5rem)]"
-                    : work.title.length > 38
-                      ? "text-[clamp(1rem,1.4vw,1.2rem)] [hyphens:auto] break-words"
-                      : work.title.length > 26
-                        ? "text-[clamp(1.1rem,1.7vw,1.45rem)] [hyphens:auto] break-words"
-                        : "text-[clamp(1.6rem,2.8vw,2.8rem)] [hyphens:auto] break-words",
-                )}
-              >
-                {work.title}
-              </p>
-            </div>
-
-            <div className="flex items-center justify-between border-t border-cream/15 pt-2">
-              <span className="font-mono text-[7px] uppercase tracking-[0.16em] text-cream/35">
-                Bilqis — Portfolio
-              </span>
-              <span className="font-mono text-[7px] uppercase tracking-[0.16em] text-cream/35">
-                {work.featured ? "Pilihan" : "Arsip"}
-              </span>
-            </div>
-          </div>
         </div>
-      )}
+      </div>
     </div>
   );
 }

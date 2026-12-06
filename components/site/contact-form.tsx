@@ -12,7 +12,7 @@ function FieldError({ id, message }: { id: string; message?: string }) {
   return (
     <span
       id={id}
-      className="mt-1.5 block font-mono text-[9px] uppercase tracking-[0.1em] text-oxblood"
+      className="mt-1.5 block font-mono text-[11px] uppercase tracking-[0.06em] text-[#d6331f]"
     >
       {message}
     </span>
@@ -58,18 +58,18 @@ export function ContactForm({ serverStartedAt }: { serverStartedAt: number }) {
 
   if (state.status === "success") {
     return (
-      <div className="border border-ink/30 bg-paper-light p-8 md:p-10">
-        <span className="grid size-12 place-items-center rounded-full bg-ink text-paper-light">
+      <div className="rounded-[1.6rem] bg-acid p-8 md:p-10">
+        <span className="grid size-14 place-items-center rounded-full bg-night text-acid">
           <CheckIcon className="size-6" />
         </span>
-        <p className="label mt-6 mb-3 text-oxblood">Terkirim</p>
-        <p className="max-w-md font-display text-3xl leading-tight tracking-tight md:text-4xl">
+        <p className="eyebrow mb-3 mt-6 text-night/60">Terkirim</p>
+        <p className="max-w-md text-3xl font-bold leading-tight tracking-tight md:text-4xl">
           {state.message}
         </p>
         <button
           type="button"
           onClick={() => window.location.reload()}
-          className="btn-outline mt-8"
+          className="btn btn-night mt-8"
         >
           Kirim pesan lain
         </button>
@@ -84,7 +84,7 @@ export function ContactForm({ serverStartedAt }: { serverStartedAt: number }) {
           ref={alertRef}
           role="alert"
           tabIndex={-1}
-          className="border border-oxblood/40 bg-oxblood/5 px-4 py-3 font-body text-sm text-oxblood outline-none"
+          className="rounded-2xl border border-[#d6331f]/40 bg-[#d6331f]/5 px-4 py-3 text-sm text-[#b0281a] outline-none"
         >
           {state.message}
         </p>
@@ -92,7 +92,7 @@ export function ContactForm({ serverStartedAt }: { serverStartedAt: number }) {
 
       <div className="grid gap-8 sm:grid-cols-2">
         <div>
-          <label htmlFor="contact-name" className="label label-wine">
+          <label htmlFor="contact-name" className="eyebrow text-night/55">
             Nama
           </label>
           <input
@@ -114,7 +114,7 @@ export function ContactForm({ serverStartedAt }: { serverStartedAt: number }) {
         </div>
 
         <div>
-          <label htmlFor="contact-email" className="label label-wine">
+          <label htmlFor="contact-email" className="eyebrow text-night/55">
             Email
           </label>
           <input
@@ -138,7 +138,7 @@ export function ContactForm({ serverStartedAt }: { serverStartedAt: number }) {
       </div>
 
       <div>
-        <label htmlFor="contact-subject" className="label label-wine">
+        <label htmlFor="contact-subject" className="eyebrow text-night/55">
           Subjek <span className="normal-case tracking-normal">(opsional)</span>
         </label>
         <input
@@ -159,7 +159,7 @@ export function ContactForm({ serverStartedAt }: { serverStartedAt: number }) {
       </div>
 
       <div>
-        <label htmlFor="contact-message" className="label label-wine">
+        <label htmlFor="contact-message" className="eyebrow text-night/55">
           Pesan
         </label>
         <textarea
@@ -193,11 +193,11 @@ export function ContactForm({ serverStartedAt }: { serverStartedAt: number }) {
       </div>
       <input type="hidden" name="startedAt" value={startedAt} />
 
-      <div className="flex flex-col gap-4 border-t border-ink/20 pt-5 sm:flex-row sm:items-center sm:justify-between">
-        <p className="max-w-xs font-body text-sm italic leading-snug text-cocoa">
+      <div className="flex flex-col gap-4 border-t border-night/15 pt-6 sm:flex-row sm:items-center sm:justify-between">
+        <p className="max-w-xs text-sm leading-snug text-night/55">
           Data hanya dipakai untuk membalas pesan. Tidak ada daftar email.
         </p>
-        <button type="submit" disabled={pending} className="btn-stamp disabled:opacity-50">
+        <button type="submit" disabled={pending} className="btn btn-night disabled:opacity-50" data-cursor="Kirim">
           {pending ? "Mengirim…" : "Kirim pesan"}
           <CheckIcon className="size-4" />
         </button>

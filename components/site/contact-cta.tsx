@@ -2,175 +2,213 @@
 
 import { useLayoutEffect, useRef } from "react";
 import Link from "next/link";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowUpRight, MailIcon, InstagramIcon, WhatsAppIcon } from "@/components/ui/icons";
-import { AvailabilityBadge } from "@/components/site/availability-badge";
+import { ArrowUpRight } from "@/components/ui/icons";
 import { Magnetic } from "@/components/site/magnetic";
-import { PortraitArt } from "@/components/site/portrait-art";
-import { Tilt } from "@/components/site/tilt";
 import { instagramHref, whatsappHref } from "@/lib/links";
+import { gsap, reducedMotion, registerGsap } from "@/lib/motion";
 import type { SiteContent } from "@/lib/types";
 
+/**
+ * The invitation, under the night sky. The heading glides in line by
+ * line, and a lit runway rushes towards the reader as the page comes in
+ * to land.
+ */
 export function ContactCta({ site }: { site: SiteContent }) {
+  const rootRef = useRef<HTMLElement>(null);
   const wa = site.whatsapp ? whatsappHref(site.whatsapp) : null;
-  const cardRef = useRef<HTMLDivElement>(null);
 
   useLayoutEffect(() => {
-    const card = cardRef.current;
-    if (!card) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    gsap.registerPlugin(ScrollTrigger);
+    const root = rootRef.current;
+    if (!root || reducedMotion()) return;
+    registerGsap();
 
     const context = gsap.context(() => {
-      gsap.fromTo(
-        card,
-        {
-          y: 70,
-          rotateX: 9,
-          scale: 0.97,
-          autoAlpha: 0.3,
-          transformPerspective: 1400,
-        },
-        {
-          y: 0,
-          rotateX: 0,
-          scale: 1,
-          autoAlpha: 1,
-          duration: 1.1,
-          ease: "power3.out",
-          scrollTrigger: { trigger: card, start: "top 82%", once: true },
-        },
-      );
+      gsap.utils.toArray<HTMLElement>("[data-cta-line]").forEach((line, index) => {
+        gsap.fromTo(
+          line,
+          { xPercent: index % 2 === 0 ? -14 : 14, autoAlpha: 0.2 },
+          {
+            xPercent: 0,
+            autoAlpha: 1,
+            ease: "none",
+            scrollTrigger: { trigger: root, start: "top bottom", end: "top 15%", scrub: true },
+          },
+        );
+      });
 
       gsap.fromTo(
-        card.querySelectorAll("[data-contact-reveal]"),
-        { y: 24, autoAlpha: 0 },
+        "[data-runway]",
+        { scaleY: 0.35, scaleX: 0.7, autoAlpha: 0.3 },
         {
-          y: 0,
+          scaleY: 1,
+          scaleX: 1,
           autoAlpha: 1,
-          duration: 0.8,
-          stagger: 0.08,
-          ease: "power3.out",
-          scrollTrigger: { trigger: card, start: "top 78%", once: true },
+          ease: "none",
+          scrollTrigger: { trigger: root, start: "top 60%", end: "bottom bottom", scrub: true },
         },
       );
-    }, card);
+    }, root);
 
     return () => context.revert();
   }, []);
 
   return (
-    <section className="container-editorial pb-20 md:pb-28" aria-labelledby="contact-cta">
-      <div ref={cardRef}>
-        <Tilt
-          max={4}
-          scale={1.004}
-          className="relative overflow-hidden rounded-[12px] border border-cream/18 bg-[radial-gradient(circle_at_18%_0%,#5a0f1b_0%,#3b0a12_45%,#1a0508_100%)] px-6 py-9 md:px-10 md:py-12"
+    <section
+      ref={rootRef}
+      data-cta
+      className="relative isolate overflow-hidden pb-[34vh] pt-32 text-bone md:pt-44"
+      aria-labelledby="contact-cta"
+    >
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(7,15,43,0)_0%,rgba(7,15,43,0.78)_24%,rgba(7,15,43,0.9)_100%)]"
+      />
+
+      <div className="shell">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <p className="eyebrow text-bone/60">(06) — Undangan</p>
+          <p className="chip border border-bone/25 text-bone">
+            <span className="size-2 animate-[blink_1.4s_steps(2)_infinite] rounded-full bg-acid" />
+            {site.availability}
+          </p>
+        </div>
+
+        <p className="hand mt-12 text-3xl text-acid md:mt-16 md:text-4xl">
+          menara kontrol, ini BK-26…
+        </p>
+        <h2
+          id="contact-cta"
+          className="font-display text-[clamp(3.4rem,11vw,12rem)] leading-[0.86] tracking-[-0.02em]"
         >
-          <div className="pointer-events-none absolute -right-24 -top-24 size-96 rounded-full border border-rose/10" />
-          <div className="pointer-events-none absolute -bottom-32 right-1/4 size-80 rounded-full bg-rose/10 blur-[90px]" />
+          <span data-cta-line className="block">
+            Siap mendarat
+          </span>
+          <span data-cta-line className="block md:pl-[12vw]">
+            di acaramu<span className="text-acid">?</span>
+          </span>
+        </h2>
 
-          <div className="relative grid gap-10 sm:grid-cols-2 lg:grid-cols-12 lg:items-center">
-            <div className="sm:col-span-2 lg:col-span-5" data-contact-reveal>
-              <p className="label mb-4 text-[8px] text-cream/40">04 — Contact</p>
-              <h2
-                id="contact-cta"
-                className="font-display text-[clamp(2.4rem,4.5vw,4.4rem)] leading-[0.88] tracking-[-0.04em] text-cream"
-              >
-                Let&apos;s create
-                <br />
-                something
-              </h2>
-              <p className="contact-script mt-2 font-script text-[clamp(2.8rem,5vw,4.8rem)] leading-none text-rose">
-                Beautiful
-              </p>
-              <p className="mt-5 max-w-sm font-body text-sm leading-relaxed text-cream/50">
-                {site.availability}
-              </p>
-            </div>
-
-            <div
-              className="lg:col-span-3 lg:border-l lg:border-cream/12 lg:pl-6"
-              data-contact-reveal
-            >
-              <p className="label mb-2 text-[8px] text-cream/35">Currently</p>
-              <p className="font-display text-2xl leading-tight text-cream">
-                Available for
-                <br />
-                new projects
-              </p>
-              <p className="mt-2 font-body text-[11px] leading-relaxed text-cream/45">
-                Undangan MC, kolaborasi pertunjukan, kepanitiaan, dan percakapan
-                baru.
-              </p>
-              <Magnetic strength={0.18} className="mt-5">
-                <Link href="/kontak" className="btn-cream" data-cursor="Kirim pesan">
-                  Mari bicara
-                  <ArrowUpRight className="size-3.5" />
-                </Link>
-              </Magnetic>
-            </div>
-
-            <div
-              className="md:flex md:items-end md:justify-end md:gap-5 lg:col-span-4"
-              data-contact-reveal
-            >
-              <div className="hidden h-52 w-40 shrink-0 overflow-hidden border border-cream/15 sm:block">
-                <PortraitArt
-                  src={site.portrait_url}
-                  className="h-full w-full"
-                  caption="Portrait — 02"
-                />
-              </div>
-              <div className="min-w-0 space-y-3">
-                {site.email ? (
-                  <a
-                    href={`mailto:${site.email}`}
-                    className="link-sweep flex items-center gap-2 font-body text-xs text-cream/65"
-                  >
-                    <MailIcon className="size-3.5 text-rose" />
-                    {site.email}
-                  </a>
-                ) : (
-                  <p className="flex items-center gap-2 font-body text-xs text-cream/50">
-                    <MailIcon className="size-3.5 text-rose" />
-                    Formulir pesan
-                  </p>
-                )}
-                {site.instagram ? (
-                  <a
-                    href={instagramHref(site.instagram)}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="link-sweep flex items-center gap-2 font-body text-xs text-cream/65"
-                  >
-                    <InstagramIcon className="size-3.5 text-rose" />
-                    Instagram
-                  </a>
-                ) : null}
-                {wa ? (
-                  <a
-                    href={wa}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="link-sweep flex items-center gap-2 font-body text-xs text-cream/65"
-                  >
-                    <WhatsAppIcon className="size-3.5 text-rose" />
-                    WhatsApp
-                  </a>
-                ) : null}
-                <p className="font-mono text-[8px] uppercase tracking-[0.16em] text-cream/35">
-                  {site.location} · {site.school}
-                </p>
-                <AvailabilityBadge size={96} className="mt-4 text-cream/45" />
-              </div>
+        <div className="mt-14 grid gap-10 md:mt-20 md:grid-cols-12 md:items-end">
+          <div className="md:col-span-6">
+            <p className="lede max-w-md text-bone/75">
+              Undangan MC, kolaborasi pertunjukan, kepanitiaan, atau sekadar
+              ingin berkenalan — setiap pesan dibaca.
+            </p>
+            <div className="mt-6 flex flex-wrap gap-2">
+              {site.email ? (
+                <a href={`mailto:${site.email}`} className="chip border border-bone/25 transition-colors hover:bg-bone hover:text-night">
+                  {site.email}
+                </a>
+              ) : null}
+              {site.instagram ? (
+                <a
+                  href={instagramHref(site.instagram)}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="chip border border-bone/25 transition-colors hover:bg-bone hover:text-night"
+                >
+                  Instagram ↗
+                </a>
+              ) : null}
+              {wa ? (
+                <a
+                  href={wa}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="chip border border-bone/25 transition-colors hover:bg-bone hover:text-night"
+                >
+                  WhatsApp ↗
+                </a>
+              ) : null}
+              <span className="chip text-bone/55">{site.location}</span>
             </div>
           </div>
-        </Tilt>
+
+          <div className="flex md:col-span-6 md:justify-end">
+            <Magnetic strength={0.4}>
+              <Link
+                href="/kontak"
+                className="group relative grid size-44 place-items-center rounded-full bg-acid text-night shadow-[0_0_80px_-10px_rgba(255,201,74,0.6)] transition-transform duration-500 hover:scale-105 md:size-56"
+                data-cursor="Halo!"
+              >
+                <svg viewBox="0 0 200 200" className="spin-slow absolute inset-2 h-[calc(100%-1rem)] w-[calc(100%-1rem)]" aria-hidden="true">
+                  <defs>
+                    <path id="cta-circle" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0" />
+                  </defs>
+                  <text fill="currentColor" fontSize="12" letterSpacing="3" style={{ fontFamily: "var(--font-martian)" }}>
+                    <textPath href="#cta-circle">
+                      MINTA IZIN MENDARAT • KIRIM PESAN •
+                    </textPath>
+                  </text>
+                </svg>
+                <span className="grid size-16 place-items-center rounded-full bg-night text-acid transition-transform duration-500 group-hover:rotate-45 md:size-20">
+                  <ArrowUpRight className="size-6" />
+                </span>
+                <span className="sr-only">Kirim pesan</span>
+              </Link>
+            </Magnetic>
+          </div>
+        </div>
+      </div>
+
+      {/* Runway */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[42vh]"
+      >
+        <Runway />
       </div>
     </section>
   );
 }
 
+const LIGHTS = 14;
+
+/** A runway drawn in perspective, with chasing approach lights. */
+function Runway() {
+  const lights = Array.from({ length: LIGHTS }, (_, index) => {
+    const t = (index + 1) / LIGHTS;
+    const depth = t * t; // closer lights spread further apart
+    return {
+      y: 8 + depth * 392,
+      half: 38 + depth * 382,
+      r: 1.6 + depth * 5,
+      delay: (1 - t) * 1.2,
+    };
+  });
+
+  return (
+    <svg
+      data-runway
+      viewBox="0 0 1200 400"
+      preserveAspectRatio="xMidYMax slice"
+      className="h-full w-full origin-bottom"
+    >
+      <defs>
+        <linearGradient id="runway-fill" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#0b1226" stopOpacity="0" />
+          <stop offset="1" stopColor="#0b1226" stopOpacity="0.85" />
+        </linearGradient>
+        <radialGradient id="runway-glow" cx="0.5" cy="1" r="0.7">
+          <stop offset="0" stopColor="#ffc94a" stopOpacity="0.28" />
+          <stop offset="1" stopColor="#ffc94a" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+      <rect width="1200" height="400" fill="url(#runway-glow)" />
+      <path d="M570 0 L630 0 L1020 400 L180 400 Z" fill="url(#runway-fill)" />
+      <path className="runway-dash" d="M600 6 L600 400" stroke="#fffdf7" strokeOpacity="0.85" strokeWidth="5" strokeDasharray="26 22" />
+      {[0, 1, 2, 3].map((bar) => (
+        <rect key={bar} x={430 + bar * 46} y="360" width="26" height="34" fill="#fffdf7" opacity="0.5" />
+      ))}
+      {[0, 1, 2, 3].map((bar) => (
+        <rect key={`r${bar}`} x={622 + bar * 46} y="360" width="26" height="34" fill="#fffdf7" opacity="0.5" />
+      ))}
+      {lights.map((light, index) => (
+        <g key={index} className="runway-light" style={{ animationDelay: `${light.delay}s` }}>
+          <circle cx={600 - light.half} cy={light.y} r={light.r} fill="#ffe28a" />
+          <circle cx={600 + light.half} cy={light.y} r={light.r} fill="#ffe28a" />
+        </g>
+      ))}
+    </svg>
+  );
+}

@@ -21,51 +21,48 @@ export default async function GaleriPage() {
     <>
       <PageHeader
         index="03"
-        label="Gallery"
-        page="Visual archive — 2026"
+        label="Galeri"
+        page="Arsip visual — 2026"
         title={
           <>
-            Potongan
-            <br />
-            <em className="text-rose">dari perjalanan.</em>
+            Potongan <span className="serif-i text-stage">dari perjalanan.</span>
           </>
         }
         lead="Sebuah arsip visual tentang panggung, alam, kepemimpinan, dan ruang belajar — disusun seperti halaman majalah."
         aside={
           <div className="flex items-end gap-3 md:justify-end">
-            <p className="font-display text-7xl leading-none tracking-[-0.05em] text-cream">
+            <p className="display-xxl text-8xl leading-[0.8]">
               {String(items.length).padStart(2, "0")}
             </p>
-            <p className="mb-2 max-w-[7rem] font-mono text-[8px] uppercase leading-relaxed tracking-[0.18em] text-cream/40">
-              Plate dalam arsip
+            <p className="eyebrow mb-1 max-w-[8rem] text-night/50">
+              Foto dalam arsip
             </p>
           </div>
         }
       />
 
-      <section className="container-editorial mt-10 md:mt-14">
+      <section className="shell mt-14 md:mt-20">
         {items.length > 0 ? (
           <GalleryGrid items={items} />
         ) : (
-          <div className="border border-cream/15 p-8">
-            <p className="label mb-3 text-[8px] text-cream/40">Arsip — sedang dikurasi</p>
-            <p className="max-w-xl font-display text-3xl leading-tight text-cream/70">
+          <div className="rounded-[1.6rem] bg-bone-2 p-8">
+            <p className="eyebrow mb-3 text-night/50">Arsip — sedang dikurasi</p>
+            <p className="max-w-xl text-3xl font-semibold leading-tight">
               Foto-foto akan hadir di sini. Untuk sementara, biarkan halaman ini
               bernapas.
             </p>
-            <Link href="/kontak" className="btn-outline-cream mt-6">
+            <Link href="/kontak" className="btn btn-night mt-6">
               Hubungi Bilqis
             </Link>
           </div>
         )}
       </section>
 
-      <div className="container-editorial mt-16 flex flex-col gap-5 border-t border-cream/12 pb-16 pt-6 sm:flex-row sm:items-center sm:justify-between">
-        <p className="max-w-md font-body text-sm italic leading-snug text-cream/45">
-          Arsip ini akan terus bertambah seiring perjalanan. Untuk sementara,
-          biarkan enam plate ini berbicara.
+      <div className="shell mt-16 flex flex-col gap-5 border-t border-night/15 py-8 sm:flex-row sm:items-center sm:justify-between">
+        <p className="serif-i max-w-md text-2xl leading-snug text-night/70">
+          Arsip ini akan terus bertambah seiring perjalanan.
         </p>
-        <Link href="/kontak" className="label link-sweep inline-flex items-center gap-2 text-[8px] text-cream/55">
+        <Link href="/kontak" className="btn btn-line">
           Ajak kolaborasi
           <ArrowUpRight className="size-3.5" />
         </Link>
