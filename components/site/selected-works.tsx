@@ -1,84 +1,21 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef } from "react";
+import { useEffect, useRef } from "react";
 import Link from "next/link";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowUpRight, ChevronLeft, ChevronRight } from "@/components/ui/icons";
 import { Tilt } from "@/components/site/tilt";
 import { WorkCover } from "@/components/site/work-cover";
 import type { Work } from "@/lib/types";
 
 export function SelectedWorks({ works }: { works: Work[] }) {
-  const pinRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const railRef = useRef<HTMLDivElement>(null);
-
-  useLayoutEffect(() => {
-    if (works.length < 2) return;
-
-    gsap.registerPlugin(ScrollTrigger);
-
-    const media = gsap.matchMedia();
-
-    media.add(
-      "(min-width: 1280px) and (prefers-reduced-motion: no-preference)",
-      () => {
-        const pin = pinRef.current;
-        const track = trackRef.current;
-        if (!pin || !track) return;
-
-        const distance = () =>
-          Math.max(0, track.scrollWidth - pin.clientWidth + 24);
-
-        const tween = gsap.to(track, {
-          x: () => -distance(),
-          ease: "none",
-          scrollTrigger: {
-            trigger: pin,
-            start: "top top",
-            end: () => `+=${distance() + 240}`,
-            pin: true,
-            scrub: 1,
-            anticipatePin: 1,
-            invalidateOnRefresh: true,
-          },
-        });
-
-        const rotate = gsap.fromTo(
-          track,
-          { rotateY: -3, transformPerspective: 1600 },
-          {
-            rotateY: 3,
-            ease: "none",
-            scrollTrigger: {
-              trigger: pin,
-              start: "top top",
-              end: () => `+=${distance() + 240}`,
-              scrub: 1,
-            },
-          },
-        );
-
-        return () => {
-          tween.scrollTrigger?.kill();
-          tween.kill();
-          rotate.scrollTrigger?.kill();
-          rotate.kill();
-          gsap.set(track, { clearProps: "transform" });
-        };
-      },
-    );
-
-    return () => media.revert();
-  }, [works.length]);
 
   useEffect(() => {
     const rail = railRef.current;
     if (!rail) return;
     if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
 
-    const isPinned = () => window.matchMedia("(min-width: 1280px)").matches;
     let dragging = false;
     let moved = false;
     let startX = 0;
@@ -94,7 +31,7 @@ export function SelectedWorks({ works }: { works: Work[] }) {
       moved = false;
       startX = event.clientX;
       startY = event.clientY;
-      startScroll = isPinned() ? window.scrollY : rail.scrollLeft;
+      startScroll = rail.scrollLeft;
       pointerId = event.pointerId;
       rail.style.cursor = "grabbing";
       document.body.style.userSelect = "none";
@@ -108,11 +45,7 @@ export function SelectedWorks({ works }: { works: Work[] }) {
       if (!moved) return;
       if (event.cancelable) event.preventDefault();
 
-      if (isPinned()) {
-        window.scrollTo({ top: startScroll - dx, behavior: "auto" });
-      } else {
-        rail.scrollLeft = startScroll - dx;
-      }
+      rail.scrollLeft = startScroll - dx;
     };
 
     const finish = (event: PointerEvent) => {
@@ -160,17 +93,12 @@ export function SelectedWorks({ works }: { works: Work[] }) {
       ? Math.round(firstCard.getBoundingClientRect().width + 16)
       : Math.round(rail.clientWidth * 0.8);
 
-    if (window.matchMedia("(min-width: 1280px)").matches) {
-      window.scrollBy({ top: direction * step, behavior: "smooth" });
-    } else {
-      rail.scrollBy({ left: direction * step, behavior: "smooth" });
-    }
+    rail.scrollBy({ left: direction * step, behavior: "auto" });
   };
 
   return (
     <section
-      ref={pinRef}
-      className="relative overflow-hidden py-20 md:py-28 xl:flex xl:min-h-[85vh] xl:items-center"
+      className="relative overflow-hidden py-20 md:py-28"
       aria-labelledby="selected-work"
     >
       <div className="container-editorial w-full">
@@ -223,11 +151,11 @@ export function SelectedWorks({ works }: { works: Work[] }) {
             {works.length > 0 ? (
               <div
                 ref={railRef}
-                className="works-track-wrap no-scrollbar cursor-grab select-none snap-x snap-mandatory overflow-x-auto overscroll-x-contain pb-3 xl:overflow-hidden"
+                className="works-track-wrap no-scrollbar cursor-grab select-none snap-x snap-mandatory overflow-x-auto overscroll-x-contain pb-3"
               >
                 <div
                   ref={trackRef}
-                  className="flex w-max gap-4 pr-[8vw] xl:will-change-transform"
+                  className="flex w-max gap-4 pr-[8vw]"
                 >
                   {works.map((work, index) => (
                     <div

@@ -67,9 +67,9 @@ Distribution ~65% wine/deep, 25% cream, 10% rose. Hairlines use cream at
 - A cream "What I Do" card overlaps the hero bottom with four services and
   original dark line-art tiles.
 - Selected Work: dark cards, outlined plate numbers, cream titles; the
-  archive uses the same language. At ≥1280 the rail pins and tracks
-  horizontally; below that it stays a snap-scroll rail that can also be
-  dragged with a mouse. On phones the rail is full-width and swipeable.
+  archive uses the same language. The rail is a snap-scroll strip at every
+  width, with arrow buttons, mouse drag, and touch swipe; on desktop it
+  sits in the right column beside the section title.
 - Stats: four real archive counts in a wine band, big Bodoni numerals that
   count up once on entry.
 - Process: five steps on a hairline that draws with scroll; circular line
@@ -99,8 +99,8 @@ Distribution ~65% wine/deep, 25% cream, 10% rose. Hairlines use cream at
 - Section reveals use short 3D settlings (rotateX/rotateY + y), while
   cards get a max-7° pointer tilt; only fine pointers and no-reduced-motion
   environments enable it.
-- Selected Work pins at xl and scrubs a horizontal rail with a slight
-  rotateY drift; a snap rail remains below xl and in reduced motion.
+- Selected Work is a snap rail with arrow controls, mouse drag, and touch
+  swipe; the cards keep their pointer tilt.
 - Menus and the gallery lightbox lock both body overflow and the Lenis
   instance, so the page never drifts behind an overlay; the mobile menu
   also closes itself when the viewport crosses into the desktop nav.
