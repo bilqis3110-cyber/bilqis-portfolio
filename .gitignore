@@ -44,3 +44,6 @@ coverage/
 
 # playwright mcp artifacts
 .playwright-mcp/
+
+# qa artifacts
+console-warnings.txt
