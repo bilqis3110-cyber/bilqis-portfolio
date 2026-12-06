@@ -1,7 +1,7 @@
 "use client";
 
 import { useLayoutEffect, useRef } from "react";
-import { gsap, reducedMotion, registerGsap } from "@/lib/motion";
+import { flightState, gsap, reducedMotion, registerGsap } from "@/lib/motion";
 
 const SWEEP = 240; // degrees the needle can travel
 const TICKS = 25;
@@ -73,7 +73,25 @@ export function StatsBand({
       });
     }, root);
 
-    return () => context.revert();
+    // Turbulence: scrolling shakes the needles and pushes them with the speed,
+    // like instruments in a climbing plane. They settle when you stop.
+    const fly = flightState();
+    const shakers = Array.from(root.querySelectorAll<HTMLElement>("[data-shake]"));
+    let time = 0;
+    const tick = (_: number, delta: number) => {
+      time += delta / 1000;
+      const v = Math.max(-1, Math.min(1, fly.velocity / 42));
+      shakers.forEach((shaker, index) => {
+        const wobble = Math.sin(time * 31 + index * 2.1) * Math.sin(time * 7.3 + index) * fly.speed * 7;
+        shaker.style.transform = `rotate(${(v * 14 + wobble).toFixed(2)}deg)`;
+      });
+    };
+    gsap.ticker.add(tick);
+
+    return () => {
+      gsap.ticker.remove(tick);
+      context.revert();
+    };
   }, []);
 
   return (
@@ -96,7 +114,7 @@ export function StatsBand({
               const angle = -SWEEP / 2 + Math.min(1, stat.value / max) * SWEEP;
               return (
                 <figure key={stat.label} data-gauge className="flex flex-col items-center text-bone">
-                  <div className="relative aspect-square w-full max-w-[15rem] rounded-full bg-[radial-gradient(circle_at_50%_35%,#26396d,#0b1430_72%)] shadow-[inset_0_0_0_6px_#1a2a57,inset_0_0_0_8px_rgba(255,255,255,0.08),0_20px_40px_-20px_rgba(0,0,0,0.7)]">
+                  <div data-tilt="glare" data-tilt-max="16" className="relative aspect-square w-full max-w-[15rem] rounded-full bg-[radial-gradient(circle_at_50%_35%,#26396d,#0b1430_72%)] shadow-[inset_0_0_0_6px_#1a2a57,inset_0_0_0_8px_rgba(255,255,255,0.08),0_20px_40px_-20px_rgba(0,0,0,0.7)]">
                     <svg viewBox="0 0 200 200" className="absolute inset-0 h-full w-full" aria-hidden="true">
                       {Array.from({ length: TICKS }, (_, tick) => {
                         const a = ((-SWEEP / 2 + (tick / (TICKS - 1)) * SWEEP - 90) * Math.PI) / 180;
@@ -120,7 +138,9 @@ export function StatsBand({
                       </text>
                     </svg>
                     <div data-needle={angle} className="absolute inset-0" style={{ transform: `rotate(${angle}deg)` }}>
-                      <span className="absolute left-1/2 top-[11%] h-[39%] w-[3px] -translate-x-1/2 rounded-full bg-acid shadow-[0_0_12px_rgba(255,201,74,0.7)]" />
+                      <div data-shake className="absolute inset-0">
+                        <span className="absolute left-1/2 top-[11%] h-[39%] w-[3px] -translate-x-1/2 rounded-full bg-acid shadow-[0_0_12px_rgba(255,201,74,0.7)]" />
+                      </div>
                     </div>
                     <span className="absolute left-1/2 top-1/2 size-5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-bone ring-4 ring-night" />
                     <span

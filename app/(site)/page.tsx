@@ -2,14 +2,15 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "@/components/ui/icons";
 import { ContactCta } from "@/components/site/contact-cta";
+import { Depth } from "@/components/site/depth";
 import { Hero } from "@/components/site/hero";
 import { Process } from "@/components/site/process";
-import { Reveal } from "@/components/site/reveal";
 import { ScrubText } from "@/components/site/scrub-text";
 import { SelectedWorks } from "@/components/site/selected-works";
 import { Services } from "@/components/site/services";
 import { SkillMarquee } from "@/components/site/skill-marquee";
 import { StatsBand } from "@/components/site/stats-band";
+import { TimeTunnel } from "@/components/site/time-tunnel";
 import {
   getExperiences,
   getGallery,
@@ -45,8 +46,8 @@ export default async function HomePage() {
       {/* Intro statement */}
       <section className="pb-20 pt-8 md:pb-28 md:pt-12" aria-label="Perkenalan">
         <div className="shell">
-          <Reveal y={90}>
-            <div className="notebook relative mx-auto max-w-6xl -rotate-[0.8deg] rounded-[0.4rem] pb-12 pl-[4.4rem] pr-6 pt-14 text-night shadow-[0_50px_90px_-40px_rgba(15,27,61,0.7)] md:pb-16 md:pl-28 md:pr-16 md:pt-20">
+          <Depth tilt={18} far={640}>
+            <div data-tilt data-tilt-max="3" data-sway="0.6" data-lift="20" className="notebook relative mx-auto max-w-6xl -rotate-[0.8deg] rounded-[0.4rem] pb-12 pl-[4.4rem] pr-6 pt-14 text-night shadow-[0_50px_90px_-40px_rgba(15,27,61,0.7)] md:pb-16 md:pl-28 md:pr-16 md:pt-20">
               {/* Tape */}
               <span aria-hidden="true" className="absolute -top-4 left-[12%] h-9 w-32 -rotate-6 bg-acid/80 shadow-sm [clip-path:polygon(3%_0,100%_6%,97%_100%,0_94%)]" />
               <span aria-hidden="true" className="absolute -top-3 right-[10%] h-9 w-28 rotate-[5deg] bg-stage-light/80 shadow-sm [clip-path:polygon(0_8%,97%_0,100%_92%,3%_100%)]" />
@@ -77,18 +78,27 @@ export default async function HomePage() {
                 </div>
               </div>
             </div>
-          </Reveal>
+          </Depth>
         </div>
       </section>
 
-      <Services skills={site.skills} />
-      <SelectedWorks works={ordered} />
-      <StatsBand
-        works={works.length}
-        gallery={gallery.length}
-        experiences={experiences.length}
-      />
-      <Process />
+      <Depth>
+        <Services skills={site.skills} />
+      </Depth>
+      <Depth tilt={10} far={420}>
+        <SelectedWorks works={ordered} />
+      </Depth>
+      {experiences.length > 0 ? <TimeTunnel experiences={experiences} /> : null}
+      <Depth tilt={16}>
+        <StatsBand
+          works={works.length}
+          gallery={gallery.length}
+          experiences={experiences.length}
+        />
+      </Depth>
+      <Depth tilt={10} far={380}>
+        <Process />
+      </Depth>
       <ContactCta site={site} />
     </>
   );

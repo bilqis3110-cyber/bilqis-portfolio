@@ -1,3 +1,4 @@
+import { HeaderFlight } from "@/components/site/header-flight";
 import { Reveal } from "@/components/site/reveal";
 import { SplitReveal } from "@/components/site/split-reveal";
 import { cn } from "@/lib/utils";
@@ -23,7 +24,7 @@ export function PageHeader({
   className,
 }: PageHeaderProps) {
   return (
-    <header className={cn("shell pt-32 md:pt-40", className)}>
+    <HeaderFlight className={cn("shell pb-6 pt-32 md:pt-40", className)}>
       <div className="eyebrow flex items-center justify-between gap-4 border-b border-night/15 pb-3 text-night/55">
         <span>
           ({index}) — {label}
@@ -31,16 +32,19 @@ export function PageHeader({
         <span>{page}</span>
       </div>
 
-      <SplitReveal
-        as="h1"
-        immediate
-        delay={0.1}
-        className="display-xl mt-10 max-w-[14ch] !text-[clamp(3.6rem,12vw,12.5rem)] md:mt-14"
-      >
-        {title}
-      </SplitReveal>
+      <div data-hf-title>
+        <SplitReveal
+          as="h1"
+          immediate
+          delay={0.1}
+          className="display-xl mt-10 max-w-[14ch] !text-[clamp(3.6rem,12vw,12.5rem)] md:mt-14"
+        >
+          {title}
+        </SplitReveal>
+      </div>
 
       {lead || aside ? (
+        <div data-hf-lead>
         <Reveal
           delay={0.35}
           className="mt-10 grid gap-10 border-t border-night/15 pt-8 md:mt-14 md:grid-cols-12"
@@ -54,7 +58,8 @@ export function PageHeader({
             </div>
           ) : null}
         </Reveal>
+        </div>
       ) : null}
-    </header>
+    </HeaderFlight>
   );
 }

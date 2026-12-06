@@ -197,7 +197,7 @@ export function ContactForm({ serverStartedAt }: { serverStartedAt: number }) {
         <p className="max-w-xs text-sm leading-snug text-night/55">
           Data hanya dipakai untuk membalas pesan. Tidak ada daftar email.
         </p>
-        <button type="submit" disabled={pending} className="btn btn-night disabled:opacity-50" data-cursor="Kirim">
+        <button type="submit" disabled={pending} className="btn btn-night disabled:opacity-50" data-cursor="Kirim" data-launch>
           {pending ? "Mengirim…" : "Kirim pesan"}
           <CheckIcon className="size-4" />
         </button>

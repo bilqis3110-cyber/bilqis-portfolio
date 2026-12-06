@@ -1,7 +1,7 @@
 "use client";
 
 import { useLayoutEffect, useRef } from "react";
-import { gsap, reducedMotion, registerGsap, ScrollTrigger } from "@/lib/motion";
+import { flightState, gsap, reducedMotion, registerGsap, ScrollTrigger } from "@/lib/motion";
 import type { Skill } from "@/lib/types";
 
 const fallback = [
@@ -84,7 +84,16 @@ export function SkillMarquee({ skills }: { skills: Skill[] }) {
       },
     });
 
+    // The tow plane pitches and climbs with the scroll speed.
+    const fly = flightState();
+    if (tow) gsap.set(tow, { transformOrigin: "85% 50%" });
+    const pitch = tow ? gsap.quickTo(tow, "rotation", { duration: 0.8, ease: "power3" }) : null;
+    const climb = tow ? gsap.quickTo(tow, "y", { duration: 0.9, ease: "power3" }) : null;
+
     const settle = () => {
+      const v = Math.max(-1, Math.min(1, fly.velocity / 42));
+      pitch?.(v * -3.5);
+      climb?.(v * -26);
       boost *= 0.92;
       loops.forEach((loop) => {
         const target = direction * (1 + Math.abs(boost));

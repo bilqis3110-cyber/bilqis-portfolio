@@ -11,6 +11,7 @@ export function Cursor() {
   const dotRef = useRef<HTMLDivElement>(null);
   const bubbleRef = useRef<HTMLDivElement>(null);
   const labelRef = useRef<HTMLSpanElement>(null);
+  const trailRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
     const dot = dotRef.current;
@@ -74,6 +75,48 @@ export function Cursor() {
       gsap.to([dot, bubble], { autoAlpha: 0, duration: 0.2 });
     };
 
+    // Contrail: the pointer leaves a fading vapour line behind it.
+    const canvas = trailRef.current;
+    const ctx = canvas?.getContext("2d") ?? null;
+    const points: Array<{ x: number; y: number; t: number }> = [];
+    let trailFrame = 0;
+    const size = () => {
+      if (!canvas) return;
+      const ratio = Math.min(2, window.devicePixelRatio || 1);
+      canvas.width = window.innerWidth * ratio;
+      canvas.height = window.innerHeight * ratio;
+      ctx?.setTransform(ratio, 0, 0, ratio, 0, 0);
+    };
+    size();
+    const LIFE = 520;
+    const draw = () => {
+      trailFrame = 0;
+      if (!ctx || !canvas) return;
+      const now = performance.now();
+      while (points.length && now - points[0].t > LIFE) points.shift();
+      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      ctx.lineCap = "round";
+      for (let i = 1; i < points.length; i += 1) {
+        const a = points[i - 1];
+        const b = points[i];
+        const life = 1 - (now - b.t) / LIFE;
+        ctx.strokeStyle = `rgba(255,255,255,${(life * 0.75).toFixed(3)})`;
+        ctx.lineWidth = 1 + life * 5;
+        ctx.beginPath();
+        ctx.moveTo(a.x, a.y);
+        ctx.lineTo(b.x, b.y);
+        ctx.stroke();
+      }
+      if (points.length) trailFrame = requestAnimationFrame(draw);
+    };
+    const trail = (event: PointerEvent) => {
+      points.push({ x: event.clientX, y: event.clientY, t: performance.now() });
+      if (points.length > 60) points.shift();
+      if (!trailFrame) trailFrame = requestAnimationFrame(draw);
+    };
+    window.addEventListener("pointermove", trail, { passive: true });
+    window.addEventListener("resize", size);
+
     window.addEventListener("pointermove", move, { passive: true });
     document.addEventListener("pointerover", over);
     window.addEventListener("pointerdown", down);
@@ -84,6 +127,9 @@ export function Cursor() {
     return () => {
       document.documentElement.classList.remove("has-cursor");
       window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointermove", trail);
+      window.removeEventListener("resize", size);
+      if (trailFrame) cancelAnimationFrame(trailFrame);
       document.removeEventListener("pointerover", over);
       window.removeEventListener("pointerdown", down);
       window.removeEventListener("pointerup", up);
@@ -94,6 +140,11 @@ export function Cursor() {
 
   return (
     <>
+      <canvas
+        ref={trailRef}
+        className="pointer-events-none fixed inset-0 z-[149] hidden h-screen w-screen mix-blend-screen md:block"
+        aria-hidden="true"
+      />
       <div
         ref={dotRef}
         className="pointer-events-none fixed left-0 top-0 z-[150] hidden size-3 rounded-full bg-white opacity-0 mix-blend-difference md:block"

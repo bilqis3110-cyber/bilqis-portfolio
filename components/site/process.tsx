@@ -59,10 +59,22 @@ export function Process() {
     if (!svg || !base || !done || !plane) return;
 
     const build = () => {
-      const box = route.getBoundingClientRect();
+      // Layout offsets, not screen rects: ancestors may be mid-3D-transform.
+      const box = { width: route.offsetWidth, height: route.offsetHeight };
+      const offsetIn = (element: HTMLElement) => {
+        let x = 0;
+        let y = 0;
+        let node: HTMLElement | null = element;
+        while (node && node !== route) {
+          x += node.offsetLeft;
+          y += node.offsetTop;
+          node = node.offsetParent as HTMLElement | null;
+        }
+        return { x, y };
+      };
       const points = Array.from(route.querySelectorAll<HTMLElement>("[data-waypoint]")).map((dot) => {
-        const rect = dot.getBoundingClientRect();
-        return { x: rect.left + rect.width / 2 - box.left, y: rect.top + rect.height / 2 - box.top };
+        const at = offsetIn(dot);
+        return { x: at.x + dot.offsetWidth / 2, y: at.y + dot.offsetHeight / 2 };
       });
       if (points.length < 2) return;
       const start = { x: points[0].x, y: Math.max(0, points[0].y - 140) };
@@ -215,10 +227,11 @@ export function Process() {
                   <div
                     data-waypoint-card
                     data-side={left ? "left" : "right"}
-                    className={cn(
-                      "col-start-2 row-start-1 rounded-[1.4rem] bg-bone/95 p-6 text-night shadow-[0_30px_60px_-30px_rgba(15,27,61,0.7)] backdrop-blur md:p-8",
-                      left ? "md:col-start-1 md:text-right" : "md:col-start-3",
-                    )}
+                    className={cn("col-start-2 row-start-1", left ? "md:col-start-1 md:text-right" : "md:col-start-3")}
+                  >
+                  <div
+                    data-tilt="glare"
+                    className="rounded-[1.4rem] bg-bone/95 p-6 text-night shadow-[0_30px_60px_-30px_rgba(15,27,61,0.7)] backdrop-blur md:p-8"
                   >
                     <p className={cn("flex items-center gap-3 font-mono text-[11px] uppercase text-night/50", left && "md:justify-end")}>
                       <span>WPT 0{index + 1} · {step.code}</span>
@@ -228,6 +241,7 @@ export function Process() {
                       {step.title}
                     </h3>
                     <p className="mt-3 text-base leading-snug text-night/70 md:text-lg">{step.note}</p>
+                  </div>
                   </div>
                 </li>
               );

@@ -1,5 +1,6 @@
 import { getSiteContent } from "@/lib/data";
 import { Cursor } from "@/components/site/cursor";
+import { Interactions } from "@/components/site/interactions";
 import { Preloader } from "@/components/site/preloader";
 import { Sky } from "@/components/site/sky";
 import { SiteFooter } from "@/components/site/site-footer";
@@ -52,6 +53,7 @@ export default async function SiteLayout({
       <Sky />
       <div className="grain" aria-hidden="true" />
       <Cursor />
+      <Interactions />
       <div className="relative min-h-svh text-night">
         <SiteNav site={site} />
         <main id="konten">{children}</main>

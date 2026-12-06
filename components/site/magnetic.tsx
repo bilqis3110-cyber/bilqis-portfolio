@@ -45,7 +45,7 @@ export function Magnetic({ children, className, strength = 0.18 }: MagneticProps
   }, [strength]);
 
   return (
-    <div ref={ref} className={cn("inline-block", className)}>
+    <div ref={ref} data-magnet-wrap className={cn("inline-block", className)}>
       {children}
     </div>
   );

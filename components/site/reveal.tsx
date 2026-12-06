@@ -39,10 +39,11 @@ export function Reveal({
           : [element];
       gsap.fromTo(
         targets,
-        { y, autoAlpha: 0 },
+        { y, autoAlpha: 0, rotationX: -16, transformPerspective: 1100, transformOrigin: "50% 0%" },
         {
           y: 0,
           autoAlpha: 1,
+          rotationX: 0,
           duration: 1.1,
           delay,
           stagger: stagger ?? 0,

@@ -180,7 +180,9 @@ export function SelectedWorks({ works }: { works: Work[] }) {
               data-float
               className="w-[min(82vw,23rem)] shrink-0 snap-center md:snap-start"
             >
-              <WorkCard work={work} index={index} priority={index < 2} />
+              <div data-tilt="glare" data-tilt-max="14" className="rounded-[1.1rem] will-change-transform">
+                <WorkCard work={work} index={index} priority={index < 2} />
+              </div>
             </div>
           ))}
           <div className="flex w-[min(70vw,18rem)] shrink-0 snap-center items-center">
