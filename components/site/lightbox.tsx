@@ -8,6 +8,7 @@ import {
   ChevronRight,
   CloseIcon,
 } from "@/components/ui/icons";
+import { lockScroll, unlockScroll } from "@/lib/scroll-lock";
 import type { GalleryItem } from "@/lib/types";
 
 type LightboxProps = {
@@ -62,15 +63,23 @@ export function Lightbox({ items, index, onClose, onChange }: LightboxProps) {
       }
     };
 
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
     document.addEventListener("keydown", onKeyDown);
 
     return () => {
-      document.body.style.overflow = previousOverflow;
       document.removeEventListener("keydown", onKeyDown);
     };
   }, [next, onClose, previous]);
+
+  useEffect(() => {
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    lockScroll();
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      unlockScroll();
+    };
+  }, []);
 
   useLayoutEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;

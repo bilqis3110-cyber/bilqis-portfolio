@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { CloseIcon, MenuIcon } from "@/components/ui/icons";
 import { instagramHref } from "@/lib/links";
+import { lockScroll, unlockScroll } from "@/lib/scroll-lock";
 import { cn } from "@/lib/utils";
 import type { SiteContent } from "@/lib/types";
 
@@ -34,10 +35,20 @@ export function SiteNav({ site }: { site: SiteContent }) {
   }, []);
 
   useEffect(() => {
+    const desktop = window.matchMedia("(min-width: 768px)");
+    const onChange = (event: MediaQueryListEvent) => {
+      if (event.matches) setOpen(false);
+    };
+    desktop.addEventListener("change", onChange);
+    return () => desktop.removeEventListener("change", onChange);
+  }, []);
+
+  useEffect(() => {
     if (!open) return;
 
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    lockScroll();
     closeRef.current?.focus();
 
     const onKeyDown = (event: KeyboardEvent) => {
@@ -67,6 +78,7 @@ export function SiteNav({ site }: { site: SiteContent }) {
     document.addEventListener("keydown", onKeyDown);
     return () => {
       document.body.style.overflow = previousOverflow;
+      unlockScroll();
       document.removeEventListener("keydown", onKeyDown);
     };
   }, [open]);
@@ -154,11 +166,11 @@ export function SiteNav({ site }: { site: SiteContent }) {
         aria-modal="true"
         aria-label="Menu navigasi"
         className={cn(
-          "fixed inset-0 z-[80] flex flex-col bg-wine-deep px-6 pb-8 pt-5 transition-[opacity,visibility] duration-500 md:hidden",
+          "fixed inset-0 z-[80] flex flex-col overflow-y-auto overscroll-contain bg-wine-deep px-6 pb-8 pt-0 transition-[opacity,visibility] duration-500 md:hidden",
           open ? "visible opacity-100" : "invisible opacity-0",
         )}
       >
-        <div className="flex items-center justify-between border-b border-cream/15 pb-5">
+        <div className="sticky top-0 z-10 -mx-6 flex items-center justify-between border-b border-cream/15 bg-wine-deep px-6 pb-5 pt-5">
           <div>
             <p className="label text-[8px] text-cream/45">Bilqis Keysa Abiyana</p>
             <p className="mt-1 font-display text-xl leading-none">Portfolio 2026</p>

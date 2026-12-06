@@ -99,6 +99,11 @@ Distribution ~65% wine/deep, 25% cream, 10% rose. Hairlines use cream at
   environments enable it.
 - Selected Work pins at xl and scrubs a horizontal rail with a slight
   rotateY drift; a snap rail remains below xl and in reduced motion.
+- Menus and the gallery lightbox lock both body overflow and the Lenis
+  instance, so the page never drifts behind an overlay; the mobile menu
+  also closes itself when the viewport crosses into the desktop nav.
+- Form errors keep the visitor's input, move focus to the first invalid
+  field (or the error banner), and scroll the message into view.
 - Stats count up; the process hairline draws; the left scroll-progress rail
   tracks the page.
 - Hero and curtain both ship a 2.4–2.6s safety timeout that forces content

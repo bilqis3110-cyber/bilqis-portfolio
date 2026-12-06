@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useActionState, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, EyeIcon, EyeOffIcon } from "@/components/ui/icons";
 import { signIn } from "@/lib/actions/auth";
@@ -11,6 +11,15 @@ const initialState: ActionState = { status: "idle" };
 export function LoginForm() {
   const [state, formAction, pending] = useActionState(signIn, initialState);
   const [showPassword, setShowPassword] = useState(false);
+  const [email, setEmail] = useState("");
+  const emailRef = useRef<HTMLInputElement>(null);
+  const passwordRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (state.status !== "error") return;
+    if (!email) emailRef.current?.focus();
+    else passwordRef.current?.focus();
+  }, [state, email]);
 
   return (
     <form action={formAction} className="space-y-5">
@@ -29,12 +38,15 @@ export function LoginForm() {
         </label>
         <input
           id="admin-email"
+          ref={emailRef}
           name="email"
           type="email"
           required
           autoComplete="email"
           placeholder="email admin"
           className="field-boxed mt-2"
+          value={email}
+          onChange={(event) => setEmail(event.target.value)}
         />
       </div>
 
@@ -45,6 +57,7 @@ export function LoginForm() {
         <div className="relative mt-2">
           <input
             id="admin-password"
+            ref={passwordRef}
             name="password"
             type={showPassword ? "text" : "password"}
             required
@@ -78,7 +91,7 @@ export function LoginForm() {
 
       <p className="font-body text-sm italic text-cocoa">
         Belum punya akses?{" "}
-        <Link href="/" className="link-sweep not-italic text-ink">
+        <Link href="/" className="link-sweep ml-1 not-italic text-ink">
           kembali ke situs
         </Link>
         .

@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useEffect, useState } from "react";
+import { useActionState, useEffect, useRef, useState } from "react";
 import { CheckIcon } from "@/components/ui/icons";
 import { sendMessage } from "@/lib/actions/messages";
 import type { ActionState } from "@/lib/types";
@@ -25,10 +25,36 @@ export function ContactForm({ serverStartedAt }: { serverStartedAt: number }) {
     initialState,
   );
   const [startedAt, setStartedAt] = useState(serverStartedAt);
+  const [values, setValues] = useState({
+    name: "",
+    email: "",
+    subject: "",
+    message: "",
+  });
+  const formRef = useRef<HTMLFormElement>(null);
+  const alertRef = useRef<HTMLParagraphElement>(null);
 
   useEffect(() => {
     setStartedAt(Date.now());
   }, []);
+
+  useEffect(() => {
+    if (state.status !== "error") return;
+    if (state.values) setValues(state.values);
+
+    const invalid = formRef.current?.querySelector<HTMLElement>(
+      '[aria-invalid="true"]',
+    );
+    const target = invalid ?? alertRef.current;
+    if (!target) return;
+
+    target.focus({ preventScroll: true });
+    target.scrollIntoView({ behavior: "smooth", block: "center" });
+  }, [state]);
+
+  const update = (field: keyof typeof values, value: string) => {
+    setValues((current) => ({ ...current, [field]: value }));
+  };
 
   if (state.status === "success") {
     return (
@@ -52,11 +78,13 @@ export function ContactForm({ serverStartedAt }: { serverStartedAt: number }) {
   }
 
   return (
-    <form action={formAction} className="space-y-8" noValidate>
+    <form ref={formRef} action={formAction} className="space-y-8" noValidate>
       {state.status === "error" && state.message ? (
         <p
+          ref={alertRef}
           role="alert"
-          className="border border-oxblood/40 bg-oxblood/5 px-4 py-3 font-body text-sm text-oxblood"
+          tabIndex={-1}
+          className="border border-oxblood/40 bg-oxblood/5 px-4 py-3 font-body text-sm text-oxblood outline-none"
         >
           {state.message}
         </p>
@@ -77,6 +105,8 @@ export function ContactForm({ serverStartedAt }: { serverStartedAt: number }) {
             autoComplete="name"
             placeholder="Nama lengkap"
             className="field mt-2"
+            value={values.name}
+            onChange={(event) => update("name", event.target.value)}
             aria-invalid={Boolean(state.errors?.name)}
             aria-describedby={state.errors?.name ? "contact-name-error" : undefined}
           />
@@ -96,6 +126,8 @@ export function ContactForm({ serverStartedAt }: { serverStartedAt: number }) {
             autoComplete="email"
             placeholder="nama@email.com"
             className="field mt-2"
+            value={values.email}
+            onChange={(event) => update("email", event.target.value)}
             aria-invalid={Boolean(state.errors?.email)}
             aria-describedby={
               state.errors?.email ? "contact-email-error" : undefined
@@ -116,6 +148,8 @@ export function ContactForm({ serverStartedAt }: { serverStartedAt: number }) {
           maxLength={120}
           placeholder="Undangan MC, kolaborasi, atau sapaan"
           className="field mt-2"
+          value={values.subject}
+          onChange={(event) => update("subject", event.target.value)}
           aria-invalid={Boolean(state.errors?.subject)}
           aria-describedby={
             state.errors?.subject ? "contact-subject-error" : undefined
@@ -137,6 +171,8 @@ export function ContactForm({ serverStartedAt }: { serverStartedAt: number }) {
           rows={6}
           placeholder="Ceritakan acara, ide, atau pertanyaanmu."
           className="field mt-2 resize-y"
+          value={values.message}
+          onChange={(event) => update("message", event.target.value)}
           aria-invalid={Boolean(state.errors?.message)}
           aria-describedby={
             state.errors?.message ? "contact-message-error" : undefined

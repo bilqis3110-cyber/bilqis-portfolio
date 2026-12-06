@@ -65,7 +65,7 @@ export function AdminSidebar({
       </div>
 
       <nav
-        className="no-scrollbar flex gap-1 overflow-x-auto border-b border-paper-light/15 px-3 py-3 lg:flex-1 lg:flex-col lg:border-b-0 lg:px-3 lg:py-2"
+        className="grid grid-cols-3 gap-1 border-b border-paper-light/15 px-3 py-3 lg:flex lg:flex-1 lg:flex-col lg:border-b-0 lg:px-3 lg:py-2"
         aria-label="Navigasi admin"
       >
         {links.map((link) => {
@@ -77,7 +77,7 @@ export function AdminSidebar({
               key={link.href}
               href={link.href}
               className={cn(
-                "flex shrink-0 items-center gap-3 px-3 py-2.5 font-mono text-[10px] uppercase tracking-[0.14em] transition-colors lg:px-4",
+                "relative flex flex-col items-center justify-center gap-1.5 px-2 py-2.5 font-mono text-[9px] uppercase tracking-[0.12em] transition-colors lg:flex-row lg:items-center lg:justify-start lg:gap-3 lg:px-4 lg:text-[10px] lg:tracking-[0.14em]",
                 active
                   ? "bg-paper-light/10 text-paper-light"
                   : "text-paper-light/55 hover:bg-paper-light/5 hover:text-paper-light",
@@ -86,7 +86,7 @@ export function AdminSidebar({
               <Icon className="size-4 shrink-0" />
               <span>{link.label}</span>
               {link.href === "/admin/pesan" && unread > 0 ? (
-                <span className="ml-auto grid min-w-5 place-items-center rounded-full bg-oxblood px-1.5 py-0.5 text-[8px] text-paper-light">
+                <span className="absolute right-1.5 top-1.5 grid min-w-4 place-items-center rounded-full bg-oxblood px-1 py-0.5 text-[8px] text-paper-light lg:static lg:ml-auto lg:min-w-5 lg:px-1.5">
                   {unread}
                 </span>
               ) : null}

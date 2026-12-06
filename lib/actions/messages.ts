@@ -10,11 +10,15 @@ export async function sendMessage(
   _previous: ActionState,
   formData: FormData,
 ): Promise<ActionState> {
+  const values = {
+    name: String(formData.get("name") ?? ""),
+    email: String(formData.get("email") ?? ""),
+    subject: String(formData.get("subject") ?? ""),
+    message: String(formData.get("message") ?? ""),
+  };
+
   const parsed = contactSchema.safeParse({
-    name: formData.get("name"),
-    email: formData.get("email"),
-    subject: formData.get("subject"),
-    message: formData.get("message"),
+    ...values,
     website: formData.get("website"),
     startedAt: formData.get("startedAt"),
   });
@@ -24,6 +28,7 @@ export async function sendMessage(
       status: "error",
       message: "Periksa kembali isian yang ditandai.",
       errors: contactFieldErrors(parsed.error),
+      values,
     };
   }
 
@@ -31,6 +36,7 @@ export async function sendMessage(
     return {
       status: "error",
       message: "Tunggu sebentar lagi, lalu kirim ulang pesannya.",
+      values,
     };
   }
 
@@ -48,6 +54,7 @@ export async function sendMessage(
       status: "error",
       message:
         "Pesan belum terkirim. Coba lagi sebentar, atau hubungi lewat kanal lain.",
+      values,
     };
   }
 

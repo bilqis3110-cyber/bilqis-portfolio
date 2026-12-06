@@ -115,4 +115,10 @@ export type ActionState = {
   status: "idle" | "success" | "error";
   message?: string;
   errors?: Record<string, string>;
+  values?: {
+    name: string;
+    email: string;
+    subject: string;
+    message: string;
+  };
 };

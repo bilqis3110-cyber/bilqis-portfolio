@@ -4,6 +4,10 @@ import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import Lenis from "lenis";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import {
+  isScrollLocked,
+  subscribeScrollLock,
+} from "@/lib/scroll-lock";
 
 export function SmoothScroll({ children }: { children: React.ReactNode }) {
   const lenisRef = useRef<Lenis | null>(null);
@@ -30,7 +34,15 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
     frame = requestAnimationFrame(raf);
     lenis.on("scroll", ScrollTrigger.update);
 
+    const unsubscribe = subscribeScrollLock((locked) => {
+      if (locked) lenis.stop();
+      else lenis.start();
+    });
+
+    if (isScrollLocked()) lenis.stop();
+
     return () => {
+      unsubscribe();
       cancelAnimationFrame(frame);
       lenis.off("scroll", ScrollTrigger.update);
       lenis.destroy();
