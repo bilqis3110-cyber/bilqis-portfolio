@@ -100,9 +100,9 @@ export function SelectedWorks({ works }: { works: Work[] }) {
             </Link>
           </div>
 
-          <div className="xl:col-span-9">
+          <div className="min-w-0 xl:col-span-9">
             {works.length > 0 ? (
-              <div className="works-track-wrap no-scrollbar snap-x snap-mandatory overflow-x-auto pb-3 xl:overflow-hidden">
+              <div className="works-track-wrap no-scrollbar snap-x snap-mandatory overflow-x-auto overscroll-x-contain pb-3 xl:overflow-hidden">
                 <div
                   ref={trackRef}
                   className="flex w-max gap-4 pr-[8vw] xl:will-change-transform"
