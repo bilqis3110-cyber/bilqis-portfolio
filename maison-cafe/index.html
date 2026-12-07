@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Maison Café — Coffee, Viennoiserie &amp; Brunch</title>
+  <meta name="description" content="The digital menu of Maison Café: small-batch coffee, morning viennoiserie, all-day brunch and French pâtisserie.">
+  <meta name="theme-color" content="#F4ECDF">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%232A1C15'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='34' font-style='italic' text-anchor='middle' fill='%23F4ECDF'%3EM%3C/text%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+  <a class="skip-link" href="#menu">Skip to menu</a>
+  <div class="scroll-progress" aria-hidden="true" data-progress></div>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Maison Café, back to top">
+        <span class="brand-name">Maison</span>
+        <span class="brand-sub">Café &middot; Est. 2019</span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Main">
+        <a href="#menu">Menu</a>
+        <a href="#signatures">Signatures</a>
+        <a href="#story">Our Story</a>
+        <a href="#visit">Visit</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="list-btn" type="button" data-open-list aria-label="Open my list">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7Z M9 7a3 3 0 0 1 6 0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          <span class="list-btn-label">My List</span>
+          <span class="list-count" data-list-count hidden>0</span>
+        </button>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open navigation">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow reveal">Coffee &middot; Viennoiserie &middot; Brunch</p>
+          <h1 class="hero-title reveal" data-split>Slow mornings,<br><em>crafted</em> by hand.</h1>
+          <p class="hero-lede reveal">A little house for unhurried moments — small-batch coffee roasted every week, butter croissants out of the oven at seven, and a table that's always yours for as long as you like.</p>
+          <div class="hero-cta reveal">
+            <a href="#menu" class="btn btn-primary">Explore the Menu</a>
+            <a href="#story" class="btn btn-link">Our Story <span aria-hidden="true">&rarr;</span></a>
+          </div>
+          <dl class="hero-facts reveal">
+            <div><dt>Open daily</dt><dd>07.00 — 22.00</dd></div>
+            <div><dt>Brunch until</dt><dd>15.00</dd></div>
+            <div><dt>Find us</dt><dd>Kemang, Jakarta</dd></div>
+          </dl>
+        </div>
+
+        <div class="hero-visual reveal">
+          <figure class="hero-arch reveal-img">
+            <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=80"
+                 srcset="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=600&q=80 600w,
+                         https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=80 900w,
+                         https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1300&q=80 1300w"
+                 sizes="(max-width: 860px) 80vw, 40vw"
+                 alt="A cappuccino with latte art on a café table surrounded by plants" fetchpriority="high" data-parallax-img="0.06">
+          </figure>
+          <figure class="hero-round" data-parallax="-0.08">
+            <img src="https://images.unsplash.com/photo-1497636577773-f1231844b336?auto=format&fit=crop&w=420&h=420&q=80"
+                 alt="Latte art seen from above on a dark wooden table" loading="lazy">
+          </figure>
+          <svg class="hero-stamp" data-stamp viewBox="0 0 120 120" aria-hidden="true">
+            <defs><path id="stamp-circle" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs>
+            <circle cx="60" cy="60" r="58" fill="#2A1C15"/>
+            <text><textPath href="#stamp-circle">MAISON CAFÉ ✦ EST. MMXIX ✦ JAKARTA ✦</textPath></text>
+            <text x="60" y="70" text-anchor="middle" class="stamp-m">M</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SIGNATURES ============ -->
+    <section class="section signatures" id="signatures">
+      <div class="container">
+        <header class="section-head center reveal">
+          <p class="eyebrow">House Signatures</p>
+          <h2 class="section-title" data-split>Three things we're <em>known for</em></h2>
+          <p class="section-lede">If it's your first visit, start here. Each is made in-house, every single day.</p>
+        </header>
+        <div class="sig-grid" data-signatures></div>
+      </div>
+    </section>
+
+    <!-- ============ MENU ============ -->
+    <section class="section menu" id="menu" aria-labelledby="menu-title">
+      <div class="container">
+        <header class="section-head center reveal">
+          <p class="eyebrow">La Carte</p>
+          <h2 class="section-title" id="menu-title" data-split>The <em>Menu</em></h2>
+          <p class="section-lede">Prices in thousand rupiah, exclusive of 10% tax. Tap any item for details, or add it to your list to show our barista.</p>
+        </header>
+      </div>
+
+      <div class="menu-bar" data-menu-bar>
+        <div class="container menu-bar-inner">
+          <nav class="menu-tabs" aria-label="Menu categories" data-menu-tabs></nav>
+          <label class="menu-search">
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <span class="sr-only">Search the menu</span>
+            <input type="search" placeholder="Search the menu" autocomplete="off" data-menu-search>
+          </label>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="menu-search-slot" data-search-slot></div>
+        <div class="menu-filters" role="group" aria-label="Filter menu" data-menu-filters>
+          <button type="button" class="chip is-active" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="chip" data-filter="best" aria-pressed="false">Best Seller</button>
+          <button type="button" class="chip" data-filter="veg" aria-pressed="false">Vegetarian</button>
+          <button type="button" class="chip" data-filter="iced" aria-pressed="false">Served Iced</button>
+          <button type="button" class="chip" data-filter="new" aria-pressed="false">New</button>
+        </div>
+
+        <div class="menu-body" data-menu-body></div>
+
+        <div class="menu-empty" data-menu-empty hidden>
+          <p class="menu-empty-title">Nothing on the menu matches that.</p>
+          <p>Try another word, or <button type="button" class="text-btn" data-reset-filters>clear all filters</button>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ QUOTE BAND ============ -->
+    <section class="band" aria-label="A note from the house">
+      <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=2000&q=75" alt="" loading="lazy" data-parallax-img="0.14">
+      <div class="band-inner container reveal" data-parallax="0.08">
+        <span class="ornament" aria-hidden="true">✦</span>
+        <blockquote>
+          <p>“Good coffee is a pause,<br>never a rush.”</p>
+        </blockquote>
+        <p class="band-cite">— the house motto, since 2019</p>
+      </div>
+    </section>
+
+    <!-- ============ STORY ============ -->
+    <section class="section story" id="story">
+      <div class="container story-grid">
+        <div class="story-visual reveal">
+          <figure class="story-arch reveal-img">
+            <img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=900&h=1150&q=80" alt="Window seating with plants and soft daylight inside Maison Café" loading="lazy" data-parallax-img="0.06">
+          </figure>
+          <figure class="story-small reveal-img" data-parallax="-0.07">
+            <img src="https://images.unsplash.com/photo-1453614512568-c4024d13c247?auto=format&fit=crop&w=600&h=600&q=80" alt="The espresso bar under warm pendant lamps" loading="lazy">
+          </figure>
+        </div>
+        <div class="story-copy">
+          <p class="eyebrow reveal">Our Story</p>
+          <h2 class="section-title reveal" data-split>A small house, built around <em>the morning ritual.</em></h2>
+          <p class="reveal">Maison began as a six-seat espresso bar on a quiet Kemang street. We wanted a place that felt like a friend's kitchen in Paris — warm wood, worn linen, the smell of butter and coffee before the city wakes up.</p>
+          <p class="reveal">Today we still roast our own beans in small weekly batches, laminate our croissant dough by hand over three days, and bake everything on the premises. Nothing fancy. Just done properly, and done with care.</p>
+          <dl class="stats reveal">
+            <div><dt>05.00</dt><dd>Our bakers start, every day</dd></div>
+            <div><dt>3</dt><dd>Indonesian origins in our house blend</dd></div>
+            <div><dt>72</dt><dd>Butter layers in each croissant</dd></div>
+          </dl>
+          <p class="signature reveal">With love, the Maison family</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ VISIT ============ -->
+    <section class="section visit" id="visit">
+      <div class="container">
+        <header class="section-head center reveal">
+          <p class="eyebrow">Visit Us</p>
+          <h2 class="section-title" data-split>Come <em>as you are</em></h2>
+          <p class="section-lede">Walk-ins are always welcome. For groups of six or more, send us a message and we'll keep a table for you.</p>
+        </header>
+
+        <div class="visit-grid">
+          <article class="visit-card reveal">
+            <h3>Opening Hours</h3>
+            <ul class="hours">
+              <li><span>Monday — Friday</span><i aria-hidden="true"></i><span>07.00 – 22.00</span></li>
+              <li><span>Saturday — Sunday</span><i aria-hidden="true"></i><span>08.00 – 23.00</span></li>
+              <li><span>Brunch kitchen</span><i aria-hidden="true"></i><span>until 15.00</span></li>
+              <li><span>Public holidays</span><i aria-hidden="true"></i><span>08.00 – 20.00</span></li>
+            </ul>
+            <p class="visit-status" data-open-status></p>
+          </article>
+
+          <article class="visit-card reveal">
+            <h3>Find Us</h3>
+            <address>
+              Jl. Kemang Raya No. 18<br>
+              Bangka, Mampang Prapatan<br>
+              Jakarta Selatan 12730
+            </address>
+            <p class="visit-note">Street parking and a bicycle rack out front.</p>
+            <a class="btn btn-outline" href="https://www.google.com/maps/search/?api=1&query=Jl.+Kemang+Raya+18+Jakarta+Selatan" target="_blank" rel="noopener">Get Directions</a>
+          </article>
+
+          <article class="visit-card reveal">
+            <h3>Say Hello</h3>
+            <ul class="contact">
+              <li><span>WhatsApp</span><a href="https://wa.me/6281200000000" target="_blank" rel="noopener">+62 812 0000 0000</a></li>
+              <li><span>Instagram</span><a href="https://instagram.com/" target="_blank" rel="noopener">@maisoncafe.id</a></li>
+              <li><span>Email</span><a href="mailto:hello@maisoncafe.id">hello@maisoncafe.id</a></li>
+            </ul>
+            <p class="visit-note">Free Wi-Fi, quiet corners and plenty of plugs.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <span class="brand-name">Maison</span>
+        <span class="brand-sub">Café &middot; Est. 2019</span>
+        <p>Coffee, viennoiserie &amp; brunch,<br>made by hand in Jakarta.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="#menu">Menu</a>
+        <a href="#signatures">Signatures</a>
+        <a href="#story">Our Story</a>
+        <a href="#visit">Visit</a>
+      </nav>
+      <div class="footer-meta">
+        <p>Please let us know about any allergies — our kitchen handles nuts, gluten, dairy and eggs.</p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; <span data-year>2026</span> Maison Café</p>
+      <a href="#top" class="to-top">Back to top <span aria-hidden="true">&uarr;</span></a>
+    </div>
+  </footer>
+
+  <!-- ============ FLOATING LIST PILL ============ -->
+  <button class="list-pill" type="button" data-open-list data-list-pill hidden>
+    <span class="list-pill-count" data-pill-count>0 items</span>
+    <span class="list-pill-total" data-pill-total>Rp 0</span>
+    <span class="list-pill-cta">View list <span aria-hidden="true">&rarr;</span></span>
+  </button>
+
+  <!-- ============ ITEM DIALOG ============ -->
+  <dialog class="item-dialog" data-lenis-prevent data-item-dialog aria-labelledby="dlg-title">
+    <div class="dlg-inner">
+      <button class="dlg-close" type="button" data-close aria-label="Close">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+      <figure class="dlg-media"><img alt="" data-dlg-img></figure>
+      <div class="dlg-body">
+        <p class="eyebrow" data-dlg-cat></p>
+        <div class="dlg-head">
+          <h3 id="dlg-title" data-dlg-name></h3>
+          <p class="dlg-price" data-dlg-price></p>
+        </div>
+        <div class="dlg-tags" data-dlg-tags></div>
+        <p class="dlg-desc" data-dlg-desc></p>
+        <dl class="dlg-notes" data-dlg-notes></dl>
+        <div class="dlg-option" data-dlg-temp hidden>
+          <p class="dlg-label">Serve it</p>
+          <div class="segmented" role="radiogroup" aria-label="Temperature">
+            <button type="button" role="radio" aria-checked="true" data-temp="Hot">Hot</button>
+            <button type="button" role="radio" aria-checked="false" data-temp="Iced">Iced</button>
+          </div>
+        </div>
+        <div class="dlg-actions">
+          <div class="stepper" aria-label="Quantity">
+            <button type="button" data-qty="-1" aria-label="Decrease quantity">&minus;</button>
+            <output data-dlg-qty aria-live="polite">1</output>
+            <button type="button" data-qty="1" aria-label="Increase quantity">+</button>
+          </div>
+          <button type="button" class="btn btn-primary dlg-add" data-dlg-add>Add to list</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ============ LIST DRAWER ============ -->
+  <dialog class="list-drawer" data-lenis-prevent data-list-drawer aria-labelledby="list-title">
+    <div class="drawer-inner">
+      <header class="drawer-head">
+        <div>
+          <p class="eyebrow">Your Selection</p>
+          <h3 id="list-title">My List</h3>
+        </div>
+        <button class="dlg-close" type="button" data-close aria-label="Close list">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </button>
+      </header>
+      <ul class="drawer-list" data-list-items></ul>
+      <div class="drawer-empty" data-list-empty>
+        <span class="ornament" aria-hidden="true">✦</span>
+        <p>Your list is empty.</p>
+        <p class="muted">Tap <strong>+</strong> on anything you fancy — then show this list to our barista when you order.</p>
+      </div>
+      <footer class="drawer-foot" data-list-foot>
+        <div class="drawer-row"><span>Subtotal</span><span data-list-subtotal>Rp 0</span></div>
+        <div class="drawer-row muted"><span>Tax 10%</span><span data-list-tax>Rp 0</span></div>
+        <div class="drawer-row total"><span>Estimated total</span><span data-list-total>Rp 0</span></div>
+        <p class="drawer-hint">This is not an order. Show this screen at the counter and we'll take it from there.</p>
+        <button type="button" class="text-btn" data-clear-list>Clear list</button>
+      </footer>
+    </div>
+  </dialog>
+
+  <div class="toast" role="status" aria-live="polite" data-toast></div>
+
+  <script src="vendor/lenis.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
