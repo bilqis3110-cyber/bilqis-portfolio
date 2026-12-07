@@ -169,8 +169,8 @@
       const it = ITEMS.get(s.id);
       return `
         <article class="sig-card reveal" data-item="${it.id}" tabindex="0" role="button" aria-label="${esc(it.name)}, view details">
-          <figure class="sig-media">
-            <img src="${imgUrl(it.img, 800, 1000)}" srcset="${imgUrl(it.img, 500, 625)} 500w, ${imgUrl(it.img, 800, 1000)} 800w"
+          <figure class="sig-media reveal-img">
+            <img data-parallax-img="0.05" src="${imgUrl(it.img, 800, 1000)}" srcset="${imgUrl(it.img, 500, 625)} 500w, ${imgUrl(it.img, 800, 1000)} 800w"
                  sizes="(max-width: 860px) 90vw, 30vw" alt="${esc(it.name)}" loading="lazy">
             <span class="sig-no">No. 0${i + 1}</span>
           </figure>
@@ -205,7 +205,7 @@
   function itemHtml(it) {
     const tags = [...(it.tags || [])];
     return `
-      <article class="item" data-item="${it.id}" tabindex="0" role="button" aria-label="${esc(it.name)}, ${rupiah(it.price)}. View details">
+      <article class="item reveal" data-item="${it.id}" tabindex="0" role="button" aria-label="${esc(it.name)}, ${rupiah(it.price)}. View details">
         <figure class="item-media">
           <img src="${imgUrl(it.img, 240, 240)}" srcset="${imgUrl(it.img, 240, 240)} 1x, ${imgUrl(it.img, 420, 420)} 2x" alt="" loading="lazy" width="104" height="104">
         </figure>
@@ -304,8 +304,7 @@
       const tab = e.target.closest('[data-tab]');
       if (!tab) return;
       const sec = document.getElementById(`cat-${tab.dataset.tab}`);
-      const top = sec.getBoundingClientRect().top + window.scrollY - stickyOffset() + 8;
-      window.scrollTo({ top, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      goTo(sec.getBoundingClientRect().top + window.scrollY - stickyOffset() + 8);
     });
   }
 
@@ -438,7 +437,7 @@
     tempBox.hidden = it.temp !== 'both';
     $$('[data-temp]', dlg).forEach((b) => b.setAttribute('aria-checked', b.dataset.temp === dlgState.temp));
     syncDlgQty();
-    dlg.showModal();
+    openDialog(dlg);
     $('.dlg-body', dlg).scrollTop = 0;
     $('.dlg-inner', dlg).scrollTop = 0;
   }
@@ -452,7 +451,7 @@
 
   function bindDialog() {
     dlg.addEventListener('click', (e) => {
-      if (e.target === dlg || e.target.closest('[data-close]')) return dlg.close();
+      if (e.target === dlg || e.target.closest('[data-close]')) return closeDialog(dlg);
       const t = e.target.closest('[data-temp]');
       if (t) {
         dlgState.temp = t.dataset.temp;
@@ -463,7 +462,7 @@
       if (e.target.closest('[data-dlg-add]')) {
         const it = ITEMS.get(dlgState.id);
         addToList(it.id, it.temp === 'both' ? dlgState.temp : '', dlgState.qty);
-        dlg.close();
+        closeDialog(dlg);
         toast(`${dlgState.qty} × ${it.name} added to your list`);
       }
     });
@@ -472,9 +471,9 @@
   /* ---------- Drawer ---------- */
   const drawer = $('[data-list-drawer]');
   function bindDrawer() {
-    $$('[data-open-list]').forEach((b) => b.addEventListener('click', () => { closeNav(); drawer.showModal(); }));
+    $$('[data-open-list]').forEach((b) => b.addEventListener('click', () => { closeNav(); openDialog(drawer); }));
     drawer.addEventListener('click', (e) => {
-      if (e.target === drawer || e.target.closest('[data-close]')) return drawer.close();
+      if (e.target === drawer || e.target.closest('[data-close]')) return closeDialog(drawer);
       const s = e.target.closest('[data-step]');
       if (s) {
         const line = list.find((l) => lineKey(l.id, l.temp) === s.dataset.line);
@@ -569,14 +568,168 @@
     }
   }
 
-  /* ---------- Reveal on scroll ---------- */
+  /* ---------- Motion: smooth scroll, reveals, parallax ---------- */
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const lenis = !reduceMotion && window.Lenis
+    ? new window.Lenis({ lerp: 0.085, smoothWheel: true, wheelMultiplier: 0.95, autoRaf: false })
+    : null;
+
+  function goTo(y) {
+    const top = Math.max(0, y);
+    if (lenis) lenis.scrollTo(top, { duration: 1.5, easing: (t) => 1 - Math.pow(1 - t, 4) });
+    else window.scrollTo({ top, behavior: reduceMotion ? 'auto' : 'smooth' });
+  }
+
+  function openDialog(d) {
+    d.showModal();
+    if (lenis) lenis.stop();
+  }
+  function closeDialog(d) {
+    d.close();
+    if (lenis) lenis.start();
+  }
+  // Escape closes a dialog natively; resume scrolling then too.
+  $$('dialog').forEach((d) => d.addEventListener('close', () => { if (lenis) lenis.start(); }));
+
+  // In-page links glide to their section, landing just below the sticky header.
+  function bindAnchors() {
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest('a[href^="#"]');
+      if (!a || a.classList.contains('skip-link')) return;
+      const id = a.getAttribute('href');
+      if (id === '#') return;
+      const target = id === '#top' ? document.body : document.querySelector(id);
+      if (!target) return;
+      e.preventDefault();
+      closeNav();
+      goTo(id === '#top' ? 0 : target.getBoundingClientRect().top + window.scrollY - header.offsetHeight);
+      history.replaceState(null, '', id);
+    });
+  }
+
+  // Wrap each word of a heading in a mask so it can rise into place.
+  function splitWords(el) {
+    let i = 0;
+    const walk = (node) => {
+      [...node.childNodes].forEach((child) => {
+        if (child.nodeType === 3) {
+          const frag = document.createDocumentFragment();
+          child.textContent.split(/(\s+)/).forEach((part) => {
+            if (!part) return;
+            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+            const w = document.createElement('span');
+            w.className = 'w';
+            const inner = document.createElement('span');
+            inner.textContent = part;
+            inner.style.setProperty('--i', i++);
+            w.appendChild(inner);
+            frag.appendChild(w);
+          });
+          child.replaceWith(frag);
+        } else if (child.nodeType === 1 && child.tagName !== 'BR') {
+          walk(child);
+        }
+      });
+    };
+    el.setAttribute('aria-label', el.textContent.replace(/\s+/g, ' ').trim());
+    walk(el);
+    el.classList.add('is-split');
+  }
+
   function bindReveal() {
-    const els = $$('.reveal');
+    if (!reduceMotion) $$('[data-split]').forEach(splitWords);
+    $$('.cat-title').forEach((el) => { if (!reduceMotion) splitWords(el); });
+
+    // Headings that are not themselves .reveal still need a trigger.
+    $$('[data-split]:not(.reveal)').forEach((el) => {
+      if (!el.closest('.reveal')) el.classList.add('reveal');
+    });
+
+    const els = $$('.reveal, .reveal-img');
     if (!('IntersectionObserver' in window)) { els.forEach((el) => el.classList.add('is-visible')); return; }
+
+    // A photo hidden by its own clip-path never counts as intersecting,
+    // so photos are triggered by their parent instead.
+    const targetsOf = new Map();
+    els.forEach((el) => {
+      const watched = el.classList.contains('reveal-img') ? el.parentElement : el;
+      if (!targetsOf.has(watched)) targetsOf.set(watched, []);
+      targetsOf.get(watched).push(el);
+    });
+
     const io = new IntersectionObserver((entries) => {
-      entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('is-visible'); io.unobserve(en.target); } });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-    els.forEach((el) => io.observe(el));
+      // Whatever enters in the same frame is staggered top-to-bottom, left-to-right.
+      entries
+        .filter((en) => en.isIntersecting)
+        .sort((x, y) => (x.boundingClientRect.top - y.boundingClientRect.top) || (x.boundingClientRect.left - y.boundingClientRect.left))
+        .forEach((en, n) => {
+          targetsOf.get(en.target).forEach((el) => {
+            el.style.setProperty('--d', `${Math.min(n, 7) * 90}ms`);
+            el.classList.add('is-visible');
+          });
+          io.unobserve(en.target);
+        });
+    }, { rootMargin: '0px 0px -10% 0px', threshold: 0.12 });
+    targetsOf.forEach((_, watched) => io.observe(watched));
+  }
+
+  // Scroll-linked layers: parallax, hero drift, the rotating stamp and the progress bar.
+  function startMotionLoop() {
+    const progressBar = $('[data-progress]');
+    const stamp = $('[data-stamp]');
+    const hero = $('.hero');
+    const heroCopy = $('.hero-copy');
+    const layers = $$('[data-parallax], [data-parallax-img]').map((el) => ({
+      el,
+      amount: Number(el.dataset.parallax ?? el.dataset.parallaxImg),
+      // Measure the parent, never the moving element itself, so the offset can't feed back into itself.
+      box: el.parentElement,
+      inView: true,
+    }));
+
+    if ('IntersectionObserver' in window) {
+      const seen = new IntersectionObserver((entries) => {
+        entries.forEach((en) => {
+          layers.forEach((l) => { if (l.box === en.target) l.inView = en.isIntersecting; });
+        });
+      }, { rootMargin: '20% 0px' });
+      layers.forEach((l) => seen.observe(l.box));
+    }
+
+    let lastY = -1;
+    let lastH = 0;
+    const update = (time) => {
+      const y = window.scrollY;
+      const vh = window.innerHeight;
+      if (stamp) stamp.style.rotate = `${(time / 1000) * 9 + y * 0.12}deg`;
+      if (y === lastY && vh === lastH) return;
+      lastY = y;
+      lastH = vh;
+
+      const max = document.documentElement.scrollHeight - vh;
+      progressBar.style.scale = `${max > 0 ? y / max : 0} 1`;
+
+      const heroH = hero.offsetHeight;
+      if (y < heroH && window.innerWidth > 860) {
+        const p = y / heroH;
+        heroCopy.style.translate = `0 ${p * 90}px`;
+        heroCopy.style.opacity = String(1 - p * 0.7);
+      }
+
+      layers.forEach((l) => {
+        if (!l.inView) return;
+        const r = l.box.getBoundingClientRect();
+        const t = Math.max(-1, Math.min(1, (r.top + r.height / 2 - vh / 2) / (vh / 2 + r.height / 2)));
+        l.el.style.translate = `0 ${(t * l.amount * r.height).toFixed(2)}px`;
+      });
+    };
+
+    const frame = (time) => {
+      if (lenis) lenis.raf(time);
+      update(time);
+      requestAnimationFrame(frame);
+    };
+    requestAnimationFrame(frame);
   }
 
   /* ---------- Init ---------- */
@@ -593,7 +746,9 @@
   renderList();
   openStatus();
   setInterval(openStatus, 60000);
+  bindAnchors();
   bindReveal();
+  if (!reduceMotion) startMotionLoop();
   $('[data-year]').textContent = new Date().getFullYear();
 
   let ticking = false;

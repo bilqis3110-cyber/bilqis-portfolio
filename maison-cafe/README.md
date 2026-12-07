@@ -18,6 +18,13 @@ Then open http://localhost:5510.
 - `styles.css` — design tokens (cream / beige / soft brown / dark chocolate), layout and responsive rules
 - `script.js` — menu data, rendering, search and filters, sticky category tabs, item details, "My List"
 
+## Motion
+
+- Smooth scrolling uses [Lenis](https://github.com/darkroomengineering/lenis) (MIT), saved in `vendor/lenis.min.js`, so the site needs no CDN. Page links and category tabs glide to their section.
+- Sections fade up as they enter, and anything that enters together is staggered. Headings with `data-split` rise word by word, and photos with `reveal-img` uncover from the bottom.
+- Parallax: `data-parallax-img="0.06"` moves a photo inside its frame, and `data-parallax="-0.08"` moves an element. The number is a share of the parent's height.
+- With "reduce motion" turned on in the operating system, all of this is switched off.
+
 ## Editing the menu
 
 All items live in the `MENU` array at the top of `script.js`. Each item has:

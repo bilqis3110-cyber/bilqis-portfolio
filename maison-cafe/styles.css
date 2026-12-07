@@ -210,11 +210,10 @@ em { font-style: italic; font-weight: 500; }
 .hero-stamp {
   position: absolute; top: 8%; left: 6%;
   width: clamp(92px, 9vw, 118px);
-  animation: spin 38s linear infinite;
+  will-change: rotate;
 }
 .hero-stamp text { fill: var(--cream); font-family: var(--sans); font-size: 9.4px; font-weight: 600; letter-spacing: 2.7px; }
 .hero-stamp .stamp-m { font-family: var(--serif); font-size: 34px; font-style: italic; font-weight: 500; letter-spacing: 0; }
-@keyframes spin { to { transform: rotate(360deg); } }
 
 /* ==========================================================
    SIGNATURES
@@ -543,13 +542,49 @@ dialog[open]::backdrop { animation: fade-in .35s var(--ease); }
 /* ==========================================================
    REVEAL
    ========================================================== */
-.js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
+/* Elements fade up as they enter. Batches entering together are staggered
+   by script.js through --d. */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 1s var(--ease), transform 1.2s var(--ease);
+  transition-delay: var(--d, 0ms);
+}
 .js .reveal.is-visible { opacity: 1; transform: none; }
-.js .hero .reveal:nth-child(2) { transition-delay: .08s; }
-.js .hero .reveal:nth-child(3) { transition-delay: .16s; }
-.js .hero .reveal:nth-child(4) { transition-delay: .24s; }
-.js .hero .reveal:nth-child(5) { transition-delay: .32s; }
-.js .hero-visual.reveal { transition-delay: .15s; transition-duration: 1.2s; }
+.js .hero-visual.reveal { transform: translateY(40px) scale(.97); transition-duration: 1.4s; }
+.js .hero-visual.reveal.is-visible { transform: none; }
+
+/* Headings rise word by word from behind a mask. */
+.js [data-split].is-split { opacity: 1; transform: none; }
+.w { display: inline-block; overflow: hidden; vertical-align: bottom; padding: 0 .08em .14em; margin: 0 -.08em -.14em; }
+.w > span { display: inline-block; translate: 0 112%; transition: translate 1.15s var(--ease); transition-delay: calc(var(--i, 0) * 55ms + var(--d, 0ms)); }
+.is-visible .w > span { translate: 0 0; }
+
+/* Photos uncover from the bottom while settling from a slight zoom. */
+.js .reveal-img { clip-path: inset(100% -80px -80px -80px); transition: clip-path 1.5s var(--ease); transition-delay: var(--d, 0ms); }
+.js .reveal-img.is-visible { clip-path: inset(-80px -80px -80px -80px); }
+.js .reveal-img img { scale: 1.32; transition: scale 1.8s var(--ease), transform 1.1s var(--ease); transition-delay: var(--d, 0ms), 0ms; }
+.js .reveal-img.is-visible img { scale: 1.16; }
+
+/* Parallax layers. script.js writes `translate`, so hover `transform` still works. */
+[data-parallax], [data-parallax-img] { will-change: translate; }
+[data-parallax-img] { scale: 1.16; }
+.band > img[data-parallax-img] { scale: 1.3; }
+
+/* Lenis smooth scrolling */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis:not(.lenis-autoToggle).lenis-stopped { overflow: clip; }
+.lenis [data-lenis-prevent] { overscroll-behavior: contain; }
+
+.scroll-progress {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 70;
+  height: 2px;
+  background: linear-gradient(90deg, var(--sand), var(--latte), var(--brown));
+  transform-origin: 0 50%;
+  scale: 0 1;
+  pointer-events: none;
+}
 
 /* ==========================================================
    RESPONSIVE
@@ -661,6 +696,9 @@ dialog[open]::backdrop { animation: fade-in .35s var(--ease); }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
-  .js .reveal { opacity: 1; transform: none; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; transition-delay: 0ms !important; }
+  .js .reveal, .js .hero-visual.reveal { opacity: 1; transform: none; }
+  .w > span { translate: none; }
+  .js .reveal-img { clip-path: none; }
+  .js .reveal-img img, [data-parallax-img] { scale: 1; }
 }

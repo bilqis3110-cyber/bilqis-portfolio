@@ -17,6 +17,7 @@
 </head>
 <body>
   <a class="skip-link" href="#menu">Skip to menu</a>
+  <div class="scroll-progress" aria-hidden="true" data-progress></div>
 
   <!-- ============ HEADER ============ -->
   <header class="site-header" id="top">
@@ -52,7 +53,7 @@
       <div class="container hero-grid">
         <div class="hero-copy">
           <p class="eyebrow reveal">Coffee &middot; Viennoiserie &middot; Brunch</p>
-          <h1 class="hero-title reveal">Slow mornings,<br><em>crafted</em> by hand.</h1>
+          <h1 class="hero-title reveal" data-split>Slow mornings,<br><em>crafted</em> by hand.</h1>
           <p class="hero-lede reveal">A little house for unhurried moments — small-batch coffee roasted every week, butter croissants out of the oven at seven, and a table that's always yours for as long as you like.</p>
           <div class="hero-cta reveal">
             <a href="#menu" class="btn btn-primary">Explore the Menu</a>
@@ -66,19 +67,19 @@
         </div>
 
         <div class="hero-visual reveal">
-          <figure class="hero-arch">
+          <figure class="hero-arch reveal-img">
             <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=80"
                  srcset="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=600&q=80 600w,
                          https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=80 900w,
                          https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1300&q=80 1300w"
                  sizes="(max-width: 860px) 80vw, 40vw"
-                 alt="A cappuccino with latte art on a café table surrounded by plants" fetchpriority="high">
+                 alt="A cappuccino with latte art on a café table surrounded by plants" fetchpriority="high" data-parallax-img="0.06">
           </figure>
-          <figure class="hero-round">
+          <figure class="hero-round" data-parallax="-0.08">
             <img src="https://images.unsplash.com/photo-1497636577773-f1231844b336?auto=format&fit=crop&w=420&h=420&q=80"
                  alt="Latte art seen from above on a dark wooden table" loading="lazy">
           </figure>
-          <svg class="hero-stamp" viewBox="0 0 120 120" aria-hidden="true">
+          <svg class="hero-stamp" data-stamp viewBox="0 0 120 120" aria-hidden="true">
             <defs><path id="stamp-circle" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs>
             <circle cx="60" cy="60" r="58" fill="#2A1C15"/>
             <text><textPath href="#stamp-circle">MAISON CAFÉ ✦ EST. MMXIX ✦ JAKARTA ✦</textPath></text>
@@ -93,7 +94,7 @@
       <div class="container">
         <header class="section-head center reveal">
           <p class="eyebrow">House Signatures</p>
-          <h2 class="section-title">Three things we're <em>known for</em></h2>
+          <h2 class="section-title" data-split>Three things we're <em>known for</em></h2>
           <p class="section-lede">If it's your first visit, start here. Each is made in-house, every single day.</p>
         </header>
         <div class="sig-grid" data-signatures></div>
@@ -105,7 +106,7 @@
       <div class="container">
         <header class="section-head center reveal">
           <p class="eyebrow">La Carte</p>
-          <h2 class="section-title" id="menu-title">The <em>Menu</em></h2>
+          <h2 class="section-title" id="menu-title" data-split>The <em>Menu</em></h2>
           <p class="section-lede">Prices in thousand rupiah, exclusive of 10% tax. Tap any item for details, or add it to your list to show our barista.</p>
         </header>
       </div>
@@ -142,8 +143,8 @@
 
     <!-- ============ QUOTE BAND ============ -->
     <section class="band" aria-label="A note from the house">
-      <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=2000&q=75" alt="" loading="lazy">
-      <div class="band-inner container reveal">
+      <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=2000&q=75" alt="" loading="lazy" data-parallax-img="0.14">
+      <div class="band-inner container reveal" data-parallax="0.08">
         <span class="ornament" aria-hidden="true">✦</span>
         <blockquote>
           <p>“Good coffee is a pause,<br>never a rush.”</p>
@@ -156,16 +157,16 @@
     <section class="section story" id="story">
       <div class="container story-grid">
         <div class="story-visual reveal">
-          <figure class="story-arch">
-            <img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=900&h=1150&q=80" alt="Window seating with plants and soft daylight inside Maison Café" loading="lazy">
+          <figure class="story-arch reveal-img">
+            <img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=900&h=1150&q=80" alt="Window seating with plants and soft daylight inside Maison Café" loading="lazy" data-parallax-img="0.06">
           </figure>
-          <figure class="story-small">
+          <figure class="story-small reveal-img" data-parallax="-0.07">
             <img src="https://images.unsplash.com/photo-1453614512568-c4024d13c247?auto=format&fit=crop&w=600&h=600&q=80" alt="The espresso bar under warm pendant lamps" loading="lazy">
           </figure>
         </div>
         <div class="story-copy">
           <p class="eyebrow reveal">Our Story</p>
-          <h2 class="section-title reveal">A small house, built around <em>the morning ritual.</em></h2>
+          <h2 class="section-title reveal" data-split>A small house, built around <em>the morning ritual.</em></h2>
           <p class="reveal">Maison began as a six-seat espresso bar on a quiet Kemang street. We wanted a place that felt like a friend's kitchen in Paris — warm wood, worn linen, the smell of butter and coffee before the city wakes up.</p>
           <p class="reveal">Today we still roast our own beans in small weekly batches, laminate our croissant dough by hand over three days, and bake everything on the premises. Nothing fancy. Just done properly, and done with care.</p>
           <dl class="stats reveal">
@@ -183,7 +184,7 @@
       <div class="container">
         <header class="section-head center reveal">
           <p class="eyebrow">Visit Us</p>
-          <h2 class="section-title">Come <em>as you are</em></h2>
+          <h2 class="section-title" data-split>Come <em>as you are</em></h2>
           <p class="section-lede">Walk-ins are always welcome. For groups of six or more, send us a message and we'll keep a table for you.</p>
         </header>
 
@@ -256,7 +257,7 @@
   </button>
 
   <!-- ============ ITEM DIALOG ============ -->
-  <dialog class="item-dialog" data-item-dialog aria-labelledby="dlg-title">
+  <dialog class="item-dialog" data-lenis-prevent data-item-dialog aria-labelledby="dlg-title">
     <div class="dlg-inner">
       <button class="dlg-close" type="button" data-close aria-label="Close">
         <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
@@ -291,7 +292,7 @@
   </dialog>
 
   <!-- ============ LIST DRAWER ============ -->
-  <dialog class="list-drawer" data-list-drawer aria-labelledby="list-title">
+  <dialog class="list-drawer" data-lenis-prevent data-list-drawer aria-labelledby="list-title">
     <div class="drawer-inner">
       <header class="drawer-head">
         <div>
@@ -320,6 +321,7 @@
 
   <div class="toast" role="status" aria-live="polite" data-toast></div>
 
+  <script src="vendor/lenis.min.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
