@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Akane Sushi — Sushi Jepang Modern</title>
+  <meta name="description" content="Akane Sushi: nigiri, maki, sashimi, special rolls, dan minuman Jepang. Ikan segar setiap pagi. Lihat menu lengkap dengan harga." />
+  <meta name="theme-color" content="#141210" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23C3122C'/%3E%3Ctext x='32' y='43' font-size='32' text-anchor='middle' fill='white' font-family='serif'%3E茜%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://images.unsplash.com" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip" href="#menu">Langsung ke menu</a>
+  <div class="progress" aria-hidden="true"><span></span></div>
+
+  <div class="topbar">
+    <div class="wrap topbar__inner">
+      <span class="topbar__jp" aria-hidden="true">いらっしゃいませ</span>
+      <span>Selamat datang · Omakase tersedia Selasa–Minggu, 18.00 &amp; 20.30</span>
+      <span class="topbar__flag" aria-hidden="true"></span>
+    </div>
+  </div>
+
+  <!-- ===== Header ===== -->
+  <header class="header" id="top">
+    <div class="wrap header__inner">
+      <a class="brand" href="#top" aria-label="Akane Sushi, ke atas">
+        <span class="brand__seal" aria-hidden="true">茜</span>
+        <span class="brand__text">
+          <span class="brand__name">AKANE</span>
+          <span class="brand__sub">Sushi · 鮨</span>
+        </span>
+      </a>
+
+      <nav class="nav" id="nav" aria-label="Navigasi utama">
+        <a href="#kategori">Kategori</a>
+        <a href="#menu">Menu</a>
+        <a href="#omakase">Omakase</a>
+        <a href="#cerita">Cerita</a>
+        <a href="#kunjungi">Kunjungi</a>
+        <a class="btn btn--red nav__cta" href="#kunjungi">Reservasi</a>
+      </nav>
+
+      <div class="header__actions">
+        <button class="tray-btn" type="button" id="trayOpen" aria-label="Buka pesanan saya">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16l-1.4 11.2a2 2 0 0 1-2 1.8H7.4a2 2 0 0 1-2-1.8L4 7Z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg>
+          <span class="tray-btn__count" id="trayCount">0</span>
+        </button>
+        <button class="burger" type="button" id="burger" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="nav">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== Hero ===== -->
+    <section class="hero">
+      <div class="wrap hero__grid">
+        <div class="hero__copy">
+          <p class="eyebrow"><span class="dot"></span> Ikan segar setiap pagi · Jakarta</p>
+          <h1 class="hero__title" lang="en" data-split>Born from the sea, <em>perfected by hand.</em></h1>
+          <p class="hero__lead">Nigiri yang dibentuk dengan tangan, sashimi yang dipotong tepat waktu, dan roll khas yang berani. Semua dibuat di depan Anda, di counter kayu hinoki kami.</p>
+          <div class="hero__cta">
+            <a class="btn btn--red" href="#menu">Lihat Menu</a>
+            <a class="btn btn--ghost" href="#kunjungi">Reservasi Meja</a>
+          </div>
+          <dl class="hero__facts">
+            <div><dt id="factCount">46</dt><dd>menu pilihan</dd></div>
+            <div><dt>06.00</dt><dd>ikan tiba tiap pagi</dd></div>
+            <div><dt>12</dt><dd>kursi di counter</dd></div>
+          </dl>
+        </div>
+
+        <div class="hero__art">
+          <div class="flag" aria-hidden="true">
+            <span class="flag__pole"></span>
+            <div class="flag__cloth" id="flagCloth"></div>
+          </div>
+          <figure class="hero__photo reveal-img">
+            <img data-parallax-img="0.05" src="https://images.unsplash.com/photo-1615361200141-f45040f367be?auto=format&fit=crop&w=1000&h=1250&q=80" alt="Sepotong nigiri salmon dijepit sumpit di atas latar hitam" width="1000" height="1250" fetchpriority="high" />
+          </figure>
+          <p class="hero__vertical" aria-hidden="true">一貫入魂</p>
+          <div class="hero__badge" aria-hidden="true">
+            <span>旬</span>
+            <small>Musiman</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Marquee ===== -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>握り Nigiri</span><i>●</i><span>巻き Maki</span><i>●</i><span>刺身 Sashimi</span><i>●</i><span>特製 Special Rolls</span><i>●</i><span>飲物 Minuman</span><i>●</i><span>お任せ Omakase</span><i>●</i>
+        <span>握り Nigiri</span><i>●</i><span>巻き Maki</span><i>●</i><span>刺身 Sashimi</span><i>●</i><span>特製 Special Rolls</span><i>●</i><span>飲物 Minuman</span><i>●</i><span>お任せ Omakase</span><i>●</i>
+      </div>
+    </div>
+
+    <!-- ===== Categories ===== -->
+    <section class="section" id="kategori">
+      <div class="wrap">
+        <div class="section__head">
+          <p class="eyebrow">品書き · Kategori</p>
+          <h2 class="section__title" data-split>Dari laut, ke tangan chef, ke lidah <em>Anda.</em></h2>
+        </div>
+        <div class="cats" id="cats">
+          <!-- filled by script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Menu ===== -->
+    <section class="section section--menu" id="menu">
+      <div class="wrap">
+        <div class="section__head section__head--row">
+          <div>
+            <p class="eyebrow">献立 · Menu</p>
+            <h2 class="section__title" data-split>Menu lengkap</h2>
+          </div>
+          <p class="section__note">Ketuk hidangan untuk melihat detail, atau tekan + untuk mencatatnya di pesanan Anda.</p>
+        </div>
+      </div>
+
+      <div class="menubar" id="menubar">
+        <div class="wrap menubar__inner">
+          <div class="tabs" role="group" aria-label="Filter kategori menu" id="tabs">
+            <!-- filled by script.js -->
+          </div>
+          <label class="search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <span class="sr-only">Cari menu</span>
+            <input type="search" id="search" placeholder="Cari salmon, tuna, pedas…" autocomplete="off" />
+          </label>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <div class="paper">
+          <div class="paper__head" aria-hidden="true">
+            <span class="paper__seal">茜</span>
+            <p class="paper__kanji">御品書き</p>
+            <p class="paper__sub">Oshinagaki · Daftar Hidangan</p>
+          </div>
+          <div class="menu" id="menuList" aria-live="polite">
+            <!-- filled by script.js -->
+          </div>
+          <p class="menu__empty" id="menuEmpty" hidden>Tidak ada hidangan yang cocok. Coba kata lain, misalnya “salmon”.</p>
+          <p class="paper__foot">Harga dalam Rupiah · belum termasuk pajak 10% &amp; layanan 5%</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Omakase ===== -->
+    <section class="omakase" id="omakase">
+      <div class="wrap omakase__grid">
+        <figure class="omakase__photo reveal-img">
+          <img data-parallax-img="0.06" loading="lazy" src="https://images.unsplash.com/photo-1534256958597-7fe685cbd745?auto=format&fit=crop&w=1100&h=1300&q=80" alt="Sashimi tuna, salmon, dan kerang di atas es serut" width="1100" height="1300" />
+        </figure>
+        <div class="omakase__copy">
+          <p class="eyebrow eyebrow--light">お任せ · Omakase</p>
+          <h2 class="omakase__title" data-split>Serahkan pada <em>chef.</em></h2>
+          <p>Dua belas hidangan yang berganti mengikuti hasil laut hari itu. Duduk di counter, dan chef akan menyajikan satu per satu, dari sashimi pembuka hingga tamago penutup.</p>
+          <ol class="omakase__steps">
+            <li><span>01</span> Zensai &amp; sashimi pembuka</li>
+            <li><span>02</span> Delapan nigiri musiman</li>
+            <li><span>03</span> Hand roll &amp; sup miso</li>
+            <li><span>04</span> Tamago &amp; hidangan penutup</li>
+          </ol>
+          <div class="omakase__price">
+            <span class="omakase__amount">Rp 650.000</span>
+            <span class="omakase__per">/ orang · Selasa–Minggu, 18.00 &amp; 20.30</span>
+          </div>
+          <a class="btn btn--red" href="#kunjungi">Pesan Kursi Omakase</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Story ===== -->
+    <section class="section story" id="cerita">
+      <div class="wrap story__grid">
+        <div class="story__copy">
+          <p class="eyebrow">物語 · Cerita</p>
+          <h2 class="section__title" data-split>Satu potong, satu jiwa.</h2>
+          <p class="story__lead">Nama <strong>Akane</strong> berarti merah senja, warna yang dulu dibuat dari akar tanaman dengan sabar. Begitu pula sushi kami: sederhana di permukaan, teliti di setiap langkahnya.</p>
+          <p>Nasi kami dimasak dengan cuka merah akazu dan disajikan pada suhu tubuh. Ikan dipilih langsung dari pelelangan setiap subuh, lalu diistirahatkan dan dipotong sesuai jenisnya. Tidak ada yang tergesa-gesa di dapur kami.</p>
+          <ul class="story__values">
+            <li><b>旬</b><span><strong>Shun</strong> Hanya ikan yang sedang musim.</span></li>
+            <li><b>赤酢</b><span><strong>Akazu</strong> Nasi bercuka merah, lembut dan hangat.</span></li>
+            <li><b>職人</b><span><strong>Shokunin</strong> Dibuat tangan, satu per satu.</span></li>
+          </ul>
+        </div>
+        <div class="story__art">
+          <figure class="story__photo story__photo--a reveal-img">
+            <img data-parallax-img="0.05" loading="lazy" src="https://images.unsplash.com/photo-1611171711912-e3f6b536f532?auto=format&fit=crop&w=900&h=1100&q=80" alt="Ikan kakap utuh di atas talenan kayu dengan irisan lemon" width="900" height="1100" />
+          </figure>
+          <figure class="story__photo story__photo--b reveal-img" data-parallax="-0.08">
+            <img loading="lazy" src="https://images.unsplash.com/photo-1617196034796-73dfa7b1fd56?auto=format&fit=crop&w=600&h=600&q=80" alt="Deretan nigiri di atas piring batu hitam" width="600" height="600" />
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Visit ===== -->
+    <section class="section visit" id="kunjungi">
+      <div class="wrap">
+        <div class="section__head">
+          <p class="eyebrow">ご来店 · Kunjungi</p>
+          <h2 class="section__title" data-split>Sampai jumpa di counter.</h2>
+        </div>
+        <div class="visit__grid">
+          <article class="visit__card">
+            <h3>Alamat</h3>
+            <p>Jl. Senopati No. 27<br />Kebayoran Baru, Jakarta Selatan</p>
+            <a class="link" href="https://maps.google.com/?q=Jl.+Senopati+Jakarta+Selatan" target="_blank" rel="noopener">Buka di peta →</a>
+          </article>
+          <article class="visit__card">
+            <h3>Jam buka <span class="status" id="status"></span></h3>
+            <ul class="hours">
+              <li><span>Senin</span><span>Tutup</span></li>
+              <li><span>Selasa – Jumat</span><span>11.30 – 22.00</span></li>
+              <li><span>Sabtu – Minggu</span><span>11.00 – 22.30</span></li>
+            </ul>
+          </article>
+          <article class="visit__card visit__card--red">
+            <h3>Reservasi</h3>
+            <p>Untuk omakase dan grup di atas 6 orang, mohon pesan minimal sehari sebelumnya.</p>
+            <a class="visit__phone" href="tel:+622100000000">(021) 0000 0000</a>
+            <a class="link link--light" href="mailto:halo@akanesushi.example">halo@akanesushi.example</a>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <div class="footer__brand">
+        <span class="brand__seal" aria-hidden="true">茜</span>
+        <p><strong>AKANE SUSHI</strong><br />Sushi Jepang modern, dibuat dengan tangan.</p>
+      </div>
+      <nav class="footer__nav" aria-label="Navigasi footer">
+        <a href="#menu">Menu</a>
+        <a href="#omakase">Omakase</a>
+        <a href="#cerita">Cerita</a>
+        <a href="#kunjungi">Kunjungi</a>
+      </nav>
+      <div class="footer__mark" aria-hidden="true">
+        <span class="footer__flag"></span>
+        <p class="footer__kanji">いただきます</p>
+      </div>
+    </div>
+    <div class="wrap footer__base">
+      <p>© <span id="year"></span> Akane Sushi. Alamat dan kontak adalah contoh.</p>
+      <a href="#top">Kembali ke atas ↑</a>
+    </div>
+  </footer>
+
+  <!-- ===== Item dialog ===== -->
+  <dialog class="dish" id="dish" aria-labelledby="dishName">
+    <button class="dish__close" type="button" data-close aria-label="Tutup">✕</button>
+    <figure class="dish__photo"><img id="dishImg" alt="" /></figure>
+    <div class="dish__body">
+      <p class="dish__cat" id="dishCat"></p>
+      <h3 class="dish__name" id="dishName"></h3>
+      <p class="dish__jp" id="dishJp"></p>
+      <p class="dish__desc" id="dishDesc"></p>
+      <dl class="dish__meta" id="dishMeta"></dl>
+      <div class="dish__foot">
+        <span class="dish__price" id="dishPrice"></span>
+        <div class="qty" aria-label="Jumlah">
+          <button type="button" id="qtyMinus" aria-label="Kurangi">−</button>
+          <output id="qtyVal">1</output>
+          <button type="button" id="qtyPlus" aria-label="Tambah">+</button>
+        </div>
+        <button class="btn btn--red" type="button" id="dishAdd">Tambah ke pesanan</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ===== Order tray ===== -->
+  <dialog class="tray" id="tray" aria-labelledby="trayTitle">
+    <div class="tray__head">
+      <h3 id="trayTitle">Pesanan saya</h3>
+      <button class="dish__close dish__close--static" type="button" data-close aria-label="Tutup">✕</button>
+    </div>
+    <p class="tray__hint">Catatan pilihan Anda. Tunjukkan layar ini kepada pelayan saat memesan.</p>
+    <ul class="tray__list" id="trayList"></ul>
+    <p class="tray__empty" id="trayEmpty">Belum ada hidangan. Ketuk <b>+</b> pada menu untuk menambahkan.</p>
+    <div class="tray__foot">
+      <div class="tray__row"><span>Subtotal</span><span id="traySub">Rp 0</span></div>
+      <div class="tray__row tray__row--muted"><span>Pajak 10% + layanan 5%</span><span id="trayTax">Rp 0</span></div>
+      <div class="tray__row tray__row--total"><span>Total</span><span id="trayTotal">Rp 0</span></div>
+      <button class="btn btn--ghost btn--block" type="button" id="trayClear">Kosongkan</button>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="vendor/lenis.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
